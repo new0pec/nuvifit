@@ -1,6 +1,6 @@
 import base64
 t=open('template.html').read()
-for n in ['iogurte','tosta','salmao','frango','batido','aveia','lentilhas','grao','tofu','salmao_frango','salmao_tofu','salmao_semabacate','frango_salmao','frango_tofu','frango_feijao','tosta_tomate','tosta_humus','aveia_frutos','grao_abacate','grao_semazeitonas','tofu_frango','tofu_grao','salmao_frango_semabacate','tosta_humus_tomate','tofu_feijao']:
+for n in ['iogurte','tosta','salmao','frango','batido','aveia','lentilhas','grao','tofu','salmao_frango','salmao_tofu','salmao_semabacate','frango_salmao','frango_tofu','frango_feijao','tosta_tomate','tosta_humus','aveia_frutos','grao_abacate','grao_semazeitonas','tofu_frango','tofu_grao','salmao_frango_semabacate','tosta_humus_tomate','tofu_feijao','obbg']:
     t=t.replace(f'__IMG_{n}__','data:image/jpeg;base64,'+base64.b64encode(open(f'img/{n}.jpg','rb').read()).decode())
 for n in ['abdominal','ponte','coice','flexao','superman','agachamento','lateral','afundo','prancha','polichinelos','elevacao','escaladores','remada']:
     t=t.replace(f'__GIF_{n}__','data:image/webp;base64,'+base64.b64encode(open(f'webp/{n}.webp','rb').read()).decode())

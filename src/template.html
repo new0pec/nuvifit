@@ -491,6 +491,9 @@ html[data-pal="aveia"][data-mode="dark"] .gauge i{background:#4d4438}
 html[data-pal="aveia"][data-mode="dark"] input::placeholder{color:rgba(251,247,240,.45)}
 /* a app tem tema escuro próprio: indica-o a extensões de "modo escuro" do Safari para não escurecerem o tema claro */
 @media (prefers-color-scheme:dark){html:not([data-mode]){background:#4d4438}}
+/* primeira página: foto desfocada a encher o ecrã na vertical */
+.screen.obbg{background:linear-gradient(180deg,rgba(247,243,236,.30) 0%,rgba(247,243,236,.15) 45%,rgba(247,243,236,.55) 100%),url(__IMG_obbg__) center/cover no-repeat}
+.screen.obbg .ob-card{background:rgba(255,255,255,.62)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .checks li{opacity:1}
@@ -996,7 +999,7 @@ function renderOB(){
   }
   if(S.editOne&&foot)foot=`<button class="btn press" data-a="next">Guardar</button>`;
   const back=S.step>0&&S.step!==7?`<button class="xbtn press" data-a="back" aria-label="Voltar" style="transform:scaleX(-1)">${I(IC.chev,18,2.4)}</button>`:`<span style="width:36px;flex:none"></span>`;
-  return `<div class="screen obs top-safe ${S.step===6?"fixedlay":""}"><div class="ob">${S.step<7?`<div class="row" style="padding:0 4px">${back}<div style="flex:1">${obSegs()}</div>${topControls()}</div>`:`<div class="row between" style="padding:0 4px">${back}${topControls()}</div>`}<div class="ob-body enter">${body}</div>${foot?`<div class="enter">${foot}</div>`:""}</div></div>`;
+  return `<div class="screen obs top-safe ${S.step===6?"fixedlay":""} ${S.step===0?"obbg":""}"><div class="ob">${S.step<7?`<div class="row" style="padding:0 4px">${back}<div style="flex:1">${obSegs()}</div>${topControls()}</div>`:`<div class="row between" style="padding:0 4px">${back}${topControls()}</div>`}<div class="ob-body enter">${body}</div>${foot?`<div class="enter">${foot}</div>`:""}</div></div>`;
 }
 function renderPaywall(modal){
   const sel=S.plan;
