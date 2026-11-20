@@ -902,7 +902,7 @@ const PATTERNS=[
 ];
 
 /* ---------- state ---------- */
-const DEF={startDate:null,account:null,theme:"auto",lang:"pt",screen:"ob",step:0,tab:"hoje",sub:"none",profile:{name:"",goal:"massa",level:"ini",place:"casa",days:4,minutes:20,age:30,height:165,weight:68,target:62,excl:[],other:[]},weights:[],done:{},meal:"Todas",chartMode:"peso",plan:"anual"};
+const DEF={startDate:null,account:null,theme:"light",lang:"pt",screen:"ob",step:0,tab:"hoje",sub:"none",profile:{name:"",goal:"massa",level:"ini",place:"casa",days:4,minutes:20,age:30,height:165,weight:68,target:62,excl:[],other:[]},weights:[],done:{},meal:"Todas",chartMode:"peso",plan:"anual"};
 let S;
 try{S=JSON.parse(localStorage.getItem("brisa-fit"))||structuredClone(DEF)}catch(e){S=structuredClone(DEF)}
 S={...structuredClone(DEF),...S,profile:{...DEF.profile,...(S.profile||{})}};
@@ -1165,7 +1165,7 @@ function renderPerfil(){
    <span class="eyebrow grouplabel">Alimentação</span>
    <button class="glass card row press" style="gap:12px;text-align:left;width:100%" data-a="editExcl"><span style="flex:1;min-width:0"><b>Alergias e preferências</b><span class="small muted" style="display:block">${esc(exclSummary())}</span></span><span class="small" style="color:var(--accent);font-weight:700">Editar</span></button>
    <span class="eyebrow grouplabel">App</span>
-   <div class="glass card stack" style="gap:10px"><div class="row between"><b>Idioma</b>${flags()}</div><div style="height:1px;background:var(--hair)"></div><b>Aparência</b><div class="seg">${["auto","light","dark"].map(k=>`<button class="${S.theme===k?"sel":""}" data-a="theme:${k}">${TH_LABEL[k]}</button>`).join("")}</div><span class="small muted">${S.theme==="auto"?"Segue o tema claro ou escuro do teu iPhone."+(mqDark.matches?" Agora está em escuro.":" Agora está em claro."):S.theme==="light"?"A app fica sempre em tema claro.":"A app fica sempre em tema escuro."}</span></div>
+   <div class="glass card stack" style="gap:10px"><div class="row between"><b>Idioma</b>${flags()}</div></div>
    ${A?`<button class="btn light press" data-a="logout">Terminar sessão</button>`:""}
    <button class="btn ghost" data-a="reset" style="color:#c63a62">Apagar todos os dados</button>
   </div>`;
@@ -1277,12 +1277,12 @@ async function doSignin(){
 async function logWorkout(day){if(!BACKEND||!uid)return;try{await sb.from("workout_sessions").insert({user_id:uid,session_date:iso(today),plan_day:day==="r"?null:day,routine:day==="r"?"floor":"plan"})}catch(e){}}
 /* ---------- tema ---------- */
 const mqDark=matchMedia("(prefers-color-scheme: dark)");
-function applyTheme(){const eff=S.theme==="auto"?(mqDark.matches?"dark":"light"):S.theme;const h=document.documentElement;h.dataset.mode=eff;h.dataset.bg="sunset";h.dataset.dbg="brasa";h.dataset.border="5";h.dataset.pal="aveia";const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=eff==="dark"?"#5a4f42":"#f7f3ec"}
-try{mqDark.addEventListener("change",()=>{if(S.theme==="auto"){applyTheme();if(S.screen==="app")softRender()}})}catch(e){}
+function applyTheme(){S.theme="light";const eff="light";const h=document.documentElement;h.dataset.mode=eff;h.dataset.bg="sunset";h.dataset.dbg="brasa";h.dataset.border="5";h.dataset.pal="aveia";const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=eff==="dark"?"#5a4f42":"#f7f3ec"}
+try{mqDark.addEventListener("change",()=>{})}catch(e){}
 const TH_ICON={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
 const TH_LABEL={auto:"Automático",light:"Claro",dark:"Escuro"};
 function themeBtn(){const nx={auto:"light",light:"dark",dark:"auto"}[S.theme];return `<button class="theme-btn glass press" data-a="theme:${nx}" aria-label="Tema: ${TH_LABEL[S.theme]}">${I(TH_ICON[S.theme],18,2)}</button>`}
-function topControls(){return `<div class="toprow">${themeBtn()}${flags()}</div>`}
+function topControls(){return `<div class="toprow">${flags()}</div>`}
 /* ---------- render ---------- */
 let NOANIM=false;
 function softRender(){const sc=document.querySelector("#view .screen");const top=sc?sc.scrollTop:0;const ic=document.querySelector("#view .scrollcard");const itop=ic?ic.scrollTop:0;NOANIM=true;render();NOANIM=false;const n=document.querySelector("#view .screen");if(n)n.scrollTop=top;const ni=document.querySelector("#view .scrollcard");if(ni)ni.scrollTop=itop}
