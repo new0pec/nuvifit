@@ -11,5 +11,5 @@ import os
 os.makedirs('site',exist_ok=True)
 cfg='<script>window.BRISA_CFG={url:"https://ruacruhgxshtmwnobqbq.supabase.co",key:"sb_publishable_GtwR4cXP0Zx3TTrZndQ-mg_Ieg1rxAH"};</script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>\n<script>'
 s=t.replace('<script>',cfg,1)
-s=s.replace('<meta name="viewport"','<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">\n<meta name="apple-mobile-web-app-title" content="Brisa Fit">\n<meta name="theme-color" content="#f8ece8">\n<link rel="apple-touch-icon" href="/icon.png">\n<link rel="manifest" href="/manifest.json">\n<meta name="viewport"',1)
+s=s.replace('<meta name="viewport"','<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">\n<meta name="apple-mobile-web-app-title" content="Brisa Fit">\n<meta name="theme-color" content="#f7f3ec">\n<link rel="apple-touch-icon" href="/icon.png">\n<link rel="manifest" href="/manifest.json">\n<meta name="viewport"',1)
 open('site/index.html','w').write(s);print('site',len(s))

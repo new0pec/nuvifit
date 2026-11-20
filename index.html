@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Brisa Fit">
-<meta name="theme-color" content="#f8ece8">
+<meta name="theme-color" content="#f7f3ec">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="manifest" href="/manifest.json">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -163,7 +163,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 /* paywall */
 .plan-opt{display:flex;align-items:center;gap:12px;padding:16px;border-radius:20px;width:100%;text-align:left;border:2px solid transparent;transition:all .25s var(--ease);position:relative}
 .plan-opt.sel{border-color:var(--accent);background:rgba(255,255,255,.85)}
-.plan-opt .save{position:absolute;top:-10px;right:14px;background:var(--rose);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px}
+.plan-opt .save{position:absolute;top:-10px;right:14px;background:var(--rose);color:var(--on-accent,#fff);font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px}
 .feat{display:flex;gap:10px;align-items:flex-start;font-weight:500}
 .feat svg{flex:none;margin-top:2px}
 .timeline{display:flex;flex-direction:column;gap:0;padding-left:4px}
@@ -467,6 +467,32 @@ html[data-mode="dark"] .zone .zn{color:#1d1a1f}
 .theme-btn{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ink)}
 .toprow{display:flex;gap:6px;align-items:center}
 
+
+/* ---------- Aveia: coerência final (claro + escuro), tem de ficar no fim ---------- */
+html{background:var(--bg)}
+html[data-pal="aveia"] .flow span.on,html[data-pal="aveia"] .tl .k{color:var(--on-accent,#fff)}
+html[data-pal="aveia"] .player{background:linear-gradient(180deg,#f7f3ec,#ece4d6)}
+html[data-pal="aveia"] .player.restbg{background:linear-gradient(180deg,#f3eee4,#e3d9c5)}
+html[data-pal="aveia"] [style*="rgba(255,111,145,.18),rgba(255,255,255,.6)"]{background:linear-gradient(135deg,rgba(182,165,132,.22),rgba(255,255,255,.6))!important}
+html[data-pal="aveia"] .chart .ln,html[data-pal="aveia"] .chart [stroke="#ff6f91"]{stroke:var(--accent)}
+html[data-pal="aveia"] .chart circle[fill="#ff6f91"]{fill:var(--accent)}
+html[data-pal="aveia"] .chart stop{stop-color:var(--accent)}
+html[data-pal="aveia"] .planbox{color:var(--hero-ink)}
+html[data-pal="aveia"] .player.restbg .eyebrow,html[data-pal="aveia"][data-mode="dark"] .player.restbg .eyebrow{color:var(--accent)!important}
+html[data-pal="aveia"][data-mode="dark"] .seg button.sel{background:var(--accent);color:var(--on-accent);box-shadow:0 4px 12px -6px rgba(0,0,0,.45)}
+html[data-pal="aveia"][data-mode="dark"] .option.sel{background:var(--accent);color:var(--on-accent)}
+html[data-pal="aveia"][data-mode="dark"] .option.sel .muted,html[data-pal="aveia"][data-mode="dark"] .option.sel .small{color:color-mix(in srgb,var(--on-accent) 75%,transparent)}
+html[data-pal="aveia"][data-mode="dark"] .option.sel .dot{border-color:var(--on-accent)}
+html[data-pal="aveia"][data-mode="dark"] .option.sel .dot::after{background:var(--on-accent)}
+html[data-pal="aveia"][data-mode="dark"] .player{background:linear-gradient(180deg,#4a4035,#3a3229)}
+html[data-pal="aveia"][data-mode="dark"] .player.restbg{background:linear-gradient(180deg,#4b4536,#3b372b)}
+html[data-pal="aveia"][data-mode="dark"] .sheet{background:rgba(66,57,46,.94)}
+html[data-pal="aveia"][data-mode="dark"] .thumb{background:linear-gradient(160deg,#5a4f41,#463d32)}
+html[data-pal="aveia"][data-mode="dark"] [style*="rgba(255,111,145,.18),rgba(255,255,255,.6)"]{background:linear-gradient(135deg,rgba(226,211,179,.16),rgba(98,86,70,.55))!important}
+html[data-pal="aveia"][data-mode="dark"] .chart circle[fill="#fff"]{fill:#3a3229}
+html[data-pal="aveia"][data-mode="dark"] .lock span{background:var(--accent);color:var(--on-accent)}
+html[data-pal="aveia"][data-mode="dark"] .gauge i{background:#3a3229}
+html[data-pal="aveia"][data-mode="dark"] input::placeholder{color:rgba(251,247,240,.45)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .checks li{opacity:1}
@@ -841,7 +867,7 @@ const DICT={
 "Vamos resolver isso juntas":"Let's fix that together","Ver o meu plano":"See my plan","Ver todas":"See all","Versão gratuita":"Free version","Voltar":"Back","anos":"yrs",
 "kcal (estimativa)":"kcal (estimate)","kg até ao objetivo":"kg to goal","repetições":"reps","segundos":"seconds","treinos esta semana":"workouts this week","· exemplo":"· sample","Índice de massa corporal":"Body mass index",
 "Dia de recuperar":"Recovery day","Semana completa. Excelente!":"Week complete. Great job!","Sem receitas nesta categoria.":"No recipes in this category.","Sem receitas compatíveis com as tuas restrições.":"No recipes match your restrictions.",
-"Sem nome":"No name","dia":"day","dias":"days","semana":"week","semanas":"weeks","Sem halteres? Usa duas garrafas de água de 1,5 L.":"No dumbbells? Use two 1.5 L water bottles.","até ao objetivo":"to goal","Palavra-passe":"Password","Mínimo 6 caracteres":"At least 6 characters","A tua palavra-passe":"Your password","Entrar":"Sign in","A criar conta…":"Creating account…","A entrar…":"Signing in…","nome@email.com":"name@email.com","Email ou palavra-passe incorretos.":"Wrong email or password.","Ainda não confirmaste o teu email. Abre a mensagem que te enviámos.":"You haven't confirmed your email yet. Open the message we sent you.","Já existe uma conta com este email. Entra com ela.":"There's already an account with this email. Sign in with it.","A palavra-passe precisa de pelo menos 6 caracteres.":"Your password needs at least 6 characters.","Demasiadas tentativas. Espera um pouco e tenta de novo.":"Too many attempts. Wait a little and try again.","Não foi possível ligar ao servidor. Verifica a internet e tenta de novo.":"Couldn't reach the server. Check your connection and try again.","Escreve um email válido.":"Enter a valid email.","Escreve o email e a palavra-passe.":"Enter your email and password.","Podes criar uma conta agora ou mais tarde, se preferires.":"You can create an account now or later, if you prefer.","Com conta, o teu plano, o peso e os treinos ficam guardados.":"With an account, your plan, weight and workouts are saved.","Criar conta":"Create account","Continuar sem conta":"Continue without an account","Já tenho conta? Entrar":"Already have an account? Sign in","Agora não":"Not now","Bem-vinda de volta":"Welcome back","Entra na tua conta para recuperares o teu plano, as tuas escolhas e o teu progresso.":"Sign in to get back your plan, choices and progress.","Entrar com Apple":"Sign in with Apple","Entrar com Google":"Sign in with Google","Entrar com email":"Sign in with email","Protótipo: não há início de sessão real, os dados ficam só neste navegador.":"Prototype: there's no real sign-in, data stays in this browser only.","Ainda não tens conta":"You don't have an account yet","Cria uma conta para guardares o plano, as escolhas e o progresso.":"Create an account to save your plan, choices and progress.","Já tenho conta":"I have an account","As minhas escolhas e preferências":"My choices and preferences","Escolhas e preferências":"Choices and preferences","Treino":"Training","Corpo":"Body","Alimentação":"Food","App":"App","Terminar sessão":"Sign out","Conta":"Account","Aparência":"Appearance","Automático":"Automatic","Claro":"Light","Escuro":"Dark","Segue o tema claro ou escuro do teu iPhone.":"Follows your iPhone's light or dark theme.","A app fica sempre em tema claro.":"The app always uses the light theme.","A app fica sempre em tema escuro.":"The app always uses the dark theme.","Com base nas tuas 7 respostas":"Based on your 7 answers","Pausar":"Pause","Retomar":"Resume","Língua":"Language","Português":"Português","English":"English",
+"Sem nome":"No name","dia":"day","dias":"days","semana":"week","semanas":"weeks","Sem halteres? Usa duas garrafas de água de 1,5 L.":"No dumbbells? Use two 1.5 L water bottles.","até ao objetivo":"to goal","Palavra-passe":"Password","Mínimo 6 caracteres":"At least 6 characters","A tua palavra-passe":"Your password","Entrar":"Sign in","A criar conta…":"Creating account…","A entrar…":"Signing in…","nome@email.com":"name@email.com","Email ou palavra-passe incorretos.":"Wrong email or password.","Ainda não confirmaste o teu email. Abre a mensagem que te enviámos.":"You haven't confirmed your email yet. Open the message we sent you.","Já existe uma conta com este email. Entra com ela.":"There's already an account with this email. Sign in with it.","A palavra-passe precisa de pelo menos 6 caracteres.":"Your password needs at least 6 characters.","Demasiadas tentativas. Espera um pouco e tenta de novo.":"Too many attempts. Wait a little and try again.","Não foi possível ligar ao servidor. Verifica a internet e tenta de novo.":"Couldn't reach the server. Check your connection and try again.","Escreve um email válido.":"Enter a valid email.","Escreve o email e a palavra-passe.":"Enter your email and password.","Podes criar uma conta agora ou mais tarde, se preferires.":"You can create an account now or later, if you prefer.","Com conta, o teu plano, o peso e os treinos ficam guardados.":"With an account, your plan, weight and workouts are saved.","Criar conta":"Create account","Continuar sem conta":"Continue without an account","Já tenho conta? Entrar":"Already have an account? Sign in","Agora não":"Not now","Bem-vinda de volta":"Welcome back","Entra na tua conta para recuperares o teu plano, as tuas escolhas e o teu progresso.":"Sign in to get back your plan, choices and progress.","Entrar com Apple":"Sign in with Apple","Entrar com Google":"Sign in with Google","Entrar com email":"Sign in with email","Protótipo: não há início de sessão real, os dados ficam só neste navegador.":"Prototype: there's no real sign-in, data stays in this browser only.","Ainda não tens conta":"You don't have an account yet","Cria uma conta para guardares o plano, as escolhas e o progresso.":"Create an account to save your plan, choices and progress.","Já tenho conta":"I have an account","As minhas escolhas e preferências":"My choices and preferences","Escolhas e preferências":"Choices and preferences","Treino":"Training","Corpo":"Body","Alimentação":"Food","App":"App","Terminar sessão":"Sign out","Conta":"Account","Aparência":"Appearance","Automático":"Automatic","Claro":"Light","Escuro":"Dark","Segue o tema claro ou escuro do teu iPhone.":"Follows your iPhone's light or dark theme.","Segue o tema claro ou escuro do teu iPhone. Agora está em escuro.":"Follows your iPhone's light or dark theme. It's dark right now.","Segue o tema claro ou escuro do teu iPhone. Agora está em claro.":"Follows your iPhone's light or dark theme. It's light right now.","A app fica sempre em tema claro.":"The app always uses the light theme.","A app fica sempre em tema escuro.":"The app always uses the dark theme.","Com base nas tuas 7 respostas":"Based on your 7 answers","Pausar":"Pause","Retomar":"Resume","Língua":"Language","Português":"Português","English":"English",
 "4,99 €":"€4.99","9,99 €":"€9.99","Fechar o painel":"Close"
 };
 const PATTERNS=[
@@ -1135,7 +1161,7 @@ function renderPerfil(){
    <span class="eyebrow grouplabel">Alimentação</span>
    <button class="glass card row press" style="gap:12px;text-align:left;width:100%" data-a="editExcl"><span style="flex:1;min-width:0"><b>Alergias e preferências</b><span class="small muted" style="display:block">${esc(exclSummary())}</span></span><span class="small" style="color:var(--accent);font-weight:700">Editar</span></button>
    <span class="eyebrow grouplabel">App</span>
-   <div class="glass card stack" style="gap:10px"><div class="row between"><b>Idioma</b>${flags()}</div><div style="height:1px;background:var(--hair)"></div><b>Aparência</b><div class="seg">${["auto","light","dark"].map(k=>`<button class="${S.theme===k?"sel":""}" data-a="theme:${k}">${TH_LABEL[k]}</button>`).join("")}</div><span class="small muted">${S.theme==="auto"?"Segue o tema claro ou escuro do teu iPhone.":S.theme==="light"?"A app fica sempre em tema claro.":"A app fica sempre em tema escuro."}</span></div>
+   <div class="glass card stack" style="gap:10px"><div class="row between"><b>Idioma</b>${flags()}</div><div style="height:1px;background:var(--hair)"></div><b>Aparência</b><div class="seg">${["auto","light","dark"].map(k=>`<button class="${S.theme===k?"sel":""}" data-a="theme:${k}">${TH_LABEL[k]}</button>`).join("")}</div><span class="small muted">${S.theme==="auto"?"Segue o tema claro ou escuro do teu iPhone."+(mqDark.matches?" Agora está em escuro.":" Agora está em claro."):S.theme==="light"?"A app fica sempre em tema claro.":"A app fica sempre em tema escuro."}</span></div>
    ${A?`<button class="btn light press" data-a="logout">Terminar sessão</button>`:""}
    <button class="btn ghost" data-a="reset" style="color:#c63a62">Apagar todos os dados</button>
   </div>`;
@@ -1188,7 +1214,7 @@ function schedulePush(){if(!BACKEND||!uid||pulling)return;clearTimeout(pushTimer
 async function pushAll(){
   if(!uid)return;
   try{
-    await sb.from("profiles").update(toRow()).eq("id",uid);
+    {const {error}=await sb.from("profiles").update(toRow()).eq("id",uid);if(error)console.warn("profile sync",error)}
     const al=(S.profile.excl||[]).filter(k=>ALLERGENS.some(a=>a[0]===k)),dl=(S.profile.excl||[]).filter(k=>!ALLERGENS.some(a=>a[0]===k));
     await sb.from("food_preferences").update({allergies:al,dislikes:dl,likes:S.profile.likes||[],other_excluded:S.profile.other||[]}).eq("user_id",uid);
     const real=S.weights.filter(w=>!w.ex).map(w=>({user_id:uid,entry_date:w.date,weight_kg:w.kg}));
@@ -1202,7 +1228,7 @@ async function pullAll(){
     const r=pr.data;
     if(r&&r.start_weight_kg!=null){
       Object.assign(S.profile,{name:r.name||S.profile.name,goal:r.goal,level:r.level,place:r.place,days:r.days,minutes:r.minutes,age:r.age??S.profile.age,height:r.height_cm??S.profile.height,weight:+r.start_weight_kg,target:+(r.target_weight_kg??S.profile.target)});
-      S.lang=r.lang;S.theme=r.theme;if(r.subscription!=="none")S.sub=r.subscription;if(r.billing_plan)S.plan=r.billing_plan;
+      S.lang=r.lang;if(r.subscription!=="none")S.sub=r.subscription;if(r.billing_plan)S.plan=r.billing_plan;
       if(fp.data){S.profile.excl=[...fp.data.allergies,...fp.data.dislikes];S.profile.likes=fp.data.likes;S.profile.other=fp.data.other_excluded}
       if(we.data&&we.data.length)S.weights=we.data.map(w=>({date:w.entry_date,kg:+w.weight_kg}));
       if(ws.data){S.done={};ws.data.filter(x=>x.routine==="plan").forEach(x=>{S.done[x.session_date]=x.plan_day})}
@@ -1247,8 +1273,8 @@ async function doSignin(){
 async function logWorkout(day){if(!BACKEND||!uid)return;try{await sb.from("workout_sessions").insert({user_id:uid,session_date:iso(today),plan_day:day==="r"?null:day,routine:day==="r"?"floor":"plan"})}catch(e){}}
 /* ---------- tema ---------- */
 const mqDark=matchMedia("(prefers-color-scheme: dark)");
-function applyTheme(){const eff=S.theme==="auto"?(mqDark.matches?"dark":"light"):S.theme;const h=document.documentElement;h.dataset.mode=eff;h.dataset.bg="sunset";h.dataset.dbg="brasa";h.dataset.border="5";h.dataset.pal="aveia"}
-try{mqDark.addEventListener("change",()=>{if(S.theme==="auto"){applyTheme()}})}catch(e){}
+function applyTheme(){const eff=S.theme==="auto"?(mqDark.matches?"dark":"light"):S.theme;const h=document.documentElement;h.dataset.mode=eff;h.dataset.bg="sunset";h.dataset.dbg="brasa";h.dataset.border="5";h.dataset.pal="aveia";const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=eff==="dark"?"#463d32":"#f7f3ec"}
+try{mqDark.addEventListener("change",()=>{if(S.theme==="auto"){applyTheme();if(S.screen==="app")softRender()}})}catch(e){}
 const TH_ICON={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
 const TH_LABEL={auto:"Automático",light:"Claro",dark:"Escuro"};
 function themeBtn(){const nx={auto:"light",light:"dark",dark:"auto"}[S.theme];return `<button class="theme-btn glass press" data-a="theme:${nx}" aria-label="Tema: ${TH_LABEL[S.theme]}">${I(TH_ICON[S.theme],18,2)}</button>`}
@@ -1320,7 +1346,7 @@ function renderPlayer(){
     el.innerHTML=`${top}<div class="stagefig">${media(e.id)}</div>
      <div class="stack enter" style="gap:12px"><div><span class="eyebrow">Exercício ${st.ei+1} de ${nEx} · série ${st.s} de ${e.sets}</span><h1 style="font-size:30px;font-weight:800">${ex.name}</h1><span class="muted">${ex.cues[1]}</span></div>
      <div class="row between"><div>${e.secs?`<span class="timer num" id="tLeft">${PL.left}</span><span class="muted"> s</span>`:`<span class="timer num">${e.reps}</span><span class="muted"> repetições</span>`}</div>
-      <div class="ctrl"><button class="cbtn press" data-a="pprev" aria-label="Anterior">${I(IC.prev,18,2.2)}</button>${e.secs?`<button class="cbtn press" data-a="ppause" aria-label="${playerPaused?"Retomar":"Pausar"}" style="background:var(--ink);color:var(--bg)">${I(playerPaused?IC.play:IC.pause,20,2.6)}</button>`:""}<button class="cbtn press" data-a="pnext" aria-label="Seguinte" style="${e.secs?"":"background:var(--accent);color:#fff;width:auto;padding:0 20px;border-radius:28px;font-weight:700;display:inline-flex;gap:6px;white-space:nowrap"}">${e.secs?I(IC.next,18,2.2):"Feito "+I(IC.check,18,2.8)}</button></div></div></div>`;
+      <div class="ctrl"><button class="cbtn press" data-a="pprev" aria-label="Anterior">${I(IC.prev,18,2.2)}</button>${e.secs?`<button class="cbtn press" data-a="ppause" aria-label="${playerPaused?"Retomar":"Pausar"}" style="background:var(--ink);color:var(--bg)">${I(playerPaused?IC.play:IC.pause,20,2.6)}</button>`:""}<button class="cbtn press" data-a="pnext" aria-label="Seguinte" style="${e.secs?"":"background:var(--accent);color:var(--on-accent,#fff);width:auto;padding:0 20px;border-radius:28px;font-weight:700;display:inline-flex;gap:6px;white-space:nowrap"}">${e.secs?I(IC.next,18,2.2):"Feito "+I(IC.check,18,2.8)}</button></div></div></div>`;
   }
 }
 function finishWorkout(){
