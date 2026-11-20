@@ -495,6 +495,21 @@ html[data-pal="aveia"][data-mode="dark"] input::placeholder{color:rgba(251,247,2
 .screen.obbg{background:linear-gradient(180deg,rgba(247,243,236,.30) 0%,rgba(247,243,236,.15) 45%,rgba(247,243,236,.55) 100%),url(__IMG_obbg__) center/cover no-repeat}
 .screen.obbg .ob-card{background:rgba(255,255,255,.62)}
 .acc-link{display:block;margin:-6px auto 0;padding:10px 14px;min-height:44px;font-weight:700;font-size:15px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.mealwrap{position:relative}
+.eatbtn{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:5px;height:34px;min-width:44px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:700;background:rgba(255,255,255,.85);color:var(--ink);box-shadow:0 0 0 1px var(--bc),0 4px 10px -6px rgba(60,45,25,.4)}
+.eatbtn svg{opacity:.35}
+.eatbtn.on{background:var(--accent);color:var(--on-accent,#fff);box-shadow:0 4px 12px -6px var(--accent)}
+.eatbtn.on svg{opacity:1}
+.mealwrap .meal{padding-right:10px}
+.mealwrap .meal>div{padding-bottom:30px}
+.mealwrap.eaten .meal img{filter:saturate(.75)}
+.donut{position:relative;flex:none}
+.donut svg{width:100%;height:100%;display:block}
+.donut circle{transition:stroke-dasharray .6s var(--ease),stroke-dashoffset .6s var(--ease)}
+.donut .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 26px}
+.donut .dc b{font-size:28px;font-family:var(--display);letter-spacing:-.02em;line-height:1}
+.donut .dc span{font-size:11.5px;color:var(--ink-2);line-height:1.2;margin-top:4px}
+.mdot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
 .ob-note{margin:14px 0 0;text-align:center;font-weight:600;font-size:15px;color:var(--accent)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -868,7 +883,7 @@ const DICT={
 "Vamos resolver isso juntas":"Let's fix that together","Ver o meu plano":"See my plan","Ver todas":"See all","Versão gratuita":"Free version","Voltar":"Back","anos":"yrs",
 "kcal (estimativa)":"kcal (estimate)","kg até ao objetivo":"kg to goal","repetições":"reps","segundos":"seconds","treinos esta semana":"workouts this week","· exemplo":"· sample","Índice de massa corporal":"Body mass index",
 "Dia de recuperar":"Recovery day","Semana completa. Excelente!":"Week complete. Great job!","Sem receitas nesta categoria.":"No recipes in this category.","Sem receitas compatíveis com as tuas restrições.":"No recipes match your restrictions.",
-"Sem nome":"No name","dia":"day","dias":"days","semana":"week","semanas":"weeks","Sem halteres? Usa duas garrafas de água de 1,5 L.":"No dumbbells? Use two 1.5 L water bottles.","até ao objetivo":"to goal","Palavra-passe":"Password","Mínimo 6 caracteres":"At least 6 characters","A tua palavra-passe":"Your password","Entrar":"Sign in","A criar conta…":"Creating account…","A entrar…":"Signing in…","nome@email.com":"name@email.com","Email ou palavra-passe incorretos.":"Wrong email or password.","Ainda não confirmaste o teu email. Abre a mensagem que te enviámos.":"You haven't confirmed your email yet. Open the message we sent you.","Já existe uma conta com este email. Entra com ela.":"There's already an account with this email. Sign in with it.","A palavra-passe precisa de pelo menos 6 caracteres.":"Your password needs at least 6 characters.","Demasiadas tentativas. Espera um pouco e tenta de novo.":"Too many attempts. Wait a little and try again.","Não foi possível ligar ao servidor. Verifica a internet e tenta de novo.":"Couldn't reach the server. Check your connection and try again.","Escreve um email válido.":"Enter a valid email.","Escreve o email e a palavra-passe.":"Enter your email and password.","Podes criar uma conta agora ou mais tarde, se preferires.":"You can create an account now or later, if you prefer.","Com conta, o teu plano, o peso e os treinos ficam guardados.":"With an account, your plan, weight and workouts are saved.","Criar conta":"Create account","Continuar sem conta":"Continue without an account","Já tenho conta? Entrar":"Already have an account? Sign in","Agora não":"Not now","Bem-vinda de volta":"Welcome back","Entra na tua conta para recuperares o teu plano, as tuas escolhas e o teu progresso.":"Sign in to get back your plan, choices and progress.","Entrar com Apple":"Sign in with Apple","Entrar com Google":"Sign in with Google","Entrar com email":"Sign in with email","Protótipo: não há início de sessão real, os dados ficam só neste navegador.":"Prototype: there's no real sign-in, data stays in this browser only.","Ainda não tens conta":"You don't have an account yet","Cria uma conta para guardares o plano, as escolhas e o progresso.":"Create an account to save your plan, choices and progress.","Já tenho conta":"I have an account","As minhas escolhas e preferências":"My choices and preferences","Escolhas e preferências":"Choices and preferences","Treino":"Training","Corpo":"Body","Alimentação":"Food","App":"App","Terminar sessão":"Sign out","Conta":"Account","Aparência":"Appearance","Automático":"Automatic","Claro":"Light","Escuro":"Dark","Cria já a tua conta":"Create your account now","Começa o teu primeiro treino em 2 minutos.":"Start your first workout in 2 minutes.","Segue o tema claro ou escuro do teu iPhone.":"Follows your iPhone's light or dark theme.","Segue o tema claro ou escuro do teu iPhone. Agora está em escuro.":"Follows your iPhone's light or dark theme. It's dark right now.","Segue o tema claro ou escuro do teu iPhone. Agora está em claro.":"Follows your iPhone's light or dark theme. It's light right now.","A app fica sempre em tema claro.":"The app always uses the light theme.","A app fica sempre em tema escuro.":"The app always uses the dark theme.","Com base nas tuas 7 respostas":"Based on your 7 answers","Pausar":"Pause","Retomar":"Resume","Língua":"Language","Português":"Português","English":"English",
+"Sem nome":"No name","dia":"day","dias":"days","semana":"week","semanas":"weeks","Sem halteres? Usa duas garrafas de água de 1,5 L.":"No dumbbells? Use two 1.5 L water bottles.","até ao objetivo":"to goal","Palavra-passe":"Password","Mínimo 6 caracteres":"At least 6 characters","A tua palavra-passe":"Your password","Entrar":"Sign in","A criar conta…":"Creating account…","A entrar…":"Signing in…","nome@email.com":"name@email.com","Email ou palavra-passe incorretos.":"Wrong email or password.","Ainda não confirmaste o teu email. Abre a mensagem que te enviámos.":"You haven't confirmed your email yet. Open the message we sent you.","Já existe uma conta com este email. Entra com ela.":"There's already an account with this email. Sign in with it.","A palavra-passe precisa de pelo menos 6 caracteres.":"Your password needs at least 6 characters.","Demasiadas tentativas. Espera um pouco e tenta de novo.":"Too many attempts. Wait a little and try again.","Não foi possível ligar ao servidor. Verifica a internet e tenta de novo.":"Couldn't reach the server. Check your connection and try again.","Escreve um email válido.":"Enter a valid email.","Escreve o email e a palavra-passe.":"Enter your email and password.","Podes criar uma conta agora ou mais tarde, se preferires.":"You can create an account now or later, if you prefer.","Com conta, o teu plano, o peso e os treinos ficam guardados.":"With an account, your plan, weight and workouts are saved.","Criar conta":"Create account","Continuar sem conta":"Continue without an account","Já tenho conta? Entrar":"Already have an account? Sign in","Agora não":"Not now","Bem-vinda de volta":"Welcome back","Entra na tua conta para recuperares o teu plano, as tuas escolhas e o teu progresso.":"Sign in to get back your plan, choices and progress.","Entrar com Apple":"Sign in with Apple","Entrar com Google":"Sign in with Google","Entrar com email":"Sign in with email","Protótipo: não há início de sessão real, os dados ficam só neste navegador.":"Prototype: there's no real sign-in, data stays in this browser only.","Ainda não tens conta":"You don't have an account yet","Cria uma conta para guardares o plano, as escolhas e o progresso.":"Create an account to save your plan, choices and progress.","Já tenho conta":"I have an account","As minhas escolhas e preferências":"My choices and preferences","Escolhas e preferências":"Choices and preferences","Treino":"Training","Corpo":"Body","Alimentação":"Food","App":"App","Terminar sessão":"Sign out","Conta":"Account","Aparência":"Appearance","Automático":"Automatic","Claro":"Light","Escuro":"Dark","Cria já a tua conta":"Create your account now","kcal restantes":"kcal left","kcal acima da meta":"kcal over goal","Comido hoje":"Eaten today","Comi":"Ate it","Comido":"Eaten","refeição":"meal","refeições":"meals","Toca em «Comi» numa refeição":"Tap «Ate it» on a meal","Marcar como comida hoje":"Mark as eaten today","Comida hoje · desfazer":"Eaten today · undo","Estimativa pela fórmula de Mifflin-St Jeor · recomeça todos os dias":"Mifflin-St Jeor estimate · resets every day","Começa o teu primeiro treino em 2 minutos.":"Start your first workout in 2 minutes.","Segue o tema claro ou escuro do teu iPhone.":"Follows your iPhone's light or dark theme.","Segue o tema claro ou escuro do teu iPhone. Agora está em escuro.":"Follows your iPhone's light or dark theme. It's dark right now.","Segue o tema claro ou escuro do teu iPhone. Agora está em claro.":"Follows your iPhone's light or dark theme. It's light right now.","A app fica sempre em tema claro.":"The app always uses the light theme.","A app fica sempre em tema escuro.":"The app always uses the dark theme.","Com base nas tuas 7 respostas":"Based on your 7 answers","Pausar":"Pause","Retomar":"Resume","Língua":"Language","Português":"Português","English":"English",
 "4,99 €":"€4.99","9,99 €":"€9.99","Fechar o painel":"Close"
 };
 const PATTERNS=[
@@ -899,11 +914,11 @@ const PATTERNS=[
 ];
 
 /* ---------- state ---------- */
-const DEF={startDate:null,account:null,theme:"light",lang:"pt",screen:"ob",step:0,tab:"hoje",sub:"none",profile:{name:"",goal:"massa",level:"ini",place:"casa",days:4,minutes:20,age:30,height:165,weight:68,target:62,excl:[],other:[]},weights:[],done:{},meal:"Todas",chartMode:"peso",plan:"anual"};
+const DEF={startDate:null,account:null,theme:"light",lang:"pt",screen:"ob",step:0,tab:"hoje",sub:"none",profile:{name:"",goal:"massa",level:"ini",place:"casa",days:4,minutes:20,age:30,height:165,weight:68,target:62,excl:[],other:[]},weights:[],done:{},eaten:{},meal:"Todas",chartMode:"peso",plan:"anual"};
 let S;
 try{S=JSON.parse(localStorage.getItem("brisa-fit"))||structuredClone(DEF)}catch(e){S=structuredClone(DEF)}
 S={...structuredClone(DEF),...S,profile:{...DEF.profile,...(S.profile||{})}};
-function migrate(){if(S.weights&&S.weights.some(w=>w.ex)){S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length&&S.screen==="app")seedWeights()}if(S.screen==="app"&&!S.weights.length)seedWeights();if(!S.startDate&&S.weights.length)S.startDate=S.weights[0].date}
+function migrate(){if(!S.eaten)S.eaten={};{const lim=new Date(today);lim.setDate(lim.getDate()-60);for(const d in S.eaten)if(new Date(d+"T12:00")<lim)delete S.eaten[d]}if(S.weights&&S.weights.some(w=>w.ex)){S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length&&S.screen==="app")seedWeights()}if(S.screen==="app"&&!S.weights.length)seedWeights();if(!S.startDate&&S.weights.length)S.startDate=S.weights[0].date}
 function save(local){try{localStorage.setItem("brisa-fit",JSON.stringify(S))}catch(e){}if(!local)schedulePush()}
 
 /* ---------- helpers ---------- */
@@ -1055,14 +1070,28 @@ function renderHoje(){
      <button class="tile glass press" style="text-align:left" data-a="tab:progresso"><span class="muted small row" style="gap:5px">${I(IC.chart,15,2)}IMC</span><span class="big num">${kg(b)}</span><span class="tiny" style="font-weight:700;color:${cat[1]}">${cat[0]}</span></button>
    </div>
    <div class="row between sechead"><h2 class="title2 sec">Sugestão para hoje</h2><button class="linkbtn" data-a="tab:nutricao">Ver todas</button></div>
-   ${rec?mealCard(rec.r,0,rec.a):`<div class="glass card small muted">Sem receitas compatíveis com as tuas restrições.</div>`}
+   ${rec?mealItem(rec.r,0,rec.a):`<div class="glass card small muted">Sem receitas compatíveis com as tuas restrições.</div>`}
    <div class="glass card row" style="gap:12px;align-items:flex-start"><span class="pill acc" style="padding:8px">${I(IC.leaf,16,2.2)}</span><div><b>Dica do dia</b><div class="small muted">Bebe um copo de água antes de cada refeição e procura incluir proteína em todas: ajuda a controlar a fome e a recuperar do treino.</div></div></div>
   </div>`;
 }
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function eatenToday(){return S.eaten[iso(today)]||[]}
+function isEaten(id){return eatenToday().includes(id)}
+function intake(){return eatenToday().reduce((t,id)=>{const r=RECIPES.find(x=>x.id===id);if(r){t.kcal+=r.kcal;t.p+=r.p;t.c+=r.c;t.f+=r.f}return t},{kcal:0,p:0,c:0,f:0})}
+const MACRO_COL={p:"#7a6548",c:"#c2a273",f:"#e2cfa8"};
+function kcalDonut(goal,it,size=150){
+  const R=52,C=2*Math.PI*R,sw=14,tot=Math.max(goal,it.kcal);let off=0;
+  const seg=(kc,col)=>{if(kc<=0)return "";const len=C*kc/tot,gap=it.kcal>0&&len>4?2:0;const el=`<circle cx="64" cy="64" r="${R}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-dasharray="${Math.max(0,len-gap)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 64 64)" stroke-linecap="butt"/>`;off+=len;return el};
+  const left=goal-it.kcal;
+  return `<div class="donut" style="width:${size}px;height:${size}px"><svg viewBox="0 0 128 128" role="img" aria-label="Calorias de hoje: ${it.kcal} de ${goal} kcal"><circle cx="64" cy="64" r="${R}" fill="none" stroke="rgba(29,26,31,.07)" stroke-width="${sw}"/>${seg(it.p*4,MACRO_COL.p)}${seg(it.c*4,MACRO_COL.c)}${seg(it.f*9,MACRO_COL.f)}</svg><div class="dc"><b class="num">${Math.abs(left)}</b><span>${left>=0?"kcal restantes":"kcal acima da meta"}</span></div></div>`;
+}
 function mealCard(r,idx,a){
   a=a||adapt(r);const locked=!premium()&&idx>=2;
   return `<button class="meal glass press" data-a="${locked?"paywall":"recipe:"+r.id}"><img src="${a.img}" alt="${esc(a.name)}"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><span class="tiny muted" style="font-weight:600">${r.meal.toUpperCase()} · ${r.min} MIN</span><span class="mt">${a.name}</span><span class="tags" aria-label="Ingredientes principais">${a.tags.map(x=>`<span>${x}</span>`).join("")}</span>${a.adapted?`<span class="pill" style="align-self:flex-start;padding:2px 8px;font-size:11px;background:rgba(55,184,90,.12);border-color:transparent;color:#1f8a3e">Adaptada para ti</span>`:""}<span class="row small" style="gap:8px"><b class="num">${r.kcal} kcal</b><span class="muted num">${r.p} g proteína</span></span>${r.goals.includes(S.profile.goal)?`<span class="pill acc" style="align-self:flex-start;padding:2px 8px;font-size:11px">Ideal para ${GOALS[S.profile.goal].short.toLowerCase()}</span>`:""}</div>${locked?`<div class="lock"><span>${I(IC.lock,14,2.4)} Premium</span></div>`:""}</button>`;
+}
+function mealItem(r,idx,a){
+  const locked=!premium()&&idx>=2,on=isEaten(r.id);
+  return `<div class="mealwrap ${on?"eaten":""}">${mealCard(r,idx,a)}${locked?"":`<button class="eatbtn press ${on?"on":""}" data-a="eat:${r.id}" aria-pressed="${on}" aria-label="${on?"Comido":"Comi"}">${I(IC.check,14,3)}<span>${on?"Comido":"Comi"}</span></button>`}</div>`;
 }
 function renderTreinos(){
   const p=S.profile,pl=plan(),g=GOALS[p.goal],sc=SCHED[p.days];
@@ -1082,14 +1111,16 @@ function rxText(e){return e.reps?`${e.sets} × ${e.reps} rep.`:`${e.sets} × ${e
 function renderNutricao(){
   const t=targets(),cats=["Todas","Pequeno-almoço","Almoço","Jantar","Lanche"];
   const allV=visibleRecipes(),hiddenN=RECIPES.length-allV.length;const list=allV.filter(x=>S.meal==="Todas"||x.r.meal===S.meal);
-  const mb=(l,v,max,c)=>`<div class="macro"><div class="small"><b style="display:block">${l}</b><span class="muted num">${v} g</span></div><div class="bar"><b style="width:${Math.min(100,v/max*100)}%;background:${c}"></b></div></div>`;
+  const it=intake(),nEat=eatenToday().length;
+  const mb=(l,v,max,c)=>`<div class="macro"><div class="small"><b style="display:flex;align-items:center;gap:5px"><i class="mdot" style="background:${c}"></i>${l}</b><span class="muted num">${v} / ${max} g</span></div><div class="bar"><b style="width:${Math.min(100,v/max*100)}%;background:${c}"></b></div></div>`;
   return `<div class="screen top-safe enter">
    <div class="head"><span class="eyebrow">Para ${GOALS[S.profile.goal].short.toLowerCase()}</span><h1 class="large-title">Nutrição</h1></div>
-   <div class="glass card stack"><div class="row" style="gap:14px"><span class="kcalbadge">${I(IC.flame,26,2.2)}</span><div><span class="muted small">Meta diária</span><div class="title2 num">${t.kcal} kcal</div><span class="tiny muted">Estimativa pela fórmula de Mifflin-St Jeor</span></div></div>
-     <div class="row" style="gap:12px;align-items:flex-end">${mb("Proteína",t.prot,200,"var(--rose)")}${mb("Hidratos",t.carb,300,"#ffb36b")}${mb("Gordura",t.fat,120,"var(--accent)")}</div></div>
+   <div class="glass card stack kcalcard"><div class="row" style="gap:16px;align-items:center">${kcalDonut(t.kcal,it)}<div class="stack" style="gap:8px;flex:1;min-width:0"><div><span class="muted small">Meta diária</span><div class="title2 num">${t.kcal} kcal</div></div><div><span class="muted small">Comido hoje</span><div class="row" style="gap:6px;align-items:baseline"><b class="num" style="font-size:19px">${it.kcal}</b><span class="small muted">kcal</span></div></div><span class="tiny muted">${nEat?`<span class="num">${nEat}</span> <span>${nEat>1?"refeições":"refeição"}</span>`:"Toca em «Comi» numa refeição"}</span></div></div>
+     <div class="row" style="gap:12px;align-items:flex-end">${mb("Proteína",it.p,t.prot,MACRO_COL.p)}${mb("Hidratos",it.c,t.carb,MACRO_COL.c)}${mb("Gordura",it.f,t.fat,MACRO_COL.f)}</div>
+     <span class="tiny muted">Estimativa pela fórmula de Mifflin-St Jeor · recomeça todos os dias</span></div>
    <button class="glass card row press" style="gap:12px;text-align:left;width:100%" data-a="editExcl"><span class="pill" style="padding:8px;background:rgba(214,69,69,.1);color:#b83a3a;border-color:transparent">${I(IC.leaf,16,2.2)}</span><span style="flex:1;min-width:0"><b>Alergias e preferências</b><span class="small muted" style="display:block">${esc(exclSummary())}${hiddenN?` · ${hiddenN} receita${hiddenN>1?"s":""} oculta${hiddenN>1?"s":""}`:""}</span></span><span class="chev">${I(IC.chev,18,2.2)}</span></button>
    <div class="chips" style="flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px">${cats.map(c=>`<button class="chip press ${S.meal===c?"sel":""}" style="white-space:nowrap" data-a="meal:${c}">${c}</button>`).join("")}</div>
-   <div class="stack" style="gap:var(--gap-list)">${list.map(x=>mealCard(x.r,x.i,x.a)).join("")||'<p class="muted" style="text-align:center">Sem receitas nesta categoria.</p>'}</div>
+   <div class="stack" style="gap:var(--gap-list)">${list.map(x=>mealItem(x.r,x.i,x.a)).join("")||'<p class="muted" style="text-align:center">Sem receitas nesta categoria.</p>'}</div>
    <p class="note">Valores aproximados por porção. Para um plano alimentar personalizado, fala com uma nutricionista.</p>
   </div>`;
 }
@@ -1225,14 +1256,14 @@ async function pushAll(){
 async function pullAll(){
   pulling=true;
   try{
-    const [pr,fp,we,ws]=await Promise.all([sb.from("profiles").select("*").eq("id",uid).single(),sb.from("food_preferences").select("*").eq("user_id",uid).single(),sb.from("weight_entries").select("entry_date,weight_kg").eq("user_id",uid).order("entry_date"),sb.from("workout_sessions").select("session_date,plan_day,routine").eq("user_id",uid)]);
+    const [pr,fp,we,ws,ml]=await Promise.all([sb.from("profiles").select("*").eq("id",uid).single(),sb.from("food_preferences").select("*").eq("user_id",uid).single(),sb.from("weight_entries").select("entry_date,weight_kg").eq("user_id",uid).order("entry_date"),sb.from("workout_sessions").select("session_date,plan_day,routine").eq("user_id",uid),sb.from("meal_logs").select("log_date,recipe_id").eq("user_id",uid)]);
     const r=pr.data;
     if(r&&r.start_weight_kg!=null){
       Object.assign(S.profile,{name:r.name||S.profile.name,goal:r.goal,level:r.level,place:r.place,days:r.days,minutes:r.minutes,age:r.age??S.profile.age,height:r.height_cm??S.profile.height,weight:+r.start_weight_kg,target:+(r.target_weight_kg??S.profile.target)});
       S.lang=r.lang;if(r.subscription!=="none")S.sub=r.subscription;if(r.billing_plan)S.plan=r.billing_plan;
       if(fp.data){S.profile.excl=[...fp.data.allergies,...fp.data.dislikes];S.profile.likes=fp.data.likes;S.profile.other=fp.data.other_excluded}
       if(we.data&&we.data.length)S.weights=we.data.map(w=>({date:w.entry_date,kg:+w.weight_kg}));
-      if(ws.data){S.done={};ws.data.filter(x=>x.routine==="plan").forEach(x=>{S.done[x.session_date]=x.plan_day})}
+      if(ml&&ml.data&&ml.data.length){S.eaten={};ml.data.forEach(x=>{(S.eaten[x.log_date]=S.eaten[x.log_date]||[]).push(x.recipe_id)})}if(ws.data){S.done={};ws.data.filter(x=>x.routine==="plan").forEach(x=>{S.done[x.session_date]=x.plan_day})}
       if(S.screen==="ob"&&S.step>=7){S.screen="app"}
       applyLang();applyTheme();
     }else{pulling=false;await pushAll()}
@@ -1271,6 +1302,7 @@ async function doSignin(){
   if(error)return setAuth(errMsg(error),"err");
   AUTH.msg="";AUTH.busy=false;S.tab="perfil";S.screen="app";await onSession(data.session);
 }
+async function logMeal(id,d,add){if(!BACKEND||!uid)return;try{if(add)await sb.from("meal_logs").upsert({user_id:uid,log_date:d,recipe_id:id},{onConflict:"user_id,log_date,recipe_id"});else await sb.from("meal_logs").delete().eq("user_id",uid).eq("log_date",d).eq("recipe_id",id)}catch(e){}}
 async function logWorkout(day){if(!BACKEND||!uid)return;try{await sb.from("workout_sessions").insert({user_id:uid,session_date:iso(today),plan_day:day==="r"?null:day,routine:day==="r"?"floor":"plan"})}catch(e){}}
 /* ---------- tema ---------- */
 const mqDark=matchMedia("(prefers-color-scheme: dark)");
@@ -1299,7 +1331,8 @@ function sheetRecipe(id){
   openSheet(`${sheetHead(r.meal)}<div class="stack"><div class="photo-hero"><div class="bgimg" style="background-image:url(${a.img})"></div><img src="${a.img}" alt="${esc(a.name)}"></div>
    <h2 style="font-size:22px">${a.name}</h2><div class="stack" style="gap:6px"><span class="eyebrow">Neste prato</span><div class="tags lg">${a.tags.map(x=>`<span>${x}</span>`).join("")}</div></div>${a.adapted?`<div class="glass card stack" style="gap:6px;background:rgba(55,184,90,.08)"><b style="color:#1f8a3e">Adaptada às tuas preferências</b>${a.changes.map(([f,t])=>`<span class="small"><span class="muted" style="text-decoration:line-through">${f}</span> → <b>${t}</b></span>`).join("")}${a.removed.map(f=>`<span class="small"><span class="muted" style="text-decoration:line-through">${f}</span> (retirado)</span>`).join("")}<span class="tiny muted">${a.approx?"A foto mostra uma versão próxima: alguns ingredientes trocados não aparecem na imagem. ":"A foto mostra o prato já com as tuas trocas. "}Os valores nutricionais são da receita original (aproximados).</span></div>`:""}
    <div class="row" style="gap:8px;flex-wrap:wrap"><span class="pill">${I(IC.clock,13,2.2)} ${r.min} min</span><span class="pill">${I(IC.flame,13,2.2)} ${r.kcal} kcal</span>${r.goals.map(g=>`<span class="pill acc">${GOALS[g].short}</span>`).join("")}</div>
-   <div class="glass card row" style="justify-content:space-around;text-align:center">${[["Proteína",r.p,"var(--rose)"],["Hidratos",r.c,"#ff8a5c"],["Gordura",r.f,"var(--accent)"]].map(([l,v,c])=>`<div><div class="title2 num" style="color:${c}">${v} g</div><span class="tiny muted">${l}</span></div>`).join("")}</div>
+   <div class="glass card row" style="justify-content:space-around;text-align:center">${[["Proteína",r.p,MACRO_COL.p],["Hidratos",r.c,MACRO_COL.c],["Gordura",r.f,MACRO_COL.f]].map(([l,v,c])=>`<div><div class="title2 num">${v} g</div><span class="tiny muted" style="display:inline-flex;align-items:center;gap:5px"><i class="mdot" style="background:${c}"></i>${l}</span></div>`).join("")}</div>
+   ${!premium()&&RECIPES.indexOf(r)>=2?"":`<button class="btn press ${isEaten(r.id)?"light":""}" data-a="eatS:${r.id}">${I(IC.check,16,2.6)} ${isEaten(r.id)?"Comida hoje · desfazer":"Marcar como comida hoje"}</button>`}
    <div class="glass card"><b>Ingredientes · 1 porção</b><div style="margin-top:6px">${a.ing.map(x=>`<button class="ing" data-a="ing"><span class="cb">${I(IC.check,13,3)}</span><span>${x}</span></button>`).join("")}</div></div>
    <div class="glass card"><b>Preparação</b><ol class="steps" style="margin-top:8px">${a.steps.map(s=>`<li>${s}</li>`).join("")}</ol></div>${hasAlg?`<div class="warn">${I(IC.lock,16,2.2)}<span>Tens alergias registadas: confirma sempre os rótulos dos produtos, porque alguns podem conter vestígios. Em caso de alergia grave, segue as indicações do teu médico.</span></div>`:""}</div>`);
 }
@@ -1400,6 +1433,8 @@ document.addEventListener("click",ev=>{
    case "paywall":openSheet(sheetHead("")+renderPaywall(true));return;
    case "closeSheet":closeSheet();if(S.screen==="app")softRender();return;
    case "ing":el.classList.toggle("on");return;
+   case "eat":case "eatS":{const d=iso(today),l=S.eaten[d]||(S.eaten[d]=[]),k=l.indexOf(arg),add=k<0;if(add)l.push(arg);else l.splice(k,1);if(!l.length)delete S.eaten[d];save();logMeal(arg,d,add);
+     if(cmd==="eatS"){sheetRecipe(arg);softRender()}else softRender();return}
    case "meal":S.meal=a.slice(5);break;
    case "chart":S.chartMode=arg;break;
    case "logw":sheetWeight();return;
