@@ -2,6 +2,8 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Brisa Fit">
@@ -493,6 +495,8 @@ html[data-pal="aveia"][data-mode="dark"] .chart circle[fill="#fff"]{fill:#3a3229
 html[data-pal="aveia"][data-mode="dark"] .lock span{background:var(--accent);color:var(--on-accent)}
 html[data-pal="aveia"][data-mode="dark"] .gauge i{background:#3a3229}
 html[data-pal="aveia"][data-mode="dark"] input::placeholder{color:rgba(251,247,240,.45)}
+/* a app tem tema escuro próprio: indica-o a extensões de "modo escuro" do Safari para não escurecerem o tema claro */
+@media (prefers-color-scheme:dark){html:not([data-mode]){background:#3a3229}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .checks li{opacity:1}
