@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>Brisa Fit</title>
+<title>nuvifit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -938,10 +938,10 @@ const PATTERNS=[
 /* ---------- state ---------- */
 const DEF={startDate:null,account:null,theme:"light",lang:"pt",screen:"ob",step:0,tab:"hoje",sub:"none",profile:{name:"",goal:"massa",level:"ini",place:"casa",days:4,minutes:20,age:30,height:165,weight:68,target:62,excl:[],other:[]},weights:[],done:{},eaten:{},meal:"Todas",chartMode:"peso",plan:"anual"};
 let S;
-try{S=JSON.parse(localStorage.getItem("brisa-fit"))||structuredClone(DEF)}catch(e){S=structuredClone(DEF)}
+try{S=JSON.parse(localStorage.getItem("nuvifit")||localStorage.getItem("brisa-fit"))||structuredClone(DEF)}catch(e){S=structuredClone(DEF)}
 S={...structuredClone(DEF),...S,profile:{...DEF.profile,...(S.profile||{})}};
 function migrate(){if(!S.eaten)S.eaten={};{const lim=new Date(today);lim.setDate(lim.getDate()-60);for(const d in S.eaten)if(new Date(d+"T12:00")<lim)delete S.eaten[d]}if(S.weights&&S.weights.some(w=>w.ex)){S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length&&S.screen==="app")seedWeights()}if(S.screen==="app"&&!S.weights.length)seedWeights();if(!S.startDate&&S.weights.length)S.startDate=S.weights[0].date}
-function save(local){try{localStorage.setItem("brisa-fit",JSON.stringify(S))}catch(e){}if(!local)schedulePush()}
+function save(local){try{localStorage.setItem("nuvifit",JSON.stringify(S));localStorage.removeItem("brisa-fit")}catch(e){}if(!local)schedulePush()}
 
 /* ---------- helpers ---------- */
 const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
@@ -1045,7 +1045,7 @@ function renderOB(){
 function renderPaywall(modal){
   const sel=S.plan;
   const html=`<div class="stack enter" style="gap:16px">
-    <div style="text-align:center;padding-top:6px"><span class="pill rose">${I(IC.star,13,2.2)} Brisa Premium</span><h1 style="font-size:28px;font-weight:800;margin-top:10px">Treina sem limites durante 7 dias</h1><p class="muted" style="margin:6px 0 0">Cancela quando quiseres antes do fim do teste.</p></div>
+    <div style="text-align:center;padding-top:6px"><span class="pill rose">${I(IC.star,13,2.2)} nuvifit Premium</span><h1 style="font-size:28px;font-weight:800;margin-top:10px">Treina sem limites durante 7 dias</h1><p class="muted" style="margin:6px 0 0">Cancela quando quiseres antes do fim do teste.</p></div>
     <div class="glass card stack" style="gap:10px">${["O plano completo para o teu objetivo","Todos os exercícios com demonstração animada","Receitas saudáveis com calorias e macros","Registo semanal de peso e IMC","Acompanhamento personalizado"].map(f=>`<div class="feat"><span style="color:var(--accent)">${I(IC.check,18,2.6)}</span>${f}</div>`).join("")}</div>
     <div class="stack" style="gap:12px">
       <button class="plan-opt glass press ${sel==="anual"?"sel":""}" data-a="plan:anual"><span class="save">POUPA 50%</span><span style="flex:1"><b style="display:block;font-size:17px">Anual</b><span class="muted small">59,99 € por ano · 7 dias grátis</span></span><b class="num">4,99 €<span class="muted small">/mês</span></b></button>
@@ -1256,7 +1256,7 @@ const FLAG_PT=`<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="12" heig
 const FLAG_UK=`<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg>`;
 function flags(){return `<div class="flags glass" role="group" aria-label="Idioma"><button class="flag ${S.lang==="pt"?"on":""}" data-a="lang:pt" aria-label="Português" aria-pressed="${S.lang==="pt"}">${FLAG_PT}</button><button class="flag ${S.lang==="en"?"on":""}" data-a="lang:en" aria-label="English" aria-pressed="${S.lang==="en"}">${FLAG_UK}</button></div>`}
 /* ---------- base de dados (Supabase) ---------- */
-const CFG=window.BRISA_CFG||null;
+const CFG=window.NUVIFIT_CFG||null;
 const BACKEND=!!(CFG&&window.supabase);
 const sb=BACKEND?window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const AUTH={busy:false,msg:"",kind:"",email:"",resend:false};
@@ -1532,7 +1532,7 @@ document.addEventListener("click",ev=>{
    case "clearEx":S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length)S.weights=[{date:iso(today),kg:S.profile.weight}];break;
    case "goal":S.profile.goal=arg;break;
    case "redo":S.screen="ob";S.step=2;break;
-   case "reset":try{localStorage.removeItem("brisa-fit")}catch(e){}S=structuredClone(DEF);break;
+   case "reset":try{localStorage.removeItem("nuvifit");localStorage.removeItem("brisa-fit")}catch(e){}S=structuredClone(DEF);break;
    case "start":if(arg==="r"){startWorkout("r");return}if(!premium()&&+arg>0){openSheet(sheetHead("")+renderPaywall(true));return}startWorkout(+arg);return;
    case "quit":closePlayer();return;
    case "closePlayer":closePlayer();return;
