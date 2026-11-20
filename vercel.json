@@ -20,7 +20,7 @@
      "value": "brisa-fit.vercel.app"
     }
    ],
-   "destination": "https://nuvifit.vercel.app/:path*",
+   "destination": "https://www.nuvifit.app/:path*",
    "permanent": true
   }
  ]
