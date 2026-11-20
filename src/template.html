@@ -122,12 +122,12 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 .chip.sel.dis{background:#6c6670;border-color:#6c6670}
 .warn{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(214,69,69,.09);color:#8f2b2b;font-size:13px;font-weight:500}
 .seg{display:flex;padding:3px;border-radius:13px;background:rgba(118,118,128,.14);position:relative}
-.seg button{flex:1;height:34px;border-radius:10px;font-weight:600;font-size:14px;transition:all .25s var(--ease)}
+.seg button{flex:1;height:36px;border-radius:10px;font-weight:600;font-size:14px;transition:all .25s var(--ease)}
 .seg button.sel{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12)}
 .field{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .field+.field{border-top:1px solid var(--hair)}
 .stepper{display:flex;align-items:center;gap:6px}
-.stepper button{width:34px;height:34px;border-radius:11px;background:rgba(118,118,128,.14);display:grid;place-items:center;font-size:20px;font-weight:600}
+.stepper button{width:40px;height:40px;border-radius:11px;background:rgba(118,118,128,.14);display:grid;place-items:center;font-size:20px;font-weight:600}
 .stepper input{width:64px;text-align:center;border:0;background:transparent;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
 .stepper input:focus{outline:none;background:rgba(255,255,255,.7);border-radius:8px}
 .loader{width:72px;height:72px}
@@ -208,7 +208,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 .zone .gifbox{flex:1;height:84px}
 .zone .rx{position:absolute;right:8px;bottom:6px;color:#fff;font-weight:800;font-size:17px;text-shadow:0 1px 6px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
 .zone .zn{position:absolute;left:8px;top:6px;color:#1d1a1f;font-weight:700;font-size:11.5px;background:rgba(255,255,255,.8);padding:2px 8px;border-radius:99px}
-.player .stagefig .gifbox{width:100%;aspect-ratio:16/10;border-radius:24px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.player .stagefig > .gifbox{width:100%;aspect-ratio:16/10;border-radius:24px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
 .lib{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .lib button{padding:10px;text-align:left;display:flex;flex-direction:column;gap:6px}
 .lib .thumb{width:100%;height:110px;border-radius:18px}
@@ -226,7 +226,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 @keyframes draw{to{stroke-dashoffset:0}}
 .avatar{width:64px;height:64px;border-radius:50%;background:var(--g-massa);display:grid;place-items:center;color:#fff;font-weight:800;font-size:24px}
 .flags{display:flex;gap:4px;padding:4px;border-radius:99px;flex:none}
-.flag{width:34px;height:26px;border-radius:99px;overflow:hidden;display:grid;place-items:center;opacity:.45;transition:all .25s var(--ease);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.flag{position:relative;width:36px;height:28px;border-radius:99px;display:grid;place-items:center;opacity:.45;transition:all .25s var(--ease);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .flag svg{width:100%;height:100%;display:block;border-radius:99px;object-fit:cover}
 .flag.on{opacity:1;transform:scale(1.04);box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--accent)}
 .note{font-size:12px;color:var(--ink-2);text-align:center;padding:0 12px}
@@ -242,13 +242,20 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 .grab{width:38px;height:5px;border-radius:5px;background:rgba(29,26,31,.2);margin:8px auto 0;flex:none}
 .sheet-body{overflow-y:auto;padding:12px 18px 34px;scrollbar-width:none}
 .sheet-body::-webkit-scrollbar{display:none}
-.xbtn{width:32px;height:32px;border-radius:50%;background:rgba(118,118,128,.16);display:grid;place-items:center;flex:none}
+.xbtn{width:36px;height:36px;border-radius:50%;background:rgba(118,118,128,.16);display:grid;place-items:center;flex:none;position:relative}
+.xbtn::after,.theme-btn::after,.flag::after,.linkbtn::after{content:"";position:absolute;inset:-5px}
 .photo-hero{position:relative;height:220px;border-radius:24px;overflow:hidden;display:grid;place-items:center}
 .photo-hero .bgimg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(22px) saturate(1.2);transform:scale(1.1)}
 .photo-hero img{position:relative;width:196px;height:196px;border-radius:22px;object-fit:cover;box-shadow:0 18px 40px -14px rgba(0,0,0,.45)}
 .ing{display:flex;gap:10px;align-items:center;padding:10px 0;width:100%;text-align:left}
 .ing+.ing{border-top:1px solid var(--hair)}
-.authin{border:0;background:transparent;text-align:right;flex:1;min-width:0;font-weight:600}
+.authin{border:0;background:transparent;text-align:right;flex:1;min-width:0;font-weight:600;padding:12px 0;margin:-12px 0}
+.linkbtn{position:relative;color:var(--accent);font-weight:700;font-size:13px;padding:8px 2px;margin:-8px -2px}
+.sec{font-size:20px}
+.sechead{padding:8px 4px 0}
+.chips.eq{display:grid;gap:8px}
+.chips.eq button{text-align:center;padding:10px 4px}
+.kcalbadge{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ffb36b,#ff8a5c);flex:none;box-shadow:0 10px 20px -10px rgba(255,138,92,.8)}
 .authmsg{font-size:13.5px;font-weight:600;padding:10px 12px;border-radius:12px;width:100%;text-align:left}
 .authmsg.err{background:rgba(214,69,69,.1);color:#c23b3b}
 .authmsg.ok{background:rgba(55,184,90,.12);color:#1f8a3e}
@@ -325,7 +332,7 @@ html[data-mode="dark"] .statusbar{color:var(--ink);background:linear-gradient(#1
 html[data-mode="dark"] [style*="rgba(255,111,145,.18),rgba(255,255,255,.6)"]{background:linear-gradient(135deg,rgba(255,111,145,.22),rgba(40,33,44,.6))!important}
 html[data-mode="dark"] .hero .btn{color:#1d1a1f}
 html[data-mode="dark"] .zone .zn{color:#1d1a1f}
-.theme-btn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ink)}
+.theme-btn{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--ink)}
 .toprow{display:flex;gap:6px;align-items:center}
 
 @media (prefers-reduced-motion:reduce){
@@ -700,7 +707,7 @@ const DICT={
 "Vamos resolver isso juntas":"Let's fix that together","Ver o meu plano":"See my plan","Ver todas":"See all","Versão gratuita":"Free version","Voltar":"Back","anos":"yrs",
 "kcal (estimativa)":"kcal (estimate)","kg até ao objetivo":"kg to goal","repetições":"reps","segundos":"seconds","treinos esta semana":"workouts this week","· exemplo":"· sample","Índice de massa corporal":"Body mass index",
 "Dia de recuperar":"Recovery day","Semana completa. Excelente!":"Week complete. Great job!","Sem receitas nesta categoria.":"No recipes in this category.","Sem receitas compatíveis com as tuas restrições.":"No recipes match your restrictions.",
-"Sem nome":"No name","Palavra-passe":"Password","Mínimo 6 caracteres":"At least 6 characters","A tua palavra-passe":"Your password","Entrar":"Sign in","A criar conta…":"Creating account…","A entrar…":"Signing in…","nome@email.com":"name@email.com","Email ou palavra-passe incorretos.":"Wrong email or password.","Ainda não confirmaste o teu email. Abre a mensagem que te enviámos.":"You haven't confirmed your email yet. Open the message we sent you.","Já existe uma conta com este email. Entra com ela.":"There's already an account with this email. Sign in with it.","A palavra-passe precisa de pelo menos 6 caracteres.":"Your password needs at least 6 characters.","Demasiadas tentativas. Espera um pouco e tenta de novo.":"Too many attempts. Wait a little and try again.","Não foi possível ligar ao servidor. Verifica a internet e tenta de novo.":"Couldn't reach the server. Check your connection and try again.","Escreve um email válido.":"Enter a valid email.","Escreve o email e a palavra-passe.":"Enter your email and password.","Podes criar uma conta agora ou mais tarde, se preferires.":"You can create an account now or later, if you prefer.","Com conta, o teu plano, o peso e os treinos ficam guardados.":"With an account, your plan, weight and workouts are saved.","Criar conta":"Create account","Continuar sem conta":"Continue without an account","Já tenho conta? Entrar":"Already have an account? Sign in","Agora não":"Not now","Bem-vinda de volta":"Welcome back","Entra na tua conta para recuperares o teu plano, as tuas escolhas e o teu progresso.":"Sign in to get back your plan, choices and progress.","Entrar com Apple":"Sign in with Apple","Entrar com Google":"Sign in with Google","Entrar com email":"Sign in with email","Protótipo: não há início de sessão real, os dados ficam só neste navegador.":"Prototype: there's no real sign-in, data stays in this browser only.","Ainda não tens conta":"You don't have an account yet","Cria uma conta para guardares o plano, as escolhas e o progresso.":"Create an account to save your plan, choices and progress.","Já tenho conta":"I have an account","As minhas escolhas e preferências":"My choices and preferences","Escolhas e preferências":"Choices and preferences","Treino":"Training","Corpo":"Body","Alimentação":"Food","App":"App","Terminar sessão":"Sign out","Conta":"Account","Aparência":"Appearance","Automático":"Automatic","Claro":"Light","Escuro":"Dark","Segue o tema claro ou escuro do teu iPhone.":"Follows your iPhone's light or dark theme.","A app fica sempre em tema claro.":"The app always uses the light theme.","A app fica sempre em tema escuro.":"The app always uses the dark theme.","Com base nas tuas 7 respostas":"Based on your 7 answers","Pausar":"Pause","Retomar":"Resume","Língua":"Language","Português":"Português","English":"English",
+"Sem nome":"No name","Sem halteres? Usa duas garrafas de água de 1,5 L.":"No dumbbells? Use two 1.5 L water bottles.","até ao objetivo":"to goal","Palavra-passe":"Password","Mínimo 6 caracteres":"At least 6 characters","A tua palavra-passe":"Your password","Entrar":"Sign in","A criar conta…":"Creating account…","A entrar…":"Signing in…","nome@email.com":"name@email.com","Email ou palavra-passe incorretos.":"Wrong email or password.","Ainda não confirmaste o teu email. Abre a mensagem que te enviámos.":"You haven't confirmed your email yet. Open the message we sent you.","Já existe uma conta com este email. Entra com ela.":"There's already an account with this email. Sign in with it.","A palavra-passe precisa de pelo menos 6 caracteres.":"Your password needs at least 6 characters.","Demasiadas tentativas. Espera um pouco e tenta de novo.":"Too many attempts. Wait a little and try again.","Não foi possível ligar ao servidor. Verifica a internet e tenta de novo.":"Couldn't reach the server. Check your connection and try again.","Escreve um email válido.":"Enter a valid email.","Escreve o email e a palavra-passe.":"Enter your email and password.","Podes criar uma conta agora ou mais tarde, se preferires.":"You can create an account now or later, if you prefer.","Com conta, o teu plano, o peso e os treinos ficam guardados.":"With an account, your plan, weight and workouts are saved.","Criar conta":"Create account","Continuar sem conta":"Continue without an account","Já tenho conta? Entrar":"Already have an account? Sign in","Agora não":"Not now","Bem-vinda de volta":"Welcome back","Entra na tua conta para recuperares o teu plano, as tuas escolhas e o teu progresso.":"Sign in to get back your plan, choices and progress.","Entrar com Apple":"Sign in with Apple","Entrar com Google":"Sign in with Google","Entrar com email":"Sign in with email","Protótipo: não há início de sessão real, os dados ficam só neste navegador.":"Prototype: there's no real sign-in, data stays in this browser only.","Ainda não tens conta":"You don't have an account yet","Cria uma conta para guardares o plano, as escolhas e o progresso.":"Create an account to save your plan, choices and progress.","Já tenho conta":"I have an account","As minhas escolhas e preferências":"My choices and preferences","Escolhas e preferências":"Choices and preferences","Treino":"Training","Corpo":"Body","Alimentação":"Food","App":"App","Terminar sessão":"Sign out","Conta":"Account","Aparência":"Appearance","Automático":"Automatic","Claro":"Light","Escuro":"Dark","Segue o tema claro ou escuro do teu iPhone.":"Follows your iPhone's light or dark theme.","A app fica sempre em tema claro.":"The app always uses the light theme.","A app fica sempre em tema escuro.":"The app always uses the dark theme.","Com base nas tuas 7 respostas":"Based on your 7 answers","Pausar":"Pause","Retomar":"Resume","Língua":"Language","Português":"Português","English":"English",
 "4,99 €":"€4.99","9,99 €":"€9.99","Fechar o painel":"Close"
 };
 const PATTERNS=[
@@ -772,7 +779,7 @@ const premium=()=>S.sub==="trial";
 /* ---------- onboarding ---------- */
 const OB_STEPS=7;
 function obSegs(){return `<div class="segs" aria-label="Passo ${Math.min(S.step+1,7)} de 7">${Array.from({length:OB_STEPS},(_,i)=>`<i class="${i<=S.step?"on":""}"></i>`).join("")}</div>`}
-function optionHTML(sel,title,sub,action,badge){return `<button class="option glass press ${sel?"sel":""}" data-a="${action}">${badge||'<span class="dot"></span>'}<span style="flex:1"><span class="ot" style="display:block">${title}</span>${sub?`<span class="os">${sub}</span>`:""}</span>${badge?'<span class="dot"></span>':""}</button>`}
+function optionHTML(sel,title,sub,action,badge){return `<button class="option glass press ${sel?"sel":""}" data-a="${action}">${badge||""}<span style="flex:1"><span class="ot" style="display:block">${title}</span>${sub?`<span class="os">${sub}</span>`:""}</span><span class="dot"></span></button>`}
 function stepper(k,label,unit,step=1){return `<div class="field"><label for="in-${k}" style="font-weight:600">${label}</label><div class="stepper"><button data-a="bump" data-k="${k}" data-d="${-step}" aria-label="Menos">−</button><input id="in-${k}" data-in="${k}" inputmode="decimal" value="${dec(S.profile[k])}"><span class="muted small" style="width:26px">${unit}</span><button data-a="bump" data-k="${k}" data-d="${step}" aria-label="Mais">+</button></div></div>`}
 function renderOB(){
   const p=S.profile;let body="",foot="";
@@ -792,8 +799,8 @@ function renderOB(){
    case 4:
     body=`<h1 class="title2" style="font-size:26px;padding:0 4px">Como é a tua rotina?</h1>
      <div class="glass card stack"><span class="eyebrow">Onde vais treinar</span><div class="seg">${[["casa","Em casa"],["gin","No ginásio"]].map(([k,t])=>`<button class="${p.place===k?"sel":""}" data-a="set:place:${k}">${t}</button>`).join("")}</div>
-     <span class="eyebrow">Dias por semana</span><div class="chips">${[3,4,5].map(d=>`<button class="chip press ${p.days===d?"sel":""}" data-a="set:days:${d}">${d} dias</button>`).join("")}</div>
-     <span class="eyebrow">Tempo por treino</span><div class="chips">${[15,20,30,45].map(d=>`<button class="chip press ${p.minutes===d?"sel":""}" data-a="set:minutes:${d}">${d} min</button>`).join("")}</div></div>`;
+     <span class="eyebrow">Dias por semana</span><div class="chips eq" style="grid-template-columns:repeat(3,1fr)">${[3,4,5].map(d=>`<button class="chip press ${p.days===d?"sel":""}" data-a="set:days:${d}">${d} dias</button>`).join("")}</div>
+     <span class="eyebrow">Tempo por treino</span><div class="chips eq" style="grid-template-columns:repeat(4,1fr)">${[15,20,30,45].map(d=>`<button class="chip press ${p.minutes===d?"sel":""}" data-a="set:minutes:${d}">${d} min</button>`).join("")}</div></div>`;
     foot=`<button class="btn press" data-a="next">Continuar</button>`;break;
    case 5:
     body=`<h1 class="title2" style="font-size:26px;padding:0 4px">Sobre ti</h1><p class="muted" style="margin:-8px 4px 0">Usamos estes dados para calcular o teu IMC e as calorias do dia.</p>
@@ -832,7 +839,7 @@ function renderOB(){
     foot=`<div class="stack" style="gap:10px"><button class="btn press" data-a="signin" ${AUTH.busy?"disabled":""}>${AUTH.busy?"A entrar…":"Entrar"}</button><button class="btn ghost" data-a="back">Voltar</button>${BACKEND?"":`<p class="note">Protótipo: não há início de sessão real, os dados ficam só neste navegador.</p>`}</div>`;break;
   }
   if(S.editOne&&foot)foot=`<button class="btn press" data-a="next">Guardar</button>`;
-  const back=S.step>0&&S.step!==7?`<button class="xbtn press" data-a="back" aria-label="Voltar" style="transform:scaleX(-1)">${I(IC.chev,18,2.4)}</button>`:`<span style="width:32px"></span>`;
+  const back=S.step>0&&S.step!==7?`<button class="xbtn press" data-a="back" aria-label="Voltar" style="transform:scaleX(-1)">${I(IC.chev,18,2.4)}</button>`:`<span style="width:36px;flex:none"></span>`;
   return `<div class="screen obs top-safe ${S.step===6?"fixedlay":""}"><div class="ob">${S.step<7?`<div class="row" style="padding:0 4px">${back}<div style="flex:1">${obSegs()}</div>${topControls()}</div>`:`<div class="row between" style="padding:0 4px">${back}${topControls()}</div>`}<div class="ob-body enter">${body}</div>${foot?`<div class="enter">${foot}</div>`:""}</div></div>`;
 }
 function renderPaywall(modal){
@@ -886,7 +893,7 @@ function renderHoje(){
      <button class="tile glass press" style="text-align:left" data-a="tab:progresso"><span class="muted small row" style="gap:5px">${I(IC.scale,15,2)}Peso</span><span class="big num">${kg(w)}<span class="muted" style="font-size:14px"> kg</span></span><span class="tiny" style="font-weight:700;color:${(p.goal==="massa"?diff>=0:diff<=0)?"#1f8a3e":"#c63a62"}">${diff>0?"+":""}${kg(diff)} kg em ${S.weights.length-1} semanas</span></button>
      <button class="tile glass press" style="text-align:left" data-a="tab:progresso"><span class="muted small row" style="gap:5px">${I(IC.chart,15,2)}IMC</span><span class="big num">${kg(b)}</span><span class="tiny" style="font-weight:700;color:${cat[1]}">${cat[0]}</span></button>
    </div>
-   <div class="row between" style="padding:6px 4px 0"><h2 class="title2" style="font-size:20px">Sugestão para hoje</h2><button class="small" style="color:var(--accent);font-weight:700" data-a="tab:nutricao">Ver todas</button></div>
+   <div class="row between sechead"><h2 class="title2 sec">Sugestão para hoje</h2><button class="linkbtn" data-a="tab:nutricao">Ver todas</button></div>
    ${rec?mealCard(rec.r,0,rec.a):`<div class="glass card small muted">Sem receitas compatíveis com as tuas restrições.</div>`}
    <div class="glass card row" style="gap:12px;align-items:flex-start"><span class="pill acc" style="padding:8px">${I(IC.leaf,16,2.2)}</span><div><b>Dica do dia</b><div class="small muted">Bebe um copo de água antes de cada refeição e procura incluir proteína em todas: ajuda a controlar a fome e a recuperar do treino.</div></div></div>
   </div>`;
@@ -901,12 +908,12 @@ function renderTreinos(){
   return `<div class="screen top-safe enter">
    <div class="head"><span class="eyebrow">${g.short} · ${LEVELS[p.level]}</span><h1 class="large-title">Treinos</h1></div>
    <div class="glass card row" style="gap:12px"><span class="badge" style="width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;background:${g.grad};flex:none">${I(g.icon,22,2.1)}</span><div style="flex:1"><b>${p.days} treinos por semana</b><div class="small muted">${p.minutes} min · ${p.place==="casa"?"em casa, com peso corporal ou halteres":"no ginásio"}</div></div></div>
-   <div class="row between" style="padding:4px 4px 0"><h2 class="title2" style="font-size:20px">Rotina de chão 20 × 3</h2><span class="pill acc">${I(IC.clock,12,2.2)} 15 min</span></div>
+   <div class="row between sechead"><h2 class="title2 sec">Rotina de chão 20 × 3</h2><span class="pill acc">${I(IC.clock,12,2.2)} 15 min</span></div>
    <div class="glass" style="padding:4px">${ROUTINE.ex.map(e=>`<button class="zone press" data-a="ex:${e.id}"><span class="zl">${e.zone}</span><span class="gifbox" style="--gbg:${GBG[e.id]||"#cfced0"}"><img src="${GIF[e.id]}" alt="Demonstração animada: ${EX[e.id].name}"><span class="zn">${EX[e.id].name}</span><span class="rx">20 x 3</span></span></button>`).join("")}</div>
    <button class="btn press" data-a="start:r">${I(IC.play,15)} Começar rotina de chão</button>
-   <h2 class="title2" style="font-size:20px;padding:4px 4px 0">O teu plano semanal</h2>
+   <h2 class="title2 sec sechead">O teu plano semanal</h2>
    <div class="stack" style="gap:10px">${pl.map((d,i)=>{const locked=!premium()&&i>0;return `<button class="dayc glass press" data-a="${locked?"paywall":"day:"+i}"><span class="n" style="background:${g.grad}">${i+1}</span><span style="flex:1;min-width:0"><span class="tiny muted" style="font-weight:700">${DIAL[sc[i]].toUpperCase()}</span><b style="display:block;font-size:16.5px">${d.name}</b><span class="small muted">${d.ex.length} exercícios · ${p.minutes} min</span></span>${locked?`<span class="pill" style="background:#1d1a1f;color:#fff;border:0">${I(IC.lock,12,2.4)}</span>`:`<span class="chev">${I(IC.chev,18,2.2)}</span>`}</button>`}).join("")}</div>
-   <h2 class="title2" style="font-size:20px;padding:8px 4px 0">Biblioteca de exercícios</h2>
+   <h2 class="title2 sec sechead">Biblioteca de exercícios</h2>
    <div class="lib">${Object.keys(EX).map(id=>`<button class="glass press" data-a="ex:${id}">${media(id,"thumb")}<b style="font-size:14.5px">${EX[id].name}</b><span class="tiny muted">${EX[id].muscles}</span></button>`).join("")}</div>
   </div>`;
 }
@@ -917,10 +924,10 @@ function renderNutricao(){
   const mb=(l,v,max,c)=>`<div class="macro"><div class="small"><b style="display:block">${l}</b><span class="muted num">${v} g</span></div><div class="bar"><b style="width:${Math.min(100,v/max*100)}%;background:${c}"></b></div></div>`;
   return `<div class="screen top-safe enter">
    <div class="head"><span class="eyebrow">Para ${GOALS[S.profile.goal].short.toLowerCase()}</span><h1 class="large-title">Nutrição</h1></div>
-   <div class="glass card stack"><div class="row" style="gap:14px">${ring(.62,70,"#ff8a5c")}<div><span class="muted small">Meta diária</span><div class="title2 num">${t.kcal} kcal</div><span class="tiny muted">Estimativa pela fórmula de Mifflin-St Jeor</span></div></div>
+   <div class="glass card stack"><div class="row" style="gap:14px"><span class="kcalbadge">${I(IC.flame,26,2.2)}</span><div><span class="muted small">Meta diária</span><div class="title2 num">${t.kcal} kcal</div><span class="tiny muted">Estimativa pela fórmula de Mifflin-St Jeor</span></div></div>
      <div class="row" style="gap:12px;align-items:flex-end">${mb("Proteína",t.prot,200,"var(--rose)")}${mb("Hidratos",t.carb,300,"#ffb36b")}${mb("Gordura",t.fat,120,"var(--accent)")}</div></div>
-   <div class="chips" style="flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px">${cats.map(c=>`<button class="chip press ${S.meal===c?"sel":""}" style="white-space:nowrap" data-a="meal:${c}">${c}</button>`).join("")}</div>
    <button class="glass card row press" style="gap:12px;text-align:left;width:100%" data-a="editExcl"><span class="pill" style="padding:8px;background:rgba(214,69,69,.1);color:#b83a3a;border-color:transparent">${I(IC.leaf,16,2.2)}</span><span style="flex:1;min-width:0"><b>Alergias e preferências</b><span class="small muted" style="display:block">${esc(exclSummary())}${hiddenN?` · ${hiddenN} receita${hiddenN>1?"s":""} oculta${hiddenN>1?"s":""}`:""}</span></span><span class="chev">${I(IC.chev,18,2.2)}</span></button>
+   <div class="chips" style="flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px">${cats.map(c=>`<button class="chip press ${S.meal===c?"sel":""}" style="white-space:nowrap" data-a="meal:${c}">${c}</button>`).join("")}</div>
    <div class="stack" style="gap:10px">${list.map(x=>mealCard(x.r,x.i,x.a)).join("")||'<p class="muted" style="text-align:center">Sem receitas nesta categoria.</p>'}</div>
    <p class="note">Valores aproximados por porção. Para um plano alimentar personalizado, fala com uma nutricionista.</p>
   </div>`;
@@ -952,15 +959,15 @@ function renderProgresso(){
    <div class="head row between" style="align-items:flex-end"><div><span class="eyebrow">Semana a semana</span><h1 class="large-title">Progresso</h1></div><button class="btn sm press" data-a="logw">${I(IC.plus,16,2.6)} Peso</button></div>
    <div class="glass card stack chart"><div class="row between"><div class="seg" style="width:170px">${[["peso","Peso"],["imc","IMC"]].map(([k,t])=>`<button class="${S.chartMode===k?"sel":""}" data-a="chart:${k}">${t}</button>`).join("")}</div>${hasEx?`<span class="pill">Dados de exemplo</span>`:""}</div>${chartSVG()}</div>
    <div class="grid2">
-    <div class="tile glass"><span class="muted small">Início</span><span class="big num">${kg(first)}</span><span class="tiny muted">kg</span></div>
-    <div class="tile glass"><span class="muted small">Atual</span><span class="big num">${kg(w)}</span><span class="tiny" style="font-weight:700;color:#1f8a3e">${w-first>0?"+":""}${kg(w-first)} kg</span></div>
-    <div class="tile glass"><span class="muted small">Objetivo</span><span class="big num">${kg(p.target)}</span><span class="tiny muted">kg</span></div>
-    <div class="tile glass"><span class="muted small">${left>0?"Faltam":"Para ganhar"}</span><span class="big num">${kg(Math.abs(left))}</span><span class="tiny muted">kg até ao objetivo</span></div>
+    <div class="tile glass"><span class="muted small">Início</span><span class="big num">${kg(first)}<span class="muted" style="font-size:14px;font-weight:600"> kg</span></span></div>
+    <div class="tile glass"><span class="muted small">Atual</span><span class="big num">${kg(w)}<span class="muted" style="font-size:14px;font-weight:600"> kg</span></span><span class="tiny" style="font-weight:700;color:${(p.goal==="massa"?w-first>=0:w-first<=0)?"#1f8a3e":"#c63a62"}">${w-first>0?"+":""}${kg(w-first)} kg</span></div>
+    <div class="tile glass"><span class="muted small">Objetivo</span><span class="big num">${kg(p.target)}<span class="muted" style="font-size:14px;font-weight:600"> kg</span></span></div>
+    <div class="tile glass"><span class="muted small">${left>0?"Faltam":"Para ganhar"}</span><span class="big num">${kg(Math.abs(left))}<span class="muted" style="font-size:14px;font-weight:600"> kg</span></span><span class="tiny muted">até ao objetivo</span></div>
    </div>
    <div class="glass card"><div class="row between"><div><span class="muted small">Índice de massa corporal</span><div class="row" style="gap:10px;align-items:baseline"><span class="big num" style="font-size:30px;font-weight:800">${kg(b)}</span><b style="color:${cat[1]}">${cat[0]}</b></div></div></div>
-     <div class="gauge"><i style="left:${pos}%"></i></div><div class="row between tiny muted num"><span>15</span><span>18,5</span><span>25</span><span>30</span><span>40</span></div>
+     <div class="gauge"><i style="left:${pos}%"></i></div><div class="row between tiny muted num"><span>15</span><span>${dec(18.5)}</span><span>25</span><span>30</span><span>40</span></div>
      <p class="small muted" style="margin:10px 0 0">Para ${p.height} cm, o intervalo de peso saudável é <b class="num" style="color:var(--ink)">${kg(18.5*hm)} – ${kg(24.9*hm)} kg</b>. O IMC é uma referência geral e não mede músculo nem gordura.</p></div>
-   <h2 class="title2" style="font-size:20px;padding:4px 4px 0">Registos</h2>
+   <h2 class="title2 sec sechead">Registos</h2>
    <div class="glass" style="padding:2px 0">${S.weights.slice().reverse().map((x,i,a)=>{const d=new Date(x.date+"T12:00");const prev=a[i+1];const df=prev?x.kg-prev.kg:0;return `<div class="listrow"><span>${d.getDate()} ${MES[d.getMonth()]}${x.ex?' <span class="tiny muted">· exemplo</span>':""}</span><span class="row" style="gap:10px"><span class="small num" style="color:${df<0?"#1f8a3e":df>0?"#c63a62":"var(--ink-2)"}">${prev?(df>0?"+":"")+kg(df):"—"}</span><b class="num">${kg(x.kg)} kg</b></span></div>`}).join("")}</div>
    ${hasEx?`<button class="btn ghost" data-a="clearEx">Apagar dados de exemplo</button>`:""}
   </div>`;
@@ -975,7 +982,7 @@ function renderPerfil(){
    ${A?`<div class="glass card row" style="gap:14px"><span class="avatar" style="background:${g.grad}">${esc(ini)}</span><div style="flex:1;min-width:0"><b style="font-size:19px">${esc(p.name||"Sem nome")}</b><div class="small muted">${p.age} anos · ${p.height} cm</div><span class="pill acc" style="margin-top:6px">${I(IC.check,12,2.6)} ${A.email?esc(A.email):"Conta "+A.method}</span></div></div>`
    :`<div class="glass card stack" style="gap:12px"><div class="row" style="gap:12px;align-items:flex-start"><span class="pill rose" style="padding:8px">${I(IC.user,16,2.2)}</span><div><b>Ainda não tens conta</b><div class="small muted">Cria uma conta para guardares o plano, as escolhas e o progresso.</div></div></div><div class="row" style="gap:8px"><button class="btn sm press" style="flex:1" data-a="newAccount">Criar conta</button><button class="btn sm light press" style="flex:1" data-a="login">Já tenho conta</button></div></div>`}
    <div class="glass card row" style="gap:12px;${premium()?"":"background:linear-gradient(135deg,rgba(255,111,145,.18),rgba(255,255,255,.6))"}"><span class="pill ${premium()?"acc":"rose"}" style="padding:8px">${I(IC.star,16,2.2)}</span><div style="flex:1"><b>${premium()?"Premium · teste grátis":"Versão gratuita"}</b><div class="small muted">${premium()?"Termina a "+(()=>{const d=new Date(today);d.setDate(d.getDate()+7);return d.getDate()+" "+MES[d.getMonth()]})()+" · plano "+S.plan:"1 treino e 2 receitas desbloqueados"}</div></div>${premium()?"":`<button class="btn sm press" data-a="paywall">Ativar</button>`}</div>
-   <h2 class="title2" style="font-size:20px;padding:6px 4px 0">${A?"As minhas escolhas e preferências":"Escolhas e preferências"}</h2>
+   <h2 class="title2 sec sechead">${A?"As minhas escolhas e preferências":"Escolhas e preferências"}</h2>
    ${A?`<p class="small muted" style="margin:0 4px">Guardadas na tua conta desde ${since}. Toca numa opção para a alterar.</p>`:""}
    <span class="eyebrow" style="padding:4px 4px 0">Treino</span>
    <div class="glass card stack" style="gap:10px"><span class="small muted">Objetivo</span><div class="seg">${Object.entries(GOALS).map(([k,v])=>`<button class="${p.goal===k?"sel":""}" data-a="goal:${k}" style="font-size:13px">${v.short}</button>`).join("")}</div><span class="small muted">Ao mudar o objetivo, o plano de treino e as calorias são recalculados.</span></div>
