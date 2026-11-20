@@ -997,8 +997,8 @@ function renderOB(){
   const p=S.profile;let body="",foot="";
   switch(S.step){
    case 0:
-    body=`<div class="ob-card glass"><div class="ob-demo">${media("abdominal")}</div><h1>Começas a treinar e desistes sempre?</h1><p>Não és a única. Falta tempo e motivação, e os planos genéricos não ajudam.</p></div>`;
-    foot=`<button class="btn press" data-a="next">Sim, sou eu</button>`;break;
+    body=`<div class="ob-card glass"><h1>Começas a treinar e desistes sempre?</h1><p>Não és a única. Falta tempo e motivação, e os planos genéricos não ajudam.</p></div>`;
+    foot=`<div class="stack" style="gap:2px"><button class="btn press" data-a="next">Sim, sou eu</button><button class="acc-link press" data-a="login">Já tenho conta? Entrar</button></div>`;break;
    case 1:
     body=`<div class="ob-card glass"><div class="ob-demo">${media("agachamento")}</div><h1>Vamos resolver isso juntas</h1><p>Treinos curtos, ao teu ritmo, que encaixam no teu dia. Com receitas simples para acompanhar.</p></div><p class="ob-note">Começa o teu primeiro treino em 2 minutos.</p>`;
     foot=`<button class="btn press" data-a="next">Continuar</button>`;break;
@@ -1302,12 +1302,13 @@ async function pullAll(){
       if(fp.data){S.profile.excl=[...fp.data.allergies,...fp.data.dislikes];S.profile.likes=fp.data.likes;S.profile.other=fp.data.other_excluded}
       if(we.data&&we.data.length)S.weights=we.data.map(w=>({date:w.entry_date,kg:+w.weight_kg}));
       if(ml&&ml.data&&ml.data.length){S.eaten={};ml.data.forEach(x=>{(S.eaten[x.log_date]=S.eaten[x.log_date]||[]).push(x.recipe_id)})}if(ws.data){S.done={};ws.data.filter(x=>x.routine==="plan").forEach(x=>{S.done[x.session_date]=x.plan_day})}
-      if(S.screen==="ob"&&S.step>=7){S.screen="app"}
+      if(S.screen==="ob"&&S.step!==10){S.screen="app";S.tab=S.tab||"hoje";if(!S.weights.length)seedWeights()}HAS_REMOTE=true;
       applyLang();applyTheme();
-    }else{pulling=false;await pushAll()}
+    }else{HAS_REMOTE=false;pulling=false;if(S.screen==="app"||S.step>=8)await pushAll()}
   }catch(e){console.warn("pull",e)}
   pulling=false;SYNCING=false;save(true);render();
 }
+let HAS_REMOTE=false;
 async function onSession(session){
   if(!session){uid=null;return}
   uid=session.user.id;
@@ -1383,7 +1384,8 @@ async function doSignin(){
   AUTH.email=email;AUTH.resend=false;
   const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
   if(error){AUTH.resend=error.message==="Email not confirmed";return setAuth(errMsg(error),"err")}
-  AUTH.msg="";AUTH.busy=false;S.tab="perfil";S.screen="app";await onSession(data.session);
+  AUTH.msg="";AUTH.busy=false;const wasApp=S.screen==="app"||S.accFrom==="app";S.tab=wasApp?"perfil":"hoje";await onSession(data.session);
+  if(HAS_REMOTE||wasApp){S.screen="app"}else{S.screen="ob";S.step=2;AUTH.msg="";}save();render();
 }
 async function logMeal(id,d,add){if(!BACKEND||!uid)return;try{if(add)await sb.from("meal_logs").upsert({user_id:uid,log_date:d,recipe_id:id},{onConflict:"user_id,log_date,recipe_id"});else await sb.from("meal_logs").delete().eq("user_id",uid).eq("log_date",d).eq("recipe_id",id)}catch(e){}}
 async function logWorkout(day){if(!BACKEND||!uid)return;try{await sb.from("workout_sessions").insert({user_id:uid,session_date:iso(today),plan_day:day==="r"?null:day,routine:day==="r"?"floor":"plan"})}catch(e){}}
@@ -1506,7 +1508,7 @@ document.addEventListener("click",ev=>{
    case "accNow":AUTH.msg="";S.accFrom="plan";S.step=10;break;
    case "accLater":S.step=9;break;
    case "accSkip":if(S.accFrom==="app"){S.screen="app"}else S.step=9;break;
-   case "login":AUTH.msg="";S.accFrom=S.screen==="app"?"app":"plan";S.screen="ob";S.step=11;break;
+   case "login":AUTH.msg="";S.accFrom=S.screen==="app"?"app":(S.step===0?"intro":"plan");S.screen="ob";S.step=11;break;
    case "editProfile":sheetProfile();return;
    case "saveProfile":saveProfile();return;
    case "changePass":sheetNewPass();return;
@@ -1520,7 +1522,7 @@ document.addEventListener("click",ev=>{
    case "addOther":{const i=document.getElementById("otherIn");const v=(i&&i.value||"").trim().slice(0,30);if(!v)return;S.profile.other=[...(S.profile.other||[]),v];save();refreshExcl();return;}
    case "rmOther":S.profile.other=(S.profile.other||[]).filter((_,i)=>i!==+arg);save();refreshExcl();return;
    case "editExcl":sheetExcl();return;
-   case "back":if(S.editOne){S.editOne=false;S.screen="app";break}S.step=S.step===11||S.step===10?(S.accFrom==="app"?(S.screen="app",S.step):8):Math.max(0,S.step===8?6:S.step-1);break;
+   case "back":if(S.editOne){S.editOne=false;S.screen="app";break}S.step=S.step===11||S.step===10?(S.accFrom==="app"?(S.screen="app",S.step):S.accFrom==="intro"?0:8):Math.max(0,S.step===8?6:S.step-1);break;
    case "set":S.profile[arg]=isNaN(+arg2)?arg2:+arg2;save();softRender();return;
    case "bump":{const k=el.dataset.k;S.profile[k]=+(S.profile[k]+ +el.dataset.d).toFixed(1);clampProfile();save();const inp=document.getElementById("in-"+k);if(inp)inp.value=dec(S.profile[k]);if(S.screen==="app")softRender();return;}
    case "build":clampProfile();if(S.editOne){S.editOne=false;S.screen="app";save();render();return}seedWeights();S.step=7;save();render();setTimeout(()=>{if(S.step===7){S.step=8;save();render()}},reduce?600:3400);return;
