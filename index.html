@@ -949,6 +949,9 @@ const PATTERNS=[
 /* ---------- state ---------- */
 const DEF={startDate:null,account:null,theme:"light",lang:"pt",screen:"ob",step:0,tab:"hoje",sub:"none",profile:{name:"",goal:"massa",level:"ini",place:"casa",days:4,minutes:20,age:30,height:165,weight:68,target:62,excl:[],other:[]},weights:[],done:{},eaten:{},meal:"Todas",chartMode:"peso",plan:"anual"};
 let S;
+/* endereço antigo: leva para nuvifit.vercel.app, com os dados guardados neste telemóvel */
+if(location.hostname==="brisa-fit.vercel.app"){let h=location.hash;try{const d=localStorage.getItem("nuvifit")||localStorage.getItem("brisa-fit");if(d&&(!h||h==="#"))h="#nvm="+encodeURIComponent(btoa(unescape(encodeURIComponent(d))))}catch(e){}location.replace("https://nuvifit.vercel.app"+location.pathname+location.search+h)}
+try{if(location.hash.startsWith("#nvm=")){const d=decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(5)))));JSON.parse(d);if(!localStorage.getItem("nuvifit"))localStorage.setItem("nuvifit",d);history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
 try{S=JSON.parse(localStorage.getItem("nuvifit")||localStorage.getItem("brisa-fit"))||structuredClone(DEF)}catch(e){S=structuredClone(DEF)}
 S={...structuredClone(DEF),...S,profile:{...DEF.profile,...(S.profile||{})}};
 function migrate(){if(!S.eaten)S.eaten={};{const lim=new Date(today);lim.setDate(lim.getDate()-60);for(const d in S.eaten)if(new Date(d+"T12:00")<lim)delete S.eaten[d]}if(S.weights&&S.weights.some(w=>w.ex)){S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length&&S.screen==="app")seedWeights()}if(S.screen==="app"&&!S.weights.length)seedWeights();if(!S.startDate&&S.weights.length)S.startDate=S.weights[0].date}
