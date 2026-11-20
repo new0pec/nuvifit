@@ -174,7 +174,14 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 /* cards */
 .card{padding:16px}
 .hero{border-radius:28px;padding:20px;color:#fff;position:relative;overflow:hidden;box-shadow:0 20px 40px -18px rgba(240,80,110,.55)}
-.hero .fig-wrap{position:absolute;right:-6px;bottom:-4px;width:170px;opacity:.95}
+.hero .fig-wrap{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:118px;height:118px;border-radius:22px;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 14px 28px -12px rgba(0,0,0,.45)}
+.hero .fig-wrap .gifbox{width:100%;height:100%;border-radius:0}
+.hero > .stack{max-width:calc(100% - 132px)}
+.ob-demo{width:100%;max-width:260px;aspect-ratio:16/10;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px -16px rgba(0,0,0,.35)}
+.ob-demo .gifbox{width:100%;height:100%;border-radius:0}
+.ob-demo:has(.fit),.done-demo:has(.fit){aspect-ratio:1/1;max-width:190px;width:190px}
+.done-demo{width:220px;aspect-ratio:16/10;border-radius:22px;overflow:hidden;box-shadow:0 14px 30px -16px rgba(0,0,0,.35)}
+.done-demo .gifbox{width:100%;height:100%;border-radius:0}
 .hero h2{font-size:24px;font-weight:800;max-width:12ch}
 .hero .meta{display:flex;gap:12px;font-size:13.5px;font-weight:600;opacity:.95}
 .hero .btn{background:#fff;color:var(--ink);width:auto;padding:0 20px;height:44px;font-size:15px;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
@@ -203,7 +210,10 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 .thumb svg{width:100%;height:100%}
 .gifbox{position:relative;overflow:hidden;border-radius:16px;background:var(--gbg,#cfced0)}
 .gifbox img{width:100%;height:100%;object-fit:cover;display:block}
-.gifbox.fit img{object-fit:contain}
+.gifbox.fit img.main{object-fit:contain;position:relative}
+.gifbox img.bgfill{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(14px) saturate(.9);opacity:.9}
+.exmedia>.gifbox{display:block;width:100%;aspect-ratio:16/10;border-radius:24px}
+.player .stagefig > .gifbox.fit,.exmedia>.gifbox.fit{aspect-ratio:1/1;max-width:300px;margin:0 auto;width:100%}
 .thumb.gifbox{width:88px;height:58px}
 .lib .thumb.gifbox{width:100%;height:110px}
 .zone{display:flex;align-items:stretch;gap:10px;padding:8px;width:100%;text-align:left}
@@ -431,9 +441,9 @@ const EX={
   A:{h:[40,134],n:[53,138],p:[96,140],k:[118,118],f:[134,145],e:[56,124],w:[44,128]},
   B:{h:[52,112],n:[61,123],p:[96,140],k:[118,118],f:[134,145],e:[70,108],w:[54,110]}}
 };
-const GIF={abdominal:"__GIF_abdominal__",ponte:"__GIF_ponte__",coice:"__GIF_coice__",flexao:"__GIF_flexao__",superman:"__GIF_superman__",agachamento:"__GIF_agachamento__",lateral:"__GIF_lateral__"};
-const GBG={agachamento:"#9a9ca1"};
-function media(id,cls=""){if(GIF[id])return `<span class="gifbox ${cls} ${GBG[id]?"fit":""}" style="--gbg:${GBG[id]||"#cfced0"}"><img src="${GIF[id]}" alt="Demonstração animada: ${EX[id].name}"></span>`;return cls?`<span class="${cls}">${figSVG(id)}</span>`:figSVG(id)}
+const GIF={abdominal:"__GIF_abdominal__",ponte:"__GIF_ponte__",coice:"__GIF_coice__",flexao:"__GIF_flexao__",superman:"__GIF_superman__",agachamento:"__GIF_agachamento__",lateral:"__GIF_lateral__",afundo:"__GIF_afundo__",prancha:"__GIF_prancha__",polichinelos:"__GIF_polichinelos__",elevacao:"__GIF_elevacao__",escaladores:"__GIF_escaladores__",remada:"__GIF_remada__"};
+const GBG={agachamento:"#9a9ca1",afundo:"#d3d5d8",polichinelos:"#848587",elevacao:"#9a9ca2",remada:"#9a9ba0"};
+function media(id,cls=""){if(GIF[id])return `<span class="gifbox ${cls} ${GBG[id]?"fit":""}" style="--gbg:${GBG[id]||"#cfced0"}">${GBG[id]?`<img class="bgfill" src="${GIF[id]}" alt="" aria-hidden="true">`:""}<img class="main" src="${GIF[id]}" alt="Demonstração animada: ${EX[id].name}"></span>`;return cls?`<span class="${cls}">${figSVG(id)}</span>`:figSVG(id)}
 const LIMBS=[["n","p"],["p","k"],["k","f"],["n","e"],["e","w"]];
 function farPose(P,ex){const o={};for(const k of ["k","f","e","w"]){const fk=k+"1";o[fk]=P[fk]||(ex.front?P[k]:[P[k][0]-5,P[k][1]-1]);}return o}
 function figSVG(id,cls=""){
@@ -791,10 +801,10 @@ function renderOB(){
   const p=S.profile;let body="",foot="";
   switch(S.step){
    case 0:
-    body=`<div class="ob-card glass"><div style="width:120px">${figSVG("prancha")}</div><h1>Começas a treinar e desistes sempre?</h1><p>Não és a única. Falta tempo e motivação, e os planos genéricos não ajudam.</p></div>`;
+    body=`<div class="ob-card glass"><div class="ob-demo">${media("prancha")}</div><h1>Começas a treinar e desistes sempre?</h1><p>Não és a única. Falta tempo e motivação, e os planos genéricos não ajudam.</p></div>`;
     foot=`<button class="btn press" data-a="next">Sim, sou eu</button>`;break;
    case 1:
-    body=`<div class="ob-card glass"><div style="width:140px">${figSVG("agachamento")}</div><h1>Vamos resolver isso juntas</h1><p>Treinos curtos, ao teu ritmo, que encaixam no teu dia. Com receitas simples para acompanhar.</p></div>`;
+    body=`<div class="ob-card glass"><div class="ob-demo">${media("agachamento")}</div><h1>Vamos resolver isso juntas</h1><p>Treinos curtos, ao teu ritmo, que encaixam no teu dia. Com receitas simples para acompanhar.</p></div>`;
     foot=`<button class="btn press" data-a="next">Continuar</button>`;break;
    case 2:
     body=`<h1 class="title2" style="font-size:26px;padding:0 4px">Qual é o teu objetivo?</h1><div class="stack">${Object.entries(GOALS).map(([k,g])=>optionHTML(p.goal===k,g.label,g.desc,`set:goal:${k}`,`<span class="badge" style="background:${g.grad}">${I(g.icon,22,2.1)}</span>`)).join("")}</div>`;
@@ -879,13 +889,13 @@ function renderHoje(){
     return `<div class="wd ${isT?"today":""}">${DIA[d.getDay()]}<b class="num">${d.getDate()}</b><span class="d ${ok?"ok":has?"plan":""}"></span></div>`}).join("");
   let heroHTML;
   if(ti>=0){const day=pl[ti];const doneToday=S.done[iso(today)]!==undefined;
-    heroHTML=`<div class="hero" style="background:${g.grad}"><div class="fig-wrap" style="--figc:rgba(255,255,255,.95)">${figSVG(day.ex[0].id)}</div><div class="stack" style="gap:10px;position:relative">
+    heroHTML=`<div class="hero" style="background:${g.grad}"><div class="fig-wrap">${media(day.ex[0].id)}</div><div class="stack" style="gap:10px;position:relative">
       <span class="pill" style="background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.35);color:#fff;align-self:flex-start">Treino de hoje · Dia ${ti+1}</span>
       <h2>${day.name}</h2><div class="meta"><span class="row" style="gap:4px">${I(IC.clock,15,2.2)}${p.minutes} min</span><span class="row" style="gap:4px">${I(IC.dumb,15,2.2)}${day.ex.length} exercícios</span></div>
       <button class="btn press" style="align-self:flex-start;margin-top:4px" data-a="day:${ti}">${doneToday?I(IC.check,16,2.6)+" Feito · repetir":I(IC.play,14)+" Começar"}</button></div></div>`;
   }else{
     const next=sc.find(d=>d>today.getDay())??sc[0];
-    heroHTML=`<div class="hero" style="background:var(--g-definir)"><div class="fig-wrap" style="--figc:rgba(255,255,255,.95)">${figSVG("ponte")}</div><div class="stack" style="gap:10px;position:relative;max-width:60%"><span class="pill" style="background:rgba(255,255,255,.25);border-color:transparent;color:#fff;align-self:flex-start">Descanso</span><h2>Dia de recuperar</h2><span style="font-weight:600;opacity:.95">Próximo treino: ${DIAL[next]}.</span></div></div>`;
+    heroHTML=`<div class="hero" style="background:var(--g-definir)"><div class="fig-wrap">${media("ponte")}</div><div class="stack" style="gap:10px;position:relative"><span class="pill" style="background:rgba(255,255,255,.25);border-color:transparent;color:#fff;align-self:flex-start">Descanso</span><h2>Dia de recuperar</h2><span style="font-weight:600;opacity:.95">Próximo treino: ${DIAL[next]}.</span></div></div>`;
   }
   const wd=weekDone(),w=curWeight(),first=S.weights[0]?.kg??w,diff=w-first,b=bmi(w),cat=bmiCat(b);
   const vis=visibleRecipes();const rec=vis.find(x=>x.r.goals[0]===p.goal)||vis.find(x=>x.r.goals.includes(p.goal))||vis[0];
@@ -1150,7 +1160,7 @@ function sheetRecipe(id){
 }
 function sheetEx(id){
   const e=EX[id];
-  openSheet(`${sheetHead(e.name)}<div class="stack">${GIF[id]?`<span class="gifbox" style="--gbg:${GBG[id]||"#cfced0"};aspect-ratio:16/10;border-radius:24px"><img src="${GIF[id]}" alt="Demonstração animada: ${e.name}"></span>`:`<div class="thumb" style="width:100%;height:230px;border-radius:24px">${figSVG(id)}</div>`}<span class="pill acc" style="align-self:flex-start">${e.muscles}</span>
+  openSheet(`${sheetHead(e.name)}<div class="stack">${GIF[id]?`<span class="exmedia">${media(id)}</span>`:`<div class="thumb" style="width:100%;height:230px;border-radius:24px">${figSVG(id)}</div>`}<span class="pill acc" style="align-self:flex-start">${e.muscles}</span>
    <div class="glass card"><b>Como fazer</b><ol class="steps" style="margin-top:8px">${e.cues.map(c=>`<li>${c}</li>`).join("")}</ol></div>${e.weights?`<p class="small muted" style="margin:0">Sem halteres? Usa duas garrafas de água de 1,5 L.</p>`:""}</div>`);
 }
 function sheetDay(i){
@@ -1189,7 +1199,7 @@ function renderPlayer(){
      <div class="ctrl" style="justify-content:center"><button class="btn light press" style="width:auto;padding:0 20px" data-a="addrest">+10 s</button><button class="btn press" style="width:auto;padding:0 26px" data-a="pnext">Saltar descanso</button></div>`;
   }else{
     const e=st.e,ex=EX[e.id];
-    el.innerHTML=`${top}<div class="stagefig">${GIF[e.id]?media(e.id):figSVG(e.id,"hold")}</div>
+    el.innerHTML=`${top}<div class="stagefig">${media(e.id)}</div>
      <div class="stack enter" style="gap:12px"><div><span class="eyebrow">Exercício ${st.ei+1} de ${nEx} · série ${st.s} de ${e.sets}</span><h1 style="font-size:30px;font-weight:800">${ex.name}</h1><span class="muted">${ex.cues[1]}</span></div>
      <div class="row between"><div>${e.secs?`<span class="timer num" id="tLeft">${PL.left}</span><span class="muted"> s</span>`:`<span class="timer num">${e.reps}</span><span class="muted"> repetições</span>`}</div>
       <div class="ctrl"><button class="cbtn press" data-a="pprev" aria-label="Anterior">${I(IC.prev,18,2.2)}</button>${e.secs?`<button class="cbtn press" data-a="ppause" aria-label="${playerPaused?"Retomar":"Pausar"}" style="background:var(--ink);color:var(--bg)">${I(playerPaused?IC.play:IC.pause,20,2.6)}</button>`:""}<button class="cbtn press" data-a="pnext" aria-label="Seguinte" style="${e.secs?"":"background:var(--accent);color:#fff;width:auto;padding:0 20px;border-radius:28px;font-weight:700;display:inline-flex;gap:6px;white-space:nowrap"}">${e.secs?I(IC.next,18,2.2):"Feito "+I(IC.check,18,2.8)}</button></div></div></div>`;
@@ -1200,7 +1210,7 @@ function finishWorkout(){
   const el=document.getElementById("player");el.classList.remove("restbg");
   const cols=["#ff6f91","#37b85a","#ffb36b","#7cc8ff","#ffd84d"];
   el.innerHTML=`<div class="confetti">${Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${2+Math.random()*1.4}s"></i>`).join("")}</div>
-   <div class="stagefig enter" style="text-align:center"><div class="stack" style="align-items:center"><div style="width:200px">${figSVG("polichinelos")}</div><h1 style="font-size:32px;font-weight:800">Treino concluído!</h1><p class="muted" style="margin:0;max-width:28ch">${PL.d.name} · ${PL.d.ex.length} exercícios. Mais um passo para o teu objetivo.</p>
+   <div class="stagefig enter" style="text-align:center"><div class="stack" style="align-items:center"><div class="done-demo">${media("polichinelos")}</div><h1 style="font-size:32px;font-weight:800">Treino concluído!</h1><p class="muted" style="margin:0;max-width:28ch">${PL.d.name} · ${PL.d.ex.length} exercícios. Mais um passo para o teu objetivo.</p>
    <div class="glass card row" style="gap:14px;margin-top:8px">${ring(Math.min(1,weekDone()/S.profile.days),56)}<div style="text-align:left"><b class="num">${weekDone()} de ${S.profile.days}</b><div class="small muted">treinos esta semana</div></div></div></div></div>
    <button class="btn press" data-a="closePlayer">Fechar</button>`;
 }
