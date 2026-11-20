@@ -126,8 +126,9 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 .chip.sel.dis{background:#6c6670;border-color:#6c6670}
 .warn{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(214,69,69,.09);color:#8f2b2b;font-size:13px;font-weight:500}
 .seg{display:flex;padding:3px;border-radius:13px;background:rgba(118,118,128,.14);position:relative}
-.seg button{flex:1;height:36px;border-radius:10px;font-weight:600;font-size:14px;transition:all .25s var(--ease)}
-.seg button.sel{background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.seg button{flex:1;min-width:0;height:36px;padding:0 6px;border-radius:10px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .25s var(--ease)}
+.seg.sm button{flex:1 1 auto;font-size:13px;padding:0 8px;text-overflow:clip}
+.seg button.sel{background:var(--accent);color:#fff;font-weight:700;box-shadow:0 4px 12px -4px rgba(55,184,90,.7)}
 .field{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .field+.field{border-top:1px solid var(--hair)}
 .stepper{display:flex;align-items:center;gap:6px}
@@ -304,7 +305,7 @@ html[data-mode="dark"] .chip.sel.dis{background:#5c5560!important;color:#fff}
 html[data-mode="dark"] .pill.acc{background:rgba(63,196,99,.16)!important;color:#7be09a}
 html[data-mode="dark"] .pill.rose{background:rgba(255,111,145,.18)!important;color:#ff9cb4}
 html[data-mode="dark"] .seg{background:rgba(255,255,255,.08)}
-html[data-mode="dark"] .seg button.sel{background:#3a333e;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+html[data-mode="dark"] .seg button.sel{background:var(--accent);color:#fff;box-shadow:0 4px 14px -4px rgba(63,196,99,.6)}
 html[data-mode="dark"] .stepper button,html[data-mode="dark"] .xbtn{background:rgba(255,255,255,.1)}
 html[data-mode="dark"] .stepper input:focus{background:rgba(255,255,255,.08)}
 html[data-mode="dark"] .option .dot,html[data-mode="dark"] .ing .cb{border-color:rgba(255,255,255,.25)}
@@ -990,7 +991,7 @@ function renderPerfil(){
    <h2 class="title2 sec sechead">${A?"As minhas escolhas e preferências":"Escolhas e preferências"}</h2>
    ${A?`<p class="small muted" style="margin:-10px 4px 0">Guardadas na tua conta desde ${since}. Toca numa opção para a alterar.</p>`:""}
    <span class="eyebrow grouplabel">Treino</span>
-   <div class="glass card stack" style="gap:10px"><span class="small muted">Objetivo</span><div class="seg">${Object.entries(GOALS).map(([k,v])=>`<button class="${p.goal===k?"sel":""}" data-a="goal:${k}" style="font-size:13px">${v.short}</button>`).join("")}</div><span class="small muted">Ao mudar o objetivo, o plano de treino e as calorias são recalculados.</span></div>
+   <div class="glass card stack" style="gap:10px"><span class="small muted">Objetivo</span><div class="seg sm">${Object.entries(GOALS).map(([k,v])=>`<button class="${p.goal===k?"sel":""}" data-a="goal:${k}" aria-pressed="${p.goal===k}">${v.short}</button>`).join("")}</div><span class="small muted">Ao mudar o objetivo, o plano de treino e as calorias são recalculados.</span></div>
    <div class="glass" style="padding:2px 0">
     ${row("Nível",LEVELS[p.level],"edit:3")}
     ${row("Treinos por semana",p.days,"edit:4")}
