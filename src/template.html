@@ -39,7 +39,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 /* stage + device */
 .stage{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;overflow:clip}
 .mesh{position:absolute;inset:-20%;pointer-events:none}
-.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.85;animation:drift 22s ease-in-out infinite alternate}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:var(--blol,.85);animation:drift 22s ease-in-out infinite alternate}
 .b1{width:55%;height:50%;left:2%;top:4%;background:radial-gradient(circle,var(--bl1),transparent 70%)}
 .b2{width:50%;height:55%;right:0;top:20%;background:radial-gradient(circle,var(--bl2),transparent 70%);animation-delay:-7s}
 .b3{width:60%;height:45%;left:20%;bottom:0;background:radial-gradient(circle,var(--bl3),transparent 70%);animation-delay:-14s}
@@ -324,15 +324,28 @@ html[data-mode="dark"][data-dbg="tropical"]{--dev:#08181b;--bg:#051012;--devgrad
 html[data-mode="dark"][data-dbg="crepusculo"]{--dev:#1e1020;--bg:#140a15;--devgrad:linear-gradient(180deg,#2c1433 0%,#3a1a2a 45%,#4a2316 100%);--bl1:#ff7a59;--bl2:#ffb347;--bl3:#e8467c;--blop:.5}
 
 
-/* ---------- bordas: nível 5 "Acentuado" (2,5 px coral) em toda a app ---------- */
+/* ---------- bordas: "Acentuado" coral, 1,5 px, em toda a app ---------- */
 html[data-border] .glass,html[data-border] .chip,html[data-border] .seg{border-style:solid;border-width:var(--bw);border-color:var(--bc)}
 html[data-border="1"]{--bw:1px;--bc:rgba(29,26,31,.08)} html[data-border="1"][data-mode="dark"]{--bc:rgba(255,255,255,.10)}
 html[data-border="2"]{--bw:1px;--bc:rgba(29,26,31,.15)} html[data-border="2"][data-mode="dark"]{--bc:rgba(255,255,255,.18)}
 html[data-border="3"]{--bw:1.5px;--bc:rgba(29,26,31,.22)} html[data-border="3"][data-mode="dark"]{--bc:rgba(255,255,255,.26)}
 html[data-border="4"]{--bw:2px;--bc:rgba(29,26,31,.32)} html[data-border="4"][data-mode="dark"]{--bc:rgba(255,255,255,.36)}
-html[data-border="5"]{--bw:2.5px;--bc:rgba(255,106,84,.7)} html[data-border="5"][data-mode="dark"]{--bc:rgba(255,140,110,.75)}
+html[data-border="5"]{--bw:1.5px;--bc:rgba(255,106,84,.7)} html[data-border="5"][data-mode="dark"]{--bc:rgba(255,140,110,.75)}
 html[data-border] .option.sel{border-color:transparent}
 html[data-border] .plan-opt.sel{border-color:var(--accent)}
+
+
+/* fundos minimalistas (pré-visualização) */
+html[data-bg="puro"]{--dev:#fafafa;--bg:#f2f2f2;--blol:0}
+html[data-bg="puro"][data-mode="dark"]{--dev:#0f0f10;--bg:#09090a;--devgrad:none;--blop:0}
+html[data-bg="linho"]{--dev:#f6f1ea;--bg:#ede6dc;--bl1:#fbe6d6;--bl2:#f6f1ea;--bl3:#f1e7da;--blol:.6}
+html[data-bg="linho"][data-mode="dark"]{--dev:#16130f;--bg:#0f0d0a;--devgrad:none;--bl1:#3a2c20;--bl2:#16130f;--bl3:#2a2118;--blop:.5}
+html[data-bg="nevoa"]{--dev:#f3f4f6;--bg:#e9ebef;--devgrad:linear-gradient(180deg,#ffffff 0%,#f3f4f6 55%,#eceef2 100%);--blol:0}
+html[data-bg="nevoa"][data-mode="dark"]{--dev:#121418;--bg:#0b0c0f;--devgrad:linear-gradient(180deg,#1b1e24 0%,#121418 55%,#0e1013 100%);--blop:0}
+html[data-bg="blush"]{--dev:#fbf4f2;--bg:#f4e9e6;--devgrad:radial-gradient(120% 60% at 100% 0%,#fde3da 0%,transparent 60%);--blol:0}
+html[data-bg="blush"][data-mode="dark"]{--dev:#171214;--bg:#100c0d;--devgrad:radial-gradient(120% 60% at 100% 0%,#3a2026 0%,transparent 60%);--blop:0}
+html[data-bg="grao"]{--dev:#f4f1ec;--bg:#ebe7e0;--devgrad:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--blol:0}
+html[data-bg="grao"][data-mode="dark"]{--dev:#161514;--bg:#0e0d0c;--devgrad:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--blop:0}
 
 /* ---------- tema escuro ---------- */
 html[data-mode="dark"]{--ink:#f4eef2;--ink-2:#aaa1ae;--glass:rgba(40,33,44,.58);--bg:#0e0c10;--stroke:rgba(255,255,255,.09);--hair:rgba(255,255,255,.08);--accent:#3fc463;color-scheme:dark}
