@@ -323,6 +323,17 @@ html[data-mode="dark"][data-dbg="aurora"]{--dev:#110e22;--bg:#0a0816;--devgrad:l
 html[data-mode="dark"][data-dbg="tropical"]{--dev:#08181b;--bg:#051012;--devgrad:linear-gradient(170deg,#0c2a2c 0%,#08181b 50%,#1a1410 100%);--bl1:#ff6b5b;--bl2:#2fd4a0;--bl3:#f5b83d;--blop:.48}
 html[data-mode="dark"][data-dbg="crepusculo"]{--dev:#1e1020;--bg:#140a15;--devgrad:linear-gradient(180deg,#2c1433 0%,#3a1a2a 45%,#4a2316 100%);--bl1:#ff7a59;--bl2:#ffb347;--bl3:#e8467c;--blop:.5}
 
+
+/* ---------- bordas: nível 5 "Acentuado" (2,5 px coral) em toda a app ---------- */
+html[data-border] .glass,html[data-border] .chip,html[data-border] .seg{border-style:solid;border-width:var(--bw);border-color:var(--bc)}
+html[data-border="1"]{--bw:1px;--bc:rgba(29,26,31,.08)} html[data-border="1"][data-mode="dark"]{--bc:rgba(255,255,255,.10)}
+html[data-border="2"]{--bw:1px;--bc:rgba(29,26,31,.15)} html[data-border="2"][data-mode="dark"]{--bc:rgba(255,255,255,.18)}
+html[data-border="3"]{--bw:1.5px;--bc:rgba(29,26,31,.22)} html[data-border="3"][data-mode="dark"]{--bc:rgba(255,255,255,.26)}
+html[data-border="4"]{--bw:2px;--bc:rgba(29,26,31,.32)} html[data-border="4"][data-mode="dark"]{--bc:rgba(255,255,255,.36)}
+html[data-border="5"]{--bw:2.5px;--bc:rgba(255,106,84,.7)} html[data-border="5"][data-mode="dark"]{--bc:rgba(255,140,110,.75)}
+html[data-border] .option.sel{border-color:transparent}
+html[data-border] .plan-opt.sel{border-color:var(--accent)}
+
 /* ---------- tema escuro ---------- */
 html[data-mode="dark"]{--ink:#f4eef2;--ink-2:#aaa1ae;--glass:rgba(40,33,44,.58);--bg:#0e0c10;--stroke:rgba(255,255,255,.09);--hair:rgba(255,255,255,.08);--accent:#3fc463;color-scheme:dark}
 html[data-mode="dark"] .device{background:var(--devgrad,linear-gradient(transparent,transparent)),var(--dev);box-shadow:0 0 0 10px #050406,0 0 0 11px #2a262c,0 40px 90px -20px rgba(0,0,0,.7)}
@@ -1150,7 +1161,7 @@ async function doSignin(){
 async function logWorkout(day){if(!BACKEND||!uid)return;try{await sb.from("workout_sessions").insert({user_id:uid,session_date:iso(today),plan_day:day==="r"?null:day,routine:day==="r"?"floor":"plan"})}catch(e){}}
 /* ---------- tema ---------- */
 const mqDark=matchMedia("(prefers-color-scheme: dark)");
-function applyTheme(){const eff=S.theme==="auto"?(mqDark.matches?"dark":"light"):S.theme;const h=document.documentElement;h.dataset.mode=eff;h.dataset.bg="sunset";h.dataset.dbg="brasa"}
+function applyTheme(){const eff=S.theme==="auto"?(mqDark.matches?"dark":"light"):S.theme;const h=document.documentElement;h.dataset.mode=eff;h.dataset.bg="sunset";h.dataset.dbg="brasa";h.dataset.border="5"}
 try{mqDark.addEventListener("change",()=>{if(S.theme==="auto"){applyTheme()}})}catch(e){}
 const TH_ICON={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
 const TH_LABEL={auto:"Automático",light:"Claro",dark:"Escuro"};
