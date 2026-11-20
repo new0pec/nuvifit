@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f8ece8">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="manifest" href="/manifest.json">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Brisa Fit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,7 +33,9 @@
   --ease:cubic-bezier(.25,.8,.25,1);
   color-scheme:light;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* sem zoom por duplo toque nem ao focar campos (o iOS amplia campos com letra < 16px) */
+input,select,textarea{font-size:max(16px,1em)}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
@@ -388,7 +390,7 @@ html[data-pal="mono"] .wd.today b,html[data-pal="mono"] .chip.sel{background:#c1
 
 
 /* paletas branco + bege (pré-visualização) */
-html[data-pal] .hero{color:var(--hero-ink,#fff)}
+html[data-pal] .hero{color:var(--hero-ink,#fff);box-shadow:0 20px 40px -20px rgba(60,45,25,.45)}
 html[data-pal] .hero .pill{color:var(--hero-ink,#fff)!important;background:color-mix(in srgb,var(--hero-ink,#fff) 16%,transparent)!important;border-color:transparent!important}
 html[data-pal] .btn:not(.light):not(.ghost):not(.dark):not(.hero .btn){color:var(--on-accent,#fff)}
 html[data-pal] .seg button.sel,html[data-pal] .option.sel{color:var(--on-accent,#fff)}
@@ -412,7 +414,7 @@ html[data-pal="linho"]{--zl:#9c7f57}
 
 
 /* Aveia escura (pré-visualização) */
-html[data-pal="aveia"][data-mode="dark"]{--dev:#17140f;--bg:#100e0a;--devgrad:radial-gradient(120% 70% at 0% 0%,#2b2419 0%,transparent 60%),radial-gradient(100% 60% at 100% 100%,#241e15 0%,transparent 60%);--accent:#c9b691;--on-accent:#1d1810;--bc:rgba(201,182,145,.42);--g:linear-gradient(135deg,#5d523f,#3c3426);--hero-ink:#f3ecdf;--zl:linear-gradient(160deg,#5d523f,#3c3426);--rose:#c9b691;--glass:rgba(42,36,27,.6);--blop:0}
+html[data-pal="aveia"][data-mode="dark"]{--dev:#2a241c;--bg:#1f1a14;--devgrad:radial-gradient(120% 70% at 0% 0%,#3d3427 0%,transparent 60%),radial-gradient(100% 60% at 100% 100%,#362e22 0%,transparent 60%);--accent:#d3c19c;--on-accent:#221c13;--bc:rgba(211,193,156,.48);--g:linear-gradient(135deg,#7d6f57,#5a4e3c);--hero-ink:#f7f1e6;--zl:linear-gradient(160deg,#7d6f57,#5a4e3c);--rose:#d3c19c;--glass:rgba(66,57,44,.62);--ink-2:#bdb3a6;--blop:0}
 html[data-pal="aveia"][data-mode="dark"] .hero .btn{background:#e8dcc4!important;color:#1d1810!important}
 html[data-pal="aveia"][data-mode="dark"] .tab.on{color:#e3d3b2}
 
@@ -1245,7 +1247,7 @@ async function doSignin(){
 async function logWorkout(day){if(!BACKEND||!uid)return;try{await sb.from("workout_sessions").insert({user_id:uid,session_date:iso(today),plan_day:day==="r"?null:day,routine:day==="r"?"floor":"plan"})}catch(e){}}
 /* ---------- tema ---------- */
 const mqDark=matchMedia("(prefers-color-scheme: dark)");
-function applyTheme(){const eff=S.theme==="auto"?(mqDark.matches?"dark":"light"):S.theme;const h=document.documentElement;h.dataset.mode=eff;h.dataset.bg="sunset";h.dataset.dbg="brasa";h.dataset.border="5";if(eff==="light")h.dataset.pal="aveia";else delete h.dataset.pal}
+function applyTheme(){const eff=S.theme==="auto"?(mqDark.matches?"dark":"light"):S.theme;const h=document.documentElement;h.dataset.mode=eff;h.dataset.bg="sunset";h.dataset.dbg="brasa";h.dataset.border="5";h.dataset.pal="aveia"}
 try{mqDark.addEventListener("change",()=>{if(S.theme==="auto"){applyTheme()}})}catch(e){}
 const TH_ICON={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
 const TH_LABEL={auto:"Automático",light:"Claro",dark:"Escuro"};
