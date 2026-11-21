@@ -1388,7 +1388,7 @@ function plateName(items){const n=items.slice().sort((a,b)=>b.k*b.g-a.k*a.g).map
 function saveDish(){
   const d=dish();if(!d.items.length)return;const T=dishTot(d.items),day=iso(today);
   const p={id:Date.now().toString(36),meal:d.meal,name:plateName(d.items),k:Math.round(T.k),p:r1(T.p),c:r1(T.c),f:r1(T.f),items:d.items.map(x=>({...x}))};
-  if(!S.plates)S.plates={};(S.plates[day]=S.plates[day]||[]).push(p);
+  if(!S.plates)S.plates={};(S.plates[day]=S.plates[day]||[]).push(p);logPlate(p,day,true);
   const sig=JSON.stringify(p.items.map(x=>[x.cod,x.g]));S.myPlates=[{name:p.name,k:p.k,items:p.items},...(S.myPlates||[]).filter(q=>JSON.stringify(q.items.map(x=>[x.cod,x.g]))!==sig)].slice(0,20);
   d.items=[];DISH_PREV=null;DISH_MSG="";save();closeSheet();softRender();haptic();toastMsg(S.lang==="en"?"Plate saved in "+(trStr(p.meal)||p.meal):"Prato guardado em "+p.meal);
 }
@@ -1554,7 +1554,7 @@ function authMsg(){return AUTH.msg?`<div class="authmsg ${AUTH.kind}" role="stat
 function setAuth(msg,kind,busy=false){AUTH.msg=msg;AUTH.kind=kind;AUTH.busy=busy;softRender()}
 const ERRS={"Invalid login credentials":"Email ou palavra-passe incorretos.","Email not confirmed":"Ainda não confirmaste o teu email. Abre a mensagem que te enviámos.","User already registered":"Já existe uma conta com este email. Entra com ela.","Password should be at least 6 characters.":"A palavra-passe precisa de pelo menos 6 caracteres."};
 const errMsg=e=>ERRS[e&&e.message]||(e&&/rate limit|security purposes/i.test(e.message)?"Demasiadas tentativas. Espera um pouco e tenta de novo.":"Não foi possível ligar ao servidor. Verifica a internet e tenta de novo.");
-function toRow(){const p=S.profile;return {name:p.name||null,goal:p.goal,level:p.level,place:p.place,days:p.days,minutes:p.minutes,age:Math.round(p.age),height_cm:Math.round(p.height),start_weight_kg:p.weight,target_weight_kg:p.target,lang:S.lang,theme:S.theme,subscription:S.sub,billing_plan:S.sub==="trial"?S.plan:null,trial_ends_on:S.sub==="trial"?(()=>{const d=new Date(today);d.setDate(d.getDate()+7);return iso(d)})():null}}
+function toRow(){const p=S.profile;return {name:p.name||null,goal:p.goal,level:p.level,place:p.place,days:p.days,minutes:p.minutes,age:Math.round(p.age),height_cm:Math.round(p.height),start_weight_kg:p.weight,target_weight_kg:p.target,lang:S.lang,theme:S.theme,subscription:S.sub,billing_plan:S.sub==="trial"?S.plan:null,trial_ends_on:S.sub==="trial"?(()=>{const d=new Date(today);d.setDate(d.getDate()+7);return iso(d)})():null,fav_exercises:S.favEx||[],use_favorites:S.useFav!==false,my_plates:S.myPlates||[]}}
 let pushTimer=null,uid=null,pulling=false;
 function schedulePush(){if(!BACKEND||!uid||pulling)return;clearTimeout(pushTimer);pushTimer=setTimeout(pushAll,900)}
 async function pushAll(){
@@ -1570,7 +1570,8 @@ async function pushAll(){
 async function pullAll(){
   pulling=true;SYNCING=true;if(S.screen==="app")render();
   try{
-    const [pr,fp,we,ws,ml]=await Promise.all([sb.from("profiles").select("*").eq("id",uid).single(),sb.from("food_preferences").select("*").eq("user_id",uid).single(),sb.from("weight_entries").select("entry_date,weight_kg").eq("user_id",uid).order("entry_date"),sb.from("workout_sessions").select("session_date,plan_day,routine").eq("user_id",uid),sb.from("meal_logs").select("log_date,recipe_id").eq("user_id",uid)]);
+    const lim60=new Date(today);lim60.setDate(lim60.getDate()-60);
+    const [pr,fp,we,ws,ml,pl]=await Promise.all([sb.from("profiles").select("*").eq("id",uid).single(),sb.from("food_preferences").select("*").eq("user_id",uid).single(),sb.from("weight_entries").select("entry_date,weight_kg").eq("user_id",uid).order("entry_date"),sb.from("workout_sessions").select("session_date,plan_day,routine").eq("user_id",uid),sb.from("meal_logs").select("log_date,recipe_id").eq("user_id",uid),sb.from("plate_logs").select("*").eq("user_id",uid).gte("log_date",iso(lim60))]);
     const r=pr.data;
     if(r&&r.start_weight_kg!=null){
       Object.assign(S.profile,{name:r.name||S.profile.name,goal:r.goal,level:r.level,place:r.place,days:r.days,minutes:r.minutes,age:r.age??S.profile.age,height:r.height_cm??S.profile.height,weight:+r.start_weight_kg,target:+(r.target_weight_kg??S.profile.target)});
@@ -1578,6 +1579,11 @@ async function pullAll(){
       if(fp.data){S.profile.excl=[...fp.data.allergies,...fp.data.dislikes];S.profile.likes=fp.data.likes;S.profile.other=fp.data.other_excluded}
       if(we.data&&we.data.length)S.weights=we.data.map(w=>({date:w.entry_date,kg:+w.weight_kg}));
       if(ml&&ml.data&&ml.data.length){S.eaten={};ml.data.forEach(x=>{(S.eaten[x.log_date]=S.eaten[x.log_date]||[]).push(x.recipe_id)})}if(ws.data){S.done={};ws.data.filter(x=>x.routine==="plan").forEach(x=>{S.done[x.session_date]=x.plan_day})}
+      let upFav=false;const lf=S.favEx||[],lm=S.myPlates||[];
+      if(Array.isArray(r.fav_exercises)&&(r.fav_exercises.length||!lf.length)){S.favEx=r.fav_exercises.filter(id=>EX[id]);S.useFav=r.use_favorites!==false}else if(lf.length)upFav=true;
+      if(Array.isArray(r.my_plates)&&(r.my_plates.length||!lm.length))S.myPlates=r.my_plates;else if(lm.length)upFav=true;
+      if(pl&&!pl.error){const rows=pl.data||[];if(rows.length){S.plates={};rows.forEach(x=>{(S.plates[x.log_date]=S.plates[x.log_date]||[]).push({id:x.id,meal:x.meal,name:x.name,k:x.kcal,p:+x.protein,c:+x.carbs,f:+x.fat,items:x.items||[]})})}else{for(const d in (S.plates||{}))S.plates[d].forEach(p=>logPlate(p,d,true))}}
+      if(upFav)setTimeout(pushAll,0);
       if(S.screen==="ob"&&S.step!==10){S.screen="app";S.tab=S.tab||"hoje";if(!S.weights.length)seedWeights()}HAS_REMOTE=true;
       applyLang();applyTheme();
     }else{HAS_REMOTE=false;pulling=false;if(S.screen==="app"||S.step>=8)await pushAll()}
@@ -1685,6 +1691,7 @@ async function doSignin(){
   if(HAS_REMOTE||wasApp){S.screen="app"}else{S.screen="ob";S.step=2;AUTH.msg="";}save();render();
 }
 async function logMeal(id,d,add){if(!BACKEND||!uid)return;try{if(add)await sb.from("meal_logs").upsert({user_id:uid,log_date:d,recipe_id:id},{onConflict:"user_id,log_date,recipe_id"});else await sb.from("meal_logs").delete().eq("user_id",uid).eq("log_date",d).eq("recipe_id",id)}catch(e){}}
+async function logPlate(p,d,add){if(!BACKEND||!uid)return;try{if(add)await sb.from("plate_logs").upsert({user_id:uid,id:p.id,log_date:d,meal:p.meal,name:p.name,kcal:p.k,protein:p.p,carbs:p.c,fat:p.f,items:p.items},{onConflict:"user_id,id"});else await sb.from("plate_logs").delete().eq("user_id",uid).eq("id",p.id)}catch(e){}}
 async function logWorkout(day){if(!BACKEND||!uid)return;try{await sb.from("workout_sessions").insert({user_id:uid,session_date:iso(today),plan_day:day==="r"?null:day,routine:day==="r"?"floor":"plan"})}catch(e){}}
 /* ---------- tema ---------- */
 const mqDark=matchMedia("(prefers-color-scheme: dark)");
@@ -1896,7 +1903,7 @@ document.addEventListener("click",ev=>{
    case "fadd":{if(FCUR){const {idx,...x}=FCUR;dish().items.push(x);DISH_PREV=null;DISH_MSG="";save(true);haptic()}sheetDish();return}
    case "fsave":{if(FCUR&&FCUR.idx!=null){const {idx,...x}=FCUR;dish().items[idx]=x;DISH_PREV=null;DISH_MSG="";save(true)}sheetDish();return}
    case "fdel":{if(FCUR&&FCUR.idx!=null){dish().items.splice(FCUR.idx,1);DISH_PREV=null;DISH_MSG="";save(true)}sheetDish();return}
-   case "plateDel":{const l=platesToday(),k=l.findIndex(p=>p.id===arg);if(k>=0){l.splice(k,1);if(!l.length)delete S.plates[iso(today)];save();softRender()}return}
+   case "plateDel":{const l=platesToday(),k=l.findIndex(p=>p.id===arg);if(k>=0){logPlate(l[k],iso(today),false);l.splice(k,1);if(!l.length)delete S.plates[iso(today)];save();softRender()}return}
    case "closeSheet":closeSheet();if(S.screen==="app")softRender();return;
    case "ing":el.classList.toggle("on");return;
    case "eat":case "eatS":{const d=iso(today),l=S.eaten[d]||(S.eaten[d]=[]),k=l.indexOf(arg),add=k<0;if(add)l.push(arg);else l.splice(k,1);if(!l.length)delete S.eaten[d];save();logMeal(arg,d,add);
