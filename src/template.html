@@ -1544,7 +1544,7 @@ document.addEventListener("click",ev=>{
    case "changePass":sheetNewPass();return;
    case "newAccount":AUTH.msg="";AUTH.stage="";S.accFrom="app";S.screen="ob";S.step=10;break;
    case "doLogin":S.account={method:arg,since:iso(today)};S.screen="app";S.tab="perfil";break;
-   case "logout":S.account=null;if(BACKEND){uid=null;sb.auth.signOut()}break;
+   case "logout":{const lang=S.lang;if(BACKEND){uid=null;sb.auth.signOut()}try{localStorage.removeItem("nuvifit")}catch(e){}S=structuredClone(DEF);S.lang=lang;AUTH.stage="";AUTH.msg="";AUTH.email="";applyLang();applyTheme();save(true);render();document.querySelector("#view .screen")?.scrollTo(0,0);return}
    case "edit":S.editOne=true;S.screen="ob";S.step=+arg;break;
    case "theme":S.theme=arg;applyTheme();save();softRender();return;
    case "lang":S.lang=arg;applyLang();save();closeSheet();render();return;
