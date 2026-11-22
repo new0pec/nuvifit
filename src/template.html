@@ -736,7 +736,7 @@ html[data-theme] .btn.dark:not(.lt){background:var(--ink)}
 
 <script>
 /* ---------- images ---------- */
-const IMG={iogurte:"__IMG_iogurte__",tosta:"__IMG_tosta__",salmao:"__IMG_salmao__",frango:"__IMG_frango__",batido:"__IMG_batido__",salmao_frango:"__IMG_salmao_frango__",salmao_tofu:"__IMG_salmao_tofu__",salmao_semabacate:"__IMG_salmao_semabacate__",frango_salmao:"__IMG_frango_salmao__",frango_tofu:"__IMG_frango_tofu__",frango_feijao:"__IMG_frango_feijao__",tosta_tomate:"__IMG_tosta_tomate__",tosta_humus:"__IMG_tosta_humus__",aveia_frutos:"__IMG_aveia_frutos__",grao_abacate:"__IMG_grao_abacate__",grao_semazeitonas:"__IMG_grao_semazeitonas__",tofu_frango:"__IMG_tofu_frango__",tofu_grao:"__IMG_tofu_grao__",salmao_frango_semabacate:"__IMG_salmao_frango_semabacate__",tosta_humus_tomate:"__IMG_tosta_humus_tomate__",tofu_feijao:"__IMG_tofu_feijao__",aveia:"__IMG_aveia__",lentilhas:"__IMG_lentilhas__",grao:"__IMG_grao__",tofu:"__IMG_tofu__"};
+const IMG={papas:"__IMG_papas__",tosta_ovo:"__IMG_tosta_ovo__",iog_kiwi:"__IMG_iog_kiwi__",panquecas:"__IMG_panquecas__",pao_queijo:"__IMG_pao_queijo__",batido_morango:"__IMG_batido_morango__",iogurte:"__IMG_iogurte__",tosta:"__IMG_tosta__",salmao:"__IMG_salmao__",frango:"__IMG_frango__",batido:"__IMG_batido__",salmao_frango:"__IMG_salmao_frango__",salmao_tofu:"__IMG_salmao_tofu__",salmao_semabacate:"__IMG_salmao_semabacate__",frango_salmao:"__IMG_frango_salmao__",frango_tofu:"__IMG_frango_tofu__",frango_feijao:"__IMG_frango_feijao__",tosta_tomate:"__IMG_tosta_tomate__",tosta_humus:"__IMG_tosta_humus__",aveia_frutos:"__IMG_aveia_frutos__",grao_abacate:"__IMG_grao_abacate__",grao_semazeitonas:"__IMG_grao_semazeitonas__",tofu_frango:"__IMG_tofu_frango__",tofu_grao:"__IMG_tofu_grao__",salmao_frango_semabacate:"__IMG_salmao_frango_semabacate__",tosta_humus_tomate:"__IMG_tosta_humus_tomate__",tofu_feijao:"__IMG_tofu_feijao__",aveia:"__IMG_aveia__",lentilhas:"__IMG_lentilhas__",grao:"__IMG_grao__",tofu:"__IMG_tofu__"};
 
 /* ---------- icons ---------- */
 const I=(p,s=24,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -857,6 +857,48 @@ const RECIPES=[
    g(["1 c. sopa de manteiga de amendoim 100%",["amendoim"],"a manteiga de amendoim","Papas de aveia frias com manteiga de amendoim e banana"],["1 c. sopa de manteiga de sementes de girassol",[],"a manteiga de girassol","Papas de aveia frias com fruta"]),
    g(["½ banana às rodelas",["banana"],"a banana"],["80 g de frutos vermelhos",[],"os frutos vermelhos"])],
   steps:["Num frasco, mistura {0}, {1}, {2} e {3}.","Fecha e deixa no frigorífico durante a noite (mínimo 4 horas).","De manhã, mexe e junta um pouco de líquido se estiver espesso.","Cobre com {5} e {4}."]},
+ {id:"papas",tags:[0,2],title:"Papas de aveia com banana e canela",name:"Papas de aveia com banana e canela",meal:"Pequeno-almoço",min:10,kcal:365,p:14,c:58,f:7,goals:["massa","definir"],
+  ing:[g(["40 g de flocos de aveia",["gluten","aveia_c"],"a aveia"],["40 g de flocos de aveia certificados sem glúten",["aveia_c"],"a aveia"]),
+   g(["200 ml de leite meio-gordo",["lactose"],"o leite"]),
+   g(["1 banana pequena (cerca de 100 g)",["banana"],"a banana"]),
+   gopt(["Canela a gosto",[],"a canela"]),
+   g(["1 c. chá de sementes de chia (5 g)",[],"as sementes de chia"])],
+  steps:["Coloca {0} e {1} num tacho.","Deixa cozinhar em lume brando durante 5 minutos, mexendo.","Junta {2} cortada às rodelas.","Acrescenta {3} e {4}."]},
+ {id:"tosta_ovo",tags:[0,1,2],title:"Tosta integral com abacate e ovo",name:"Tosta integral com abacate e ovo",meal:"Pequeno-almoço",min:10,kcal:270,p:11,c:22,f:14,goals:["perder","definir"],
+  ing:[g(["2 fatias de pão integral (cerca de 50 g)",["gluten","trigo"],"o pão"]),
+   g(["1 ovo",["ovo"],"o ovo"]),
+   g(["¼ de abacate (cerca de 40 g)",["abacate"],"o abacate"]),
+   gopt(["Tomate a gosto (cerca de 50 g)",[],"o tomate"]),
+   gopt(["Pimenta-preta q.b.",[],"a pimenta-preta"])],
+  steps:["Coze {1} durante aproximadamente 8 a 10 minutos.","Torra ligeiramente {0}.","Esmaga {2} com um garfo.","Barra o pão com o abacate.","Coloca o ovo às rodelas e acrescenta {3} e {4}."]},
+ {id:"iog_kiwi",tags:[0,1,2],title:"Iogurte natural com fruta e aveia",name:"Iogurte natural com fruta e aveia",meal:"Pequeno-almoço",min:5,kcal:315,p:14,c:35,f:12,goals:["perder","definir"],
+  ing:[g(["170 g de iogurte natural sem açúcar",["lactose"],"o iogurte"]),
+   g(["30 g de flocos de aveia",["gluten","aveia_c"],"a aveia"],["30 g de flocos de aveia certificados sem glúten",["aveia_c"],"a aveia"]),
+   g(["1 kiwi (cerca de 75 g)",["kiwi"],"o kiwi"],["1 maçã pequena (cerca de 75 g)",[],"a maçã"]),
+   g(["10 g de nozes",["frutos_secos","noz"],"as nozes"]),
+   gopt(["Canela a gosto",[],"a canela"])],
+  steps:["Coloca {0} numa taça.","Adiciona {1}.","Corta {2} em pedaços pequenos e junta.","Junta {3} partidas.","Finaliza com um pouco de {4}."]},
+ {id:"panquecas",tags:[0,2],title:"Panquecas de banana e aveia",name:"Panquecas de banana e aveia",meal:"Pequeno-almoço",min:15,kcal:350,p:15,c:52,f:9,goals:["massa","definir"],
+  ing:[g(["1 banana madura (cerca de 120 g)",["banana"],"a banana"]),
+   g(["1 ovo",["ovo"],"o ovo"]),
+   g(["40 g de farinha de aveia",["gluten","aveia_c"],"a farinha de aveia"],["40 g de farinha de aveia sem glúten",["aveia_c"],"a farinha de aveia"]),
+   g(["2 c. sopa de leite (30 ml)",["lactose"],"o leite"]),
+   gopt(["Canela a gosto",[],"a canela"])],
+  steps:["Esmaga {0} com um garfo.","Junta {1}, {2}, {3} e {4}.","Mistura até obter uma massa homogénea.","Coloca pequenas porções numa frigideira antiaderente.","Cozinha dos dois lados até ficarem douradas.","Podes acompanhar com fruta fresca e iogurte natural."]},
+ {id:"pao_queijo",tags:[0,1,2],title:"Pão de mistura com queijo fresco e tomate",name:"Pão de mistura com queijo fresco e tomate",meal:"Pequeno-almoço",min:5,kcal:315,p:10,c:49,f:8,goals:["perder"],
+  ing:[g(["1 pão de mistura (50 g)",["gluten","trigo","centeio"],"o pão"]),
+   g(["50 g de queijo fresco",["lactose","queijo"],"o queijo fresco"]),
+   g(["1 tomate pequeno (cerca de 80 g)",[],"o tomate"]),
+   gopt(["Orégãos a gosto",[],"os orégãos"]),
+   g(["1 peça de fruta: maçã ou pera (cerca de 150 g)",[],"a fruta"])],
+  steps:["Abre {0} ao meio.","Coloca {1} em fatias.","Acrescenta {2} cortado.","Tempera com {3}.","Acompanha com {4}."]},
+ {id:"batido_morango",tags:[1,2],title:"Batido de leite, morango e aveia",name:"Batido de leite, morango e aveia",meal:"Pequeno-almoço",min:5,kcal:320,p:14,c:49,f:7,goals:["massa","perder"],
+  ing:[g(["200 ml de leite meio-gordo",["lactose"],"o leite"]),
+   g(["100 g de morangos",[],"os morangos"]),
+   g(["30 g de flocos de aveia",["gluten","aveia_c"],"a aveia"],["30 g de flocos de aveia certificados sem glúten",["aveia_c"],"a aveia"]),
+   g(["½ banana (cerca de 60 g)",["banana"],"a banana"]),
+   g(["1 c. chá de sementes de linhaça moídas (5 g)",[],"a linhaça"])],
+  steps:["Lava bem {1}.","Coloca todos os ingredientes no liquidificador.","Tritura até obter uma mistura cremosa.","Serve de imediato.","Se precisares de uma refeição mais completa, acompanha com uma fatia de pão integral."]},
  {id:"lentilhas",tags:[0,1,5,6],title:"Sopa de lentilhas vermelhas com especiarias",name:"Sopa de lentilhas vermelhas com iogurte e coentros",meal:"Almoço",min:30,kcal:390,p:21,c:58,f:7,goals:["perder","definir"],
   ing:[g(["80 g de lentilhas vermelhas",["lentilhas"],"as lentilhas"]),g(["1 cebola e 1 cenoura",[],"a cebola e a cenoura"]),g(["1 dente de alho",[],"o alho"]),
    g(["1 c. chá de cominhos e ½ de curcuma",[],"as especiarias"]),g(["700 ml de caldo de legumes caseiro",[],"o caldo"]),
@@ -1002,6 +1044,18 @@ const RECIPES_EN={
   steps:["Peel {1} and {2}.","Put everything in the blender with {0} and {3}.","Blend for 40 seconds until creamy.","Serve straight away, with ice if you like."]},
  aveia:{name:"Overnight oats with peanut butter and banana",title:"Overnight oats with {4t} and {5t}",ing:[[["50 g rolled oats","the oats"],["50 g certified gluten-free rolled oats","the oats"],["50 g quinoa flakes","the quinoa flakes"]],[["150 ml skimmed milk","the milk"],["150 ml rice drink","the rice drink"]],[["100 g plain Greek yoghurt","the yoghurt"],["100 g soy yoghurt","the yoghurt"],["100 g coconut yoghurt","the yoghurt"]],[["1 tbsp chia seeds","the chia"]],[["1 tbsp 100% peanut butter","the peanut butter"],["1 tbsp sunflower seed butter","the sunflower seed butter"]],[["½ banana, sliced","the banana"],["80 g berries","the berries"]]],
   steps:["In a jar, mix {0}, {1}, {2} and {3}.","Close and leave in the fridge overnight (at least 4 hours).","In the morning, stir and add a little liquid if it is too thick.","Top with {5} and {4}."]},
+ papas:{name:"Oat porridge with banana and cinnamon",title:"Oat porridge with banana and cinnamon",ing:[[["40 g rolled oats","the oats"],["40 g certified gluten-free rolled oats","the oats"]],[["200 ml semi-skimmed milk","the milk"]],[["1 small banana (about 100 g)","the banana"]],[["Cinnamon to taste","the cinnamon"]],[["1 tsp chia seeds (5 g)","the chia seeds"]]],
+  steps:["Put {0} and {1} in a saucepan.","Cook on a low heat for 5 minutes, stirring.","Add {2}, sliced.","Finish with {3} and {4}."]},
+ tosta_ovo:{name:"Wholemeal toast with avocado and egg",title:"Wholemeal toast with avocado and egg",ing:[[["2 slices wholemeal bread (about 50 g)","the bread"]],[["1 egg","the egg"]],[["¼ avocado (about 40 g)","the avocado"]],[["Tomato to taste (about 50 g)","the tomato"]],[["Black pepper to taste","the black pepper"]]],
+  steps:["Boil {1} for about 8 to 10 minutes.","Lightly toast {0}.","Mash {2} with a fork.","Spread the avocado on the bread.","Top with the sliced egg, {3} and {4}."]},
+ iog_kiwi:{name:"Plain yoghurt with fruit and oats",title:"Plain yoghurt with fruit and oats",ing:[[["170 g plain unsweetened yoghurt","the yoghurt"]],[["30 g rolled oats","the oats"],["30 g certified gluten-free rolled oats","the oats"]],[["1 kiwi (about 75 g)","the kiwi"],["1 small apple (about 75 g)","the apple"]],[["10 g walnuts","the walnuts"]],[["Cinnamon to taste","the cinnamon"]]],
+  steps:["Put {0} in a bowl.","Add {1}.","Cut {2} into small pieces and add it.","Add {3}, broken up.","Finish with a little {4}."]},
+ panquecas:{name:"Banana and oat pancakes",title:"Banana and oat pancakes",ing:[[["1 ripe banana (about 120 g)","the banana"]],[["1 egg","the egg"]],[["40 g oat flour","the oat flour"],["40 g gluten-free oat flour","the oat flour"]],[["2 tbsp milk (30 ml)","the milk"]],[["Cinnamon to taste","the cinnamon"]]],
+  steps:["Mash {0} with a fork.","Add {1}, {2}, {3} and {4}.","Mix into a smooth batter.","Put small portions in a non-stick pan.","Cook on both sides until golden.","Serve with fresh fruit and plain yoghurt if you like."]},
+ pao_queijo:{name:"Mixed-grain bread roll with fresh cheese and tomato",title:"Mixed-grain bread roll with fresh cheese and tomato",ing:[[["1 mixed wheat and rye roll (50 g)","the roll"]],[["50 g fresh cheese","the fresh cheese"]],[["1 small tomato (about 80 g)","the tomato"]],[["Oregano to taste","the oregano"]],[["1 piece of fruit: apple or pear (about 150 g)","the fruit"]]],
+  steps:["Cut {0} in half.","Add {1}, sliced.","Add {2}, cut up.","Season with {3}.","Serve with {4}."]},
+ batido_morango:{name:"Milk, strawberry and oat smoothie",title:"Milk, strawberry and oat smoothie",ing:[[["200 ml semi-skimmed milk","the milk"]],[["100 g strawberries","the strawberries"]],[["30 g rolled oats","the oats"],["30 g certified gluten-free rolled oats","the oats"]],[["½ banana (about 60 g)","the banana"]],[["1 tsp ground flaxseed (5 g)","the flaxseed"]]],
+  steps:["Wash {1} well.","Put all the ingredients in a blender.","Blend until creamy.","Serve straight away.","For a fuller meal, add a slice of wholemeal bread."]},
  lentilhas:{name:"Red lentil soup with yoghurt and coriander",title:"Spiced red lentil soup",ing:[[["80 g red lentils","the lentils"]],[["1 onion and 1 carrot","the onion and the carrot"]],[["1 garlic clove","the garlic"]],[["1 tsp cumin and ½ tsp turmeric","the spices"]],[["700 ml homemade vegetable stock","the stock"]],[["1 tbsp plain yoghurt","the yoghurt"],["1 tbsp coconut yoghurt","the yoghurt"]],[["Fresh coriander and lemon","the coriander"],["Fresh parsley and lemon","the parsley"]]],
   steps:["Chop {1} and {2} and soften for 5 minutes in a little olive oil.","Add {3} and stir for 1 minute.","Rinse {0}, add them with {4} and simmer for 20 minutes.","Blend half of the soup so it turns creamy.","Serve with {5}.","Finish with {6}."]},
  grao:{name:"Chickpea, feta and cherry tomato salad",title:"Chickpea, {3t} and cherry tomato salad",ing:[[["150 g cooked chickpeas","the chickpeas"]],[["120 g cherry tomatoes","the tomatoes"]],[["½ cucumber","the cucumber"]],[["40 g feta cheese","the feta"],["½ avocado, diced","the avocado"],["40 g smoked tofu, diced","the smoked tofu"]],[["6 olives","the olives"]],[["1 tbsp olive oil, lemon juice and oregano","the olive oil, lemon and oregano"]]],
@@ -1195,7 +1249,7 @@ function renderOB(){
   switch(S.step){
    case 0:
     body=`<div class="ob-welcome"><span>Bem-vinda à</span><h1 class="nvlogo" aria-label="nuvifit"><b>nuvi</b><i>fit<em></em></i></h1></div>${S.lang==="en"?`<div class="ob-hero"><h2>Your <em>Fitness</em> Journey Starts Here</h2><p>Track workouts, stay consistent and become your best self.</p></div>`:`<div class="ob-hero"><h2>A tua jornada <em>fitness</em> começa aqui</h2><p>Regista os treinos, mantém a consistência e torna-te a melhor versão de ti.</p></div>`}<div class="ob-card glass"><h1>Começas a treinar e desistes sempre?</h1><p>Não és a única. Falta tempo e motivação, e os planos genéricos não ajudam.</p></div>`;
-    foot=`<button class="btn press" data-a="next">Avançar</button>`;break;
+    foot=`<div class="stack" style="gap:6px"><button class="btn press" data-a="next">Avançar</button><button class="acc-link press" data-a="login">Já tenho conta? Entrar</button></div>`;break;
    case 1:
     body=`<div class="ob-card glass"><div class="ob-demo">${media("agachamento")}</div><h1>Vamos resolver isso juntas</h1><p>Treinos curtos, ao teu ritmo, que encaixam no teu dia. Com receitas simples para acompanhar.</p></div><p class="ob-note">Começa o teu primeiro treino em 2 minutos.</p>`;
     foot=`<button class="btn press" data-a="next">Continuar</button>`;break;
@@ -2101,7 +2155,7 @@ document.addEventListener("click",ev=>{
    case "editProfile":sheetProfile();return;
    case "saveProfile":saveProfile();return;
    case "newAccount":AUTH.msg="";AUTH.stage="";S.accFrom="app";S.screen="ob";S.step=10;break;
-   case "logout":{const lang=S.lang;if(BACKEND){uid=null;sb.auth.signOut()}try{localStorage.removeItem("nuvifit")}catch(e){}S=structuredClone(DEF);S.lang=lang;AUTH.stage="";AUTH.msg="";AUTH.email="";applyLang();applyTheme();save(true);render();document.querySelector("#view .screen")?.scrollTo(0,0);return}
+   case "logout":{const lang=S.lang;if(BACKEND){uid=null;sb.auth.signOut()}try{localStorage.removeItem("nuvifit")}catch(e){}S=structuredClone(DEF);S.lang=lang;S.step=11;S.accFrom="intro";AUTH.stage="";AUTH.msg="";AUTH.email="";applyLang();applyTheme();save(true);render();document.querySelector("#view .screen")?.scrollTo(0,0);return}
    case "edit":S.editOne=true;S.screen="ob";S.step=+arg;break;
    case "theme":S.theme=arg;applyTheme();save();softRender();return;
    case "lang":S.lang=arg;applyLang();save();closeSheet();render();pushSync();return;
