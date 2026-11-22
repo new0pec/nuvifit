@@ -1032,7 +1032,7 @@ const DICT={
 "Nenhuma restrição":"No restrictions","Neste prato":"In this dish","No ginásio":"At the gym","Nome":"Name","Nutrição":"Nutrition","Não gosto de":"I don't like","Não tenho restrições":"I have no restrictions",
 "Não és a única. Falta tempo e motivação, e os planos genéricos não ajudam.":"You're not the only one. Time and motivation run short, and generic plans don't help.",
 "Nível":"Level","O plano completo para o teu objetivo":"The complete plan for your goal","O teu plano está pronto":"Your plan is ready","O teu plano semanal":"Your weekly plan","Objetivo":"Goal","Onde vais treinar":"Where will you train",
-"Outro alimento":"Other food","POUPA 17%":"SAVE 17%","Passo":"Step","Paywall":"Paywall","Pequeno-almoço":"Breakfast","Perfil":"Profile","Perguntas":"Questions",
+"Outro alimento":"Other food","POUPA 17%":"SAVE 17%","Preço de fundadora":"Founder price","PREÇO DE FUNDADORA":"FOUNDER PRICE","Garantido enquanto mantiveres a subscrição":"Locked in for as long as you stay subscribed","Promoção de Ano Novo":"New Year offer","PROMOÇÃO DE ANO NOVO":"NEW YEAR OFFER","Operação verão":"Summer offer","OPERAÇÃO VERÃO":"SUMMER OFFER","Só no primeiro ano":"First year only","Faturado todos os meses · sem teste grátis":"Billed monthly · no free trial","Treina sem limites":"Train without limits","Cancela quando quiseres.":"Cancel anytime.","Todos os exercícios com demonstração em vídeo":"Every exercise with a video demo","Construtor de pratos com o teu objetivo":"Plate builder for your goal","Recebes um lembrete 2 dias antes do fim do teste.":"You get a reminder 2 days before the trial ends.","Experimentar 7 dias grátis":"Try 7 days free","Tens um código de oferta?":"Have a gift code?","Partilhar":"Share","Convida uma amiga":"Invite a friend","As duas ganham 1 mês grátis":"You both get 1 month free","Oferecer nuvifit":"Gift nuvifit","Cartão-presente de 3 meses ou 1 ano":"3-month or 1-year gift card","A tua subscrição":"Your subscription","Cancelar subscrição":"Cancel subscription","Antes de ires…":"Before you go…","Sabemos que há fases em que é difícil treinar. Em vez de cancelar, podes:":"We know some phases make training hard. Instead of cancelling, you can:","Pausar 1 mês":"Pause for 1 month","3 meses a metade do preço":"3 months at half price","Cancelar mesmo assim":"Cancel anyway","Atenção: se cancelares, perdes o preço de fundadora.":"Note: if you cancel, you lose the founder price.","O teu preço de fundadora fica garantido enquanto mantiveres a subscrição.":"Your founder price is locked in for as long as you stay subscribed.","Subscrição em pausa":"Subscription paused","Retomar":"Resume","Gerir":"Manage","Premium · oferta":"Premium · gift","Treinar juntas é mais fácil":"Training together is easier","Tu e ela ganham 1 mês grátis":"You both get 1 month free","Partilha a tua ligação. Quando a tua amiga começar a subscrição, as duas recebem um mês de Premium.":"Share your link. When your friend subscribes, you both get a month of Premium.","O teu código":"Your code","Partilhar ligação":"Share link","Copiar ligação":"Copy link","Ligação copiada":"Link copied","Cria conta para acompanhares os teus convites.":"Create an account to track your invites.","Cartão-presente":"Gift card","Oferece treinos e receitas":"Give workouts and recipes","Pagas uma vez, também com MB WAY. Recebes um código para dar a quem quiseres.":"Pay once. You get a code to give to anyone you like.","Pagamento único · sem renovação":"One-off payment · no renewal","Comprar cartão-presente":"Buy gift card","Recebeste um código?":"Got a code?","Código de oferta":"Gift code","Ativar":"Activate","Os pagamentos ficam disponíveis em breve":"Payments are coming soon","Código inválido ou já usado":"Invalid or already used code","Subscrição cancelada":"Subscription cancelled","Bem-vinda de volta!":"Welcome back!","Feito: 3 meses a metade do preço":"Done: 3 months at half price","Mudaste para o plano anual":"You switched to the annual plan","Premium ativo":"Premium active","Passo":"Step","Paywall":"Paywall","Pequeno-almoço":"Breakfast","Perfil":"Profile","Perguntas":"Questions",
 "Pesa-te sempre no mesmo dia da semana, de manhã e em jejum, para comparar melhor.":"Weigh yourself on the same day each week, in the morning before eating, for a fair comparison.",
 "Peso":"Weight","Peso atual":"Current weight","Peso em kg":"Weight in kg","Peso objetivo":"Target weight","Peso saudável":"Healthy weight","Abaixo do peso":"Underweight","Excesso de peso":"Overweight","Obesidade":"Obesity",
 "Plano":"Plan","Premium · teste grátis":"Premium · free trial","Preparação":"Method","Progresso":"Progress","Proteína":"Protein",
@@ -1090,7 +1090,7 @@ if(["brisa-fit.vercel.app","nuvifit.vercel.app","nuvifit.app"].includes(location
 try{if(location.hash.startsWith("#nvm=")){const d=decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(5)))));JSON.parse(d);if(!localStorage.getItem("nuvifit"))localStorage.setItem("nuvifit",d);history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
 try{S=JSON.parse(localStorage.getItem("nuvifit")||localStorage.getItem("brisa-fit"))||structuredClone(DEF)}catch(e){S=structuredClone(DEF)}
 S={...structuredClone(DEF),...S,profile:{...DEF.profile,...(S.profile||{})}};
-function migrate(){if(!S.eaten)S.eaten={};{const lim=new Date(today);lim.setDate(lim.getDate()-60);for(const d in S.eaten)if(new Date(d+"T12:00")<lim)delete S.eaten[d]}if(!S.plates)S.plates={};{const lim=new Date(today);lim.setDate(lim.getDate()-60);for(const d in S.plates)if(new Date(d+"T12:00")<lim)delete S.plates[d]}if(S.weights&&S.weights.some(w=>w.ex)){S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length&&S.screen==="app")seedWeights()}if(S.screen==="app"&&!S.weights.length)seedWeights();if(!S.startDate&&S.weights.length)S.startDate=S.weights[0].date}
+function migrate(){if(!S.eaten)S.eaten={};{const lim=new Date(today);lim.setDate(lim.getDate()-60);for(const d in S.eaten)if(new Date(d+"T12:00")<lim)delete S.eaten[d]}if(!S.plates)S.plates={};{const lim=new Date(today);lim.setDate(lim.getDate()-60);for(const d in S.plates)if(new Date(d+"T12:00")<lim)delete S.plates[d]}if(S.weights&&S.weights.some(w=>w.ex)){S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length&&S.screen==="app")seedWeights()}if(S.screen==="app"&&!S.weights.length)seedWeights();if(!S.startDate&&S.weights.length)S.startDate=S.weights[0].date;if(S.sub==="trial"&&!S.trialEnd)S.trialEnd=iso(addDays(new Date(),7));try{subActive()}catch(e){}}
 function save(local){try{localStorage.setItem("nuvifit",JSON.stringify(S));localStorage.removeItem("brisa-fit")}catch(e){}if(!local)schedulePush()}
 
 /* ---------- helpers ---------- */
@@ -1123,7 +1123,7 @@ const fmtDay=d=>{const x=new Date(d+"T12:00");return x.getDate()+" "+MES[x.getMo
 function weightSince(){if(S.weights.length<2)return null;const a=new Date(S.weights[0].date+"T12:00"),b=new Date(S.weights[S.weights.length-1].date+"T12:00");const days=Math.round((b-a)/864e5);return days<7?`${days} ${days===1?"dia":"dias"}`:`${Math.round(days/7)} ${Math.round(days/7)===1?"semana":"semanas"}`}
 function plan(){return genPlan(S.profile)}
 function todayPlanIdx(){const sc=SCHED[S.profile.days];const i=sc.indexOf(today.getDay());return i}
-const premium=()=>S.sub==="trial";
+const premium=()=>S.sub==="trial"||S.sub==="active"||(S.sub==="gift"&&!!S.subUntil&&S.subUntil>=iso(new Date()));
 
 /* ---------- onboarding ---------- */
 const OB_STEPS=7;
@@ -1198,22 +1198,126 @@ function renderOB(){
   const back=S.step>0&&S.step!==7?`<button class="xbtn press" data-a="back" aria-label="Voltar" style="transform:scaleX(-1)">${I(IC.chev,18,2.4)}</button>`:`<span style="width:36px;flex:none"></span>`;
   return `<div class="screen obs top-safe ${S.step===6?"fixedlay":""} ${S.step===0?"obbg":""}"><div class="ob">${S.step<7?`<div class="row" style="padding:0 4px">${back}<div style="flex:1">${obSegs()}</div>${topControls()}</div>`:`<div class="row between" style="padding:0 4px">${back}${topControls()}</div>`}<div class="ob-body enter">${body}</div>${foot?`<div class="enter">${foot}</div>`:""}</div></div>`;
 }
+/* ---------- subscrição, promoções, convites e ofertas ---------- */
+const PRICE={mensal:5.99,anual:44.99};
+/* Preço de fundadora: anual a 19,99 € enquanto mantiver a subscrição. Muda FOUNDER.until para a data em que a promoção termina. */
+const FOUNDER={price:19.99,until:"2027-06-30"};
+/* Promoções sazonais no plano anual (MM-DD). Só aparecem quando o preço de fundadora já terminou. */
+const SEASONS=[{id:"anonovo",name:"Promoção de Ano Novo",from:"01-01",to:"01-31",off:.35},{id:"verao",name:"Operação verão",from:"04-01",to:"05-31",off:.35}];
+const GIFTS=[{id:"g3",months:3,price:14.99,label:"3 meses"},{id:"g12",months:12,price:44.99,label:"1 ano"}];
+const eur=n=>S.lang==="en"?"€"+n.toFixed(2):n.toFixed(2).replace(".",",")+" €";
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const addMonths=(d,n)=>{const x=new Date(d);x.setMonth(x.getMonth()+n);return x};
+const dShort=s=>{const d=new Date(s+"T12:00");return d.getDate()+" "+MES[d.getMonth()]};
+function nowDay(){const d=new Date();d.setHours(12,0,0,0);return d}
+function annualOffer(at){
+  const t=iso(at||nowDay());
+  if(t<=FOUNDER.until)return {price:FOUNDER.price,was:PRICE.anual,promo:"fundadora",tag:"PREÇO DE FUNDADORA",title:"Preço de fundadora",note:"Garantido enquanto mantiveres a subscrição",until:FOUNDER.until};
+  const md=t.slice(5);
+  for(const s of SEASONS)if(md>=s.from&&md<=s.to){const pr=Math.floor(PRICE.anual*(1-s.off))+.99;return {price:pr,was:PRICE.anual,promo:s.id,tag:s.name.toUpperCase(),title:s.name,note:"Só no primeiro ano",until:t.slice(0,4)+"-"+s.to}}
+  return {price:PRICE.anual,was:null,promo:null};
+}
+function subActive(){
+  if(S.sub==="paused"&&S.pauseUntil&&S.pauseUntil<=iso(nowDay())){S.sub=S.prevSub||"active";S.pauseUntil=null}
+  if(S.sub==="gift"&&S.subUntil&&S.subUntil<iso(nowDay()))S.sub="free";
+  if(S.sub==="trial"&&S.trialEnd&&S.trialEnd<iso(nowDay()))S.sub="active";
+}
+function refCodeNew(){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let s="";const r=crypto.getRandomValues(new Uint8Array(6));for(const b of r)s+=a[b%a.length];return s}
+function captureRef(){try{const u=new URL(location.href),r=(u.searchParams.get("ref")||"").toUpperCase();if(/^[A-Z0-9]{6}$/.test(r)){if(!S.refBy&&r!==S.refCode)S.refBy=r;u.searchParams.delete("ref");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash);save(true)}}catch(e){}}
+function startSub(plan){
+  const t=nowDay();S.plan=plan;S.prevSub=null;S.pauseUntil=null;S.halfUntil=null;
+  if(plan==="anual"){const o=annualOffer(t);S.sub="trial";S.trialEnd=iso(addDays(t,7));S.subPrice=o.price;S.subPromo=o.promo}
+  else{S.sub="active";S.trialEnd=null;S.subPrice=PRICE.mensal;S.subPromo=null}
+}
+function planLine(){
+  const pr=S.subPrice||(S.plan==="anual"?PRICE.anual:PRICE.mensal),per=S.plan==="anual"?"/ano":"/mês";
+  let s=`Plano ${S.plan==="anual"?"anual":"mensal"} · <span class="num">${eur(pr)}</span>${per}`;
+  if(S.subPromo==="fundadora")s+=" · preço de fundadora";
+  if(S.halfUntil&&S.halfUntil>=iso(nowDay()))s+=` · metade do preço até ${dShort(S.halfUntil)}`;
+  return s;
+}
+function premiumCard(){
+  subActive();
+  if(S.sub==="paused")return `<div class="glass card row" style="gap:12px"><span class="pill" style="padding:8px">${I(IC.clock,16,2.2)}</span><div style="flex:1"><b>Subscrição em pausa</b><div class="small muted">Volta a ${dShort(S.pauseUntil)}. Até lá não pagas nada.</div></div><button class="btn sm press" data-a="resumeSub">Retomar</button></div>`;
+  if(premium()){
+    const sub=S.sub==="trial"?`Teste grátis até ${dShort(S.trialEnd||iso(addDays(nowDay(),7)))} · ${planLine()}`:S.sub==="gift"?`Oferta até ${dShort(S.subUntil)}`:planLine();
+    return `<div class="glass card row" style="gap:12px"><span class="pill acc" style="padding:8px">${I(IC.star,16,2.2)}</span><div style="flex:1;min-width:0"><b>${S.sub==="trial"?"Premium · teste grátis":S.sub==="gift"?"Premium · oferta":"Premium"}</b><div class="small muted">${sub}</div></div>${S.sub==="gift"?"":`<button class="btn sm light press" data-a="manageSub">Gerir</button>`}</div>`;
+  }
+  const o=annualOffer();
+  return `<div class="glass card row" style="gap:12px;background:linear-gradient(135deg,rgba(255,111,145,.18),rgba(255,255,255,.6))"><span class="pill rose" style="padding:8px">${I(IC.star,16,2.2)}</span><div style="flex:1"><b>Versão gratuita</b><div class="small muted">${o.promo?`${o.title}: anual a <span class="num">${eur(o.price)}</span>`:"1 treino e 2 receitas desbloqueados"}</div></div><button class="btn sm press" data-a="paywall">Ativar</button></div>`;
+}
+function shareCard(){
+  return `<span class="eyebrow grouplabel">Partilhar</span><div class="glass" style="padding:2px 0">
+   <button class="listrow press" style="width:100%;text-align:left;gap:12px;justify-content:flex-start" data-a="invite"><span class="pill rose" style="padding:7px">${I(IC.heart,15,2.2)}</span><span style="flex:1"><b style="display:block">Convida uma amiga</b><span class="small muted">As duas ganham 1 mês grátis</span></span><span class="chev">${I(IC.chev,16,2.2)}</span></button>
+   <button class="listrow press" style="width:100%;text-align:left;gap:12px;justify-content:flex-start" data-a="gift"><span class="pill acc" style="padding:7px">${I(IC.star,15,2.2)}</span><span style="flex:1"><b style="display:block">Oferecer nuvifit</b><span class="small muted">Cartão-presente de 3 meses ou 1 ano</span></span><span class="chev">${I(IC.chev,16,2.2)}</span></button>
+  </div>`;
+}
+function sheetManage(){
+  subActive();const half=S.halfUntil&&S.halfUntil>=iso(nowDay());
+  openSheet(`${sheetHead("A tua subscrição")}<div class="stack">
+   <div class="glass card stack" style="gap:6px"><b style="font-size:18px">${S.sub==="trial"?"Premium · teste grátis":"Premium"}</b><span class="small muted">${planLine()}</span>${S.sub==="trial"?`<span class="small muted">O teste termina a ${dShort(S.trialEnd)}. Recebes um lembrete 2 dias antes.</span>`:""}${S.subPromo==="fundadora"?`<span class="small" style="color:var(--accent);font-weight:700">O teu preço de fundadora fica garantido enquanto mantiveres a subscrição.</span>`:""}</div>
+   ${S.plan==="mensal"?`<button class="btn light press" data-a="switchAnual">Mudar para o anual por ${eur(annualOffer().price)}/ano</button>`:""}
+   <button class="btn ghost press" data-a="cancelAsk" style="color:#b8495f">Cancelar subscrição</button>
+   ${half?"":""}<p class="note">Protótipo: nenhum pagamento é processado.</p></div>`);
+}
+function sheetCancel(){
+  const half=S.halfUntil&&S.halfUntil>=iso(nowDay()),base=S.subPrice||(S.plan==="anual"?PRICE.anual:PRICE.mensal);
+  openSheet(`${sheetHead("Antes de ires…")}<div class="stack">
+   <p class="muted" style="margin:0">Sabemos que há fases em que é difícil treinar. Em vez de cancelar, podes:</p>
+   <button class="plan-opt glass press" data-a="pauseSub:1"><span class="pill acc" style="padding:8px">${I(IC.clock,16,2.2)}</span><span style="flex:1"><b style="display:block">Pausar 1 mês</b><span class="muted small">Não pagas nada e voltas a ${dShort(iso(addMonths(nowDay(),1)))}. O teu plano fica guardado.</span></span></button>
+   ${S.plan==="mensal"&&!half?`<button class="plan-opt glass press" data-a="halfOff"><span class="save">-50%</span><span class="pill rose" style="padding:8px">${I(IC.star,16,2.2)}</span><span style="flex:1"><b style="display:block">3 meses a metade do preço</b><span class="muted small"><span class="num">${eur(Math.round(base*50)/100)}</span>/mês nos próximos 3 meses, depois volta ao preço normal.</span></span></button>`:""}
+   <button class="btn ghost press" data-a="cancelSub" style="color:#b8495f">Cancelar mesmo assim</button>
+   ${S.subPromo==="fundadora"?`<p class="small muted" style="margin:0 2px">Atenção: se cancelares, perdes o preço de fundadora.</p>`:""}</div>`);
+}
+async function sheetInvite(){
+  if(!S.refCode){S.refCode=refCodeNew();save()}
+  const link="https://www.nuvifit.app/?ref="+S.refCode;
+  openSheet(`${sheetHead("Convida uma amiga")}<div class="stack">
+   <div style="text-align:center"><span class="pill rose">${I(IC.heart,13,2.2)} Treinar juntas é mais fácil</span><h2 style="font-size:24px;font-weight:800;margin:10px 0 4px">Tu e ela ganham 1 mês grátis</h2><p class="muted" style="margin:0">Partilha a tua ligação. Quando a tua amiga começar a subscrição, as duas recebem um mês de Premium.</p></div>
+   <div class="glass card" style="text-align:center"><span class="small muted">O teu código</span><div class="num" style="font-size:30px;font-weight:800;letter-spacing:4px;margin-top:2px">${S.refCode}</div><div class="small muted" id="refCount">${uid?"":"Cria conta para acompanhares os teus convites."}</div></div>
+   <button class="btn press" data-a="shareRef">Partilhar ligação</button>
+   <button class="btn light press" data-a="copyRef">Copiar ligação</button>
+   <p class="tiny muted" style="margin:0 2px;word-break:break-all">${link}</p></div>`);
+  if(uid&&sb){try{const {data}=await sb.rpc("referral_count");const el=document.getElementById("refCount");if(el&&typeof data==="number"){el.textContent=data===1?"1 amiga já se juntou":data+" amigas já se juntaram";translateNode(el)}}catch(e){}}
+}
+function sheetGift(sel){
+  sel=sel||"g12";
+  openSheet(`${sheetHead("Oferecer nuvifit")}<div class="stack">
+   <div style="text-align:center"><span class="pill acc">${I(IC.star,13,2.2)} Cartão-presente</span><h2 style="font-size:24px;font-weight:800;margin:10px 0 4px">Oferece treinos e receitas</h2><p class="muted" style="margin:0">Pagas uma vez, também com MB WAY. Recebes um código para dar a quem quiseres.</p></div>
+   <div class="stack" style="gap:12px">${GIFTS.map(g=>`<button class="plan-opt glass press ${sel===g.id?"sel":""}" data-a="giftSel:${g.id}"><span style="flex:1"><b style="display:block;font-size:17px">${g.label} de Premium</b><span class="muted small">Pagamento único · sem renovação</span></span><b class="num">${eur(g.price)}</b></button>`).join("")}</div>
+   <button class="btn press" data-a="giftBuy:${sel}">Comprar cartão-presente</button>
+   <div class="glass card stack" style="gap:10px"><b>Recebeste um código?</b><div class="row" style="gap:8px"><input id="giftIn" placeholder="Código de oferta" autocapitalize="characters" autocomplete="off" maxlength="20" style="flex:1;min-width:0;border:1px solid var(--hair);border-radius:12px;padding:11px 12px;background:rgba(255,255,255,.7);font:inherit;text-transform:uppercase"><button class="btn sm press" data-a="giftRedeem">Ativar</button></div></div></div>`);
+}
+async function redeemGift(){
+  const el=document.getElementById("giftIn"),code=(el&&el.value||"").trim().toUpperCase();
+  if(!code){toastMsg("Escreve o código de oferta");return}
+  if(!BACKEND||!uid){toastMsg("Cria uma conta ou entra para ativares o código");return}
+  try{const {data,error}=await sb.rpc("redeem_gift",{p_code:code});if(error)throw error;
+    const base=S.sub==="gift"&&S.subUntil&&S.subUntil>=iso(nowDay())?new Date(S.subUntil+"T12:00"):nowDay();
+    if(premium()&&S.sub!=="gift"){toastMsg("Código guardado: "+data+" meses grátis na tua subscrição");S.giftCredit=(S.giftCredit||0)+data}
+    else{S.sub="gift";S.subUntil=iso(addMonths(base,data));toastMsg("Premium ativo até "+dShort(S.subUntil))}
+    haptic();closeSheet();pushSync();render();
+  }catch(e){toastMsg(String(e.message||e).includes("invalid")?"Código inválido ou já usado":"Não foi possível ativar. Tenta de novo.")}
+}
+
 function renderPaywall(modal){
-  const sel=S.plan;
+  const sel=S.plan==="mensal"?"mensal":"anual",o=annualOffer(),anual=sel==="anual",pm=o.price/12,save=Math.round((1-o.price/(PRICE.mensal*12))*100);
   const html=`<div class="stack enter" style="gap:16px">
-    <div style="text-align:center;padding-top:6px"><span class="pill rose">${I(IC.star,13,2.2)} nuvifit Premium</span><h1 style="font-size:28px;font-weight:800;margin-top:10px">Treina sem limites durante 7 dias</h1><p class="muted" style="margin:6px 0 0">Cancela quando quiseres antes do fim do teste.</p></div>
-    <div class="glass card stack" style="gap:10px">${["O plano completo para o teu objetivo","Todos os exercícios com demonstração animada","Receitas saudáveis com calorias e macros","Registo semanal de peso e IMC","Acompanhamento personalizado"].map(f=>`<div class="feat"><span style="color:var(--accent)">${I(IC.check,18,2.6)}</span>${f}</div>`).join("")}</div>
+    <div style="text-align:center;padding-top:6px"><span class="pill rose">${I(IC.star,13,2.2)} nuvifit Premium</span><h1 style="font-size:28px;font-weight:800;margin-top:10px">${anual?"Treina sem limites durante 7 dias":"Treina sem limites"}</h1><p class="muted" style="margin:6px 0 0">${anual?"Cancela quando quiseres antes do fim do teste.":"Cancela quando quiseres."}</p></div>
+    ${o.promo?`<div class="glass card row promo-banner" style="gap:12px"><span class="pill rose" style="padding:8px">${I(IC.star,16,2.2)}</span><div style="flex:1"><b>${o.title}</b><div class="small muted">Anual a <span class="num">${eur(o.price)}</span> em vez de <s class="num">${eur(o.was)}</s> · até ${dShort(o.until)}</div></div></div>`:""}
+    <div class="glass card stack" style="gap:10px">${["O plano completo para o teu objetivo","Todos os exercícios com demonstração em vídeo","Receitas saudáveis com calorias e macros","Construtor de pratos com o teu objetivo","Registo semanal de peso e IMC"].map(f=>`<div class="feat"><span style="color:var(--accent)">${I(IC.check,18,2.6)}</span>${f}</div>`).join("")}</div>
     <div class="stack" style="gap:12px">
-      <button class="plan-opt glass press ${sel==="anual"?"sel":""}" data-a="plan:anual"><span class="save"><span>POUPA 17%</span> <span>-12€</span></span><span style="flex:1"><b style="display:block;font-size:17px">Anual</b><span class="muted small">59,99 € por ano · 7 dias grátis</span></span><b class="num">4,99 €<span class="muted small">/mês</span></b></button>
-      <button class="plan-opt glass press ${sel==="mensal"?"sel":""}" data-a="plan:mensal"><span style="flex:1"><b style="display:block;font-size:17px">Mensal</b><span class="muted small">Faturado todos os meses</span></span><b class="num">5,99 €<span class="muted small">/mês</span></b></button>
+      <button class="plan-opt glass press ${anual?"sel":""}" data-a="plan:anual"><span class="save">${o.promo?`<span>${o.tag}</span> <span>-${save}%</span>`:`<span>POUPA ${save}%</span>`}</span><span style="flex:1"><b style="display:block;font-size:17px">Anual</b><span class="muted small">${o.was?`<s class="num">${eur(o.was)}</s> `:""}<span class="num">${eur(o.price)}</span> por ano · 7 dias grátis</span>${o.promo==="fundadora"?`<span class="small" style="display:block;color:var(--accent);font-weight:700;margin-top:2px">${o.note}</span>`:""}</span><b class="num">${eur(pm)}<span class="muted small">/mês</span></b></button>
+      <button class="plan-opt glass press ${!anual?"sel":""}" data-a="plan:mensal"><span style="flex:1"><b style="display:block;font-size:17px">Mensal</b><span class="muted small">Faturado todos os meses · sem teste grátis</span></span><b class="num">${eur(PRICE.mensal)}<span class="muted small">/mês</span></b></button>
     </div>
-    <div class="glass card"><div class="timeline">
+    ${anual?`<div class="glass card"><div class="timeline">
       <div class="tl"><span class="k">${I(IC.lock,15,2.2)}</span><div><b>Hoje</b><div class="muted small">Acesso total a treinos e receitas.</div></div></div>
-      <div class="tl"><span class="k">${I(IC.bell,15,2.2)}</span><div><b>Dia 5</b><div class="muted small">Recebes um lembrete antes do fim do teste.</div></div></div>
-      <div class="tl"><span class="k g">${I(IC.star,15,2.2)}</span><div><b>Dia 7</b><div class="muted small">Começa a subscrição ${sel==="anual"?"anual":"mensal"}, se não cancelares.</div></div></div>
-    </div></div>
-    <button class="btn press" data-a="subscribe">Experimentar 7 dias grátis</button>
+      <div class="tl"><span class="k">${I(IC.bell,15,2.2)}</span><div><b>Dia 5</b><div class="muted small">Recebes um lembrete 2 dias antes do fim do teste.</div></div></div>
+      <div class="tl"><span class="k g">${I(IC.star,15,2.2)}</span><div><b>Dia 7</b><div class="muted small">Pagas ${eur(o.price)} pelo ano, se não cancelares.</div></div></div>
+    </div></div>`:""}
+    <button class="btn press" data-a="subscribe">${anual?"Experimentar 7 dias grátis":"Subscrever por "+eur(PRICE.mensal)+"/mês"}</button>
     <button class="btn ghost" data-a="free">Continuar com a versão gratuita</button>${!modal&&!S.account?`<div class="acc-links"><button class="acc-link press" data-a="accNow">Cria já a tua conta</button><button class="acc-link press" data-a="login">Faz Login aqui</button></div>`:""}
+    <button class="acc-link press" data-a="gift" style="align-self:center">Tens um código de oferta?</button>
     <p class="note">Protótipo: nenhum pagamento é processado.</p></div>`;
   if(modal)return html;
   return `<div class="screen top-safe"><div class="row between" style="padding:0 4px 4px"><button class="xbtn press" data-a="back" aria-label="Voltar" style="transform:scaleX(-1)">${I(IC.chev,18,2.4)}</button>${topControls()}</div>${html}</div>`;
@@ -1570,7 +1674,7 @@ function renderPerfil(){
    <div class="glass card stack" style="gap:14px"><div class="row" style="gap:14px"><span class="avatar" style="background:${g.grad};color:var(--hero-ink,#fff)">${esc(ini)}</span><div style="flex:1;min-width:0"><b style="font-size:19px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name||"Sem nome")}</b>${A?`<span class="pill acc" style="margin-top:6px;max-width:100%;display:inline-flex;overflow:hidden"><span style="flex:none">${I(IC.check,12,2.6)}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${A.email?esc(A.email):"Conta "+A.method}</span></span>`:`<div class="small muted">Sem conta</div>`}</div><button class="xbtn press editbtn" data-a="editProfile" aria-label="Editar perfil">${I(IC.pencil,17,2.2)}</button></div>
     <div class="pfstats"><div><span class="small muted">Idade</span><b class="num">${p.age}<small> anos</small></b></div><div><span class="small muted">Peso</span><b class="num">${kg(curWeight())}<small> kg</small></b></div><div><span class="small muted">Altura</span><b class="num">${p.height}<small> cm</small></b></div></div>${A?`<div class="pfprefs"><b>As minhas escolhas e preferências</b><span class="small muted">Guardadas na tua conta desde ${since}. Toca numa opção para a alterar.</span></div>`:""}</div>
    ${A?"":`<div class="glass card stack" style="gap:12px"><div class="row" style="gap:12px;align-items:flex-start"><span class="pill rose" style="padding:8px">${I(IC.user,16,2.2)}</span><div><b>Ainda não tens conta</b><div class="small muted">Cria uma conta para guardares o plano, as escolhas e o progresso.</div></div></div><div class="row" style="gap:8px"><button class="btn sm press" style="flex:1" data-a="newAccount">Criar conta</button><button class="btn sm light press" style="flex:1" data-a="login">Já tenho conta</button></div></div>`}
-   <div class="glass card row" style="gap:12px;${premium()?"":"background:linear-gradient(135deg,rgba(255,111,145,.18),rgba(255,255,255,.6))"}"><span class="pill ${premium()?"acc":"rose"}" style="padding:8px">${I(IC.star,16,2.2)}</span><div style="flex:1"><b>${premium()?"Premium · teste grátis":"Versão gratuita"}</b><div class="small muted">${premium()?"Termina a "+(()=>{const d=new Date(today);d.setDate(d.getDate()+7);return d.getDate()+" "+MES[d.getMonth()]})()+" · plano "+S.plan:"1 treino e 2 receitas desbloqueados"}</div></div>${premium()?"":`<button class="btn sm press" data-a="paywall">Ativar</button>`}</div>
+   ${premiumCard()}
    ${A?"":`<h2 class="title2 sec sechead">Escolhas e preferências</h2>`}
    <span class="eyebrow grouplabel">Treino</span>
    <div class="glass card stack" style="gap:10px"><span class="small muted">Objetivo</span>${aseg("goal",Object.entries(GOALS).map(([k,v])=>[k,v.short]),p.goal,"goal")}<span class="small muted">Ao mudar o objetivo, o plano de treino e as calorias são recalculados.</span></div>
@@ -1588,6 +1692,7 @@ function renderPerfil(){
    </div>
    <span class="eyebrow grouplabel">Alimentação</span>
    <button class="glass card row press" style="gap:12px;text-align:left;width:100%" data-a="editExcl"><span style="flex:1;min-width:0"><b>Alergias e preferências</b><span class="small muted" style="display:block">${esc(exclSummary())}</span></span><span class="small" style="color:var(--accent);font-weight:700">Editar</span></button>
+   ${shareCard()}
    <span class="eyebrow grouplabel">App</span>
    ${remindersCard()}
    <div class="glass card stack" style="gap:10px"><div class="row between"><b>Idioma</b>${flags()}</div></div>
@@ -1642,7 +1747,7 @@ function authMsg(){return AUTH.msg?`<div class="authmsg ${AUTH.kind}" role="stat
 function setAuth(msg,kind,busy=false){AUTH.msg=msg;AUTH.kind=kind;AUTH.busy=busy;softRender()}
 const ERRS={"Invalid login credentials":"Email ou palavra-passe incorretos.","Email not confirmed":"Ainda não confirmaste o teu email. Abre a mensagem que te enviámos.","User already registered":"Já existe uma conta com este email. Entra com ela.","Password should be at least 6 characters.":"A palavra-passe precisa de pelo menos 6 caracteres."};
 const errMsg=e=>ERRS[e&&e.message]||(e&&/rate limit|security purposes/i.test(e.message)?"Demasiadas tentativas. Espera um pouco e tenta de novo.":"Não foi possível ligar ao servidor. Verifica a internet e tenta de novo.");
-function toRow(){const p=S.profile;return {name:p.name||null,goal:p.goal,level:p.level,place:p.place,days:p.days,minutes:p.minutes,age:Math.round(p.age),height_cm:Math.round(p.height),start_weight_kg:p.weight,target_weight_kg:p.target,lang:S.lang,theme:S.theme,subscription:S.sub,billing_plan:S.sub==="trial"?S.plan:null,trial_ends_on:S.sub==="trial"?(()=>{const d=new Date(today);d.setDate(d.getDate()+7);return iso(d)})():null,fav_exercises:S.favEx||[],use_favorites:S.useFav!==false,my_plates:S.myPlates||[]}}
+function toRow(){const p=S.profile;return {name:p.name||null,goal:p.goal,level:p.level,place:p.place,days:p.days,minutes:p.minutes,age:Math.round(p.age),height_cm:Math.round(p.height),start_weight_kg:p.weight,target_weight_kg:p.target,lang:S.lang,theme:S.theme,subscription:S.sub,billing_plan:["trial","active","paused"].includes(S.sub)?S.plan:null,trial_ends_on:S.sub==="trial"?S.trialEnd||null:null,sub_until:S.subUntil||null,pause_until:S.pauseUntil||null,sub_promo:S.subPromo||null,price_eur:S.subPrice||null,half_until:S.halfUntil||null,referral_code:S.refCode||null,referred_by:S.refBy||null,fav_exercises:S.favEx||[],use_favorites:S.useFav!==false,my_plates:S.myPlates||[]}}
 let pushTimer=null,uid=null,pulling=false;
 function schedulePush(){if(!BACKEND||!uid||pulling)return;clearTimeout(pushTimer);pushTimer=setTimeout(pushAll,900)}
 async function pushAll(){
@@ -1663,7 +1768,7 @@ async function pullAll(){
     const r=pr.data;
     if(r&&r.start_weight_kg!=null){
       Object.assign(S.profile,{name:r.name||S.profile.name,goal:r.goal,level:r.level,place:r.place,days:r.days,minutes:r.minutes,age:r.age??S.profile.age,height:r.height_cm??S.profile.height,weight:+r.start_weight_kg,target:+(r.target_weight_kg??S.profile.target)});
-      S.lang=r.lang;if(r.subscription!=="none")S.sub=r.subscription;if(r.billing_plan)S.plan=r.billing_plan;
+      S.lang=r.lang;if(r.subscription!=="none")S.sub=r.subscription;if(r.billing_plan)S.plan=r.billing_plan;if(r.trial_ends_on)S.trialEnd=r.trial_ends_on;S.subUntil=r.sub_until||S.subUntil||null;S.pauseUntil=r.pause_until||null;if(r.sub_promo)S.subPromo=r.sub_promo;if(r.price_eur)S.subPrice=+r.price_eur;S.halfUntil=r.half_until||null;if(r.referral_code)S.refCode=r.referral_code;if(r.referred_by)S.refBy=r.referred_by;
       if(fp.data){S.profile.excl=[...fp.data.allergies,...fp.data.dislikes];S.profile.likes=fp.data.likes;S.profile.other=fp.data.other_excluded}
       if(we.data&&we.data.length)S.weights=we.data.map(w=>({date:w.entry_date,kg:+w.weight_kg}));
       if(ml&&ml.data&&ml.data.length){S.eaten={};ml.data.forEach(x=>{(S.eaten[x.log_date]=S.eaten[x.log_date]||[]).push(x.recipe_id)})}if(ws.data){S.done={};ws.data.filter(x=>x.routine==="plan").forEach(x=>{S.done[x.session_date]=x.plan_day})}
@@ -1963,13 +2068,27 @@ document.addEventListener("click",ev=>{
    case "bump":{haptic();const k=el.dataset.k;S.profile[k]=+(S.profile[k]+ +el.dataset.d).toFixed(1);clampProfile();save();const inp=document.getElementById("in-"+k);if(inp)inp.value=dec(S.profile[k]);if(S.screen==="app")softRender();return;}
    case "build":clampProfile();if(S.editOne){S.editOne=false;S.screen="app";save();render();return}seedWeights();S.step=7;save();render();setTimeout(()=>{if(S.step===7){S.step=8;save();render()}},reduce?600:3400);return;
    case "plan":S.plan=arg;save();if(S.screen==="ob")softRender();else openSheet(sheetHead("")+renderPaywall(true));return;
-   case "subscribe":S.sub="trial";closeSheet();if(S.screen==="ob"){S.screen="app";S.tab="hoje"}break;
+   case "subscribe":startSub(S.plan==="mensal"?"mensal":"anual");haptic();toastMsg(S.sub==="trial"?"Teste grátis ativo até "+dShort(S.trialEnd):"Premium ativo");closeSheet();if(S.screen==="ob"){S.screen="app";S.tab="hoje"}break;
    case "free":S.sub="free";closeSheet();if(S.screen==="ob"){S.screen="app";S.tab="hoje"}break;
    case "finish":readInputs();S.account={method:arg||"Email",since:iso(today)};if(S.accFrom==="app"){S.screen="app";S.tab="perfil"}else if(S.sub==="none"){S.step=9}else{S.screen="app";S.tab="hoje"}break;
    case "tab":{const from=TABS.findIndex(t=>t[0]===S.tab),to=TABS.findIndex(t=>t[0]===arg);S.tab=arg;closeSheet();save();render();const sc=document.querySelector("#view .screen");if(sc){sc.scrollTo(0,0);if(from!==to)sc.classList.add(to>from?"tabin-r":"tabin-l")}const tb=document.querySelector(".tab.on");tb&&tb.classList.add("tabpop");haptic();return}
    case "day":sheetDay(+arg);return;
    case "ex":sheetEx(arg);return;
    case "recipe":sheetRecipe(arg);return;
+   case "manageSub":sheetManage();return;
+   case "cancelAsk":sheetCancel();return;
+   case "pauseSub":{S.prevSub=S.sub==="trial"?"active":S.sub;S.sub="paused";S.pauseUntil=iso(addMonths(nowDay(),+arg||1));closeSheet();toastMsg("Subscrição em pausa até "+dShort(S.pauseUntil));pushSync();break;}
+   case "halfOff":{S.halfUntil=iso(addMonths(nowDay(),3));closeSheet();toastMsg("Feito: 3 meses a metade do preço");pushSync();break;}
+   case "cancelSub":{S.sub="free";S.trialEnd=null;S.subPromo=null;S.subPrice=null;S.halfUntil=null;closeSheet();toastMsg("Subscrição cancelada");pushSync();break;}
+   case "resumeSub":{S.sub=S.prevSub||"active";S.pauseUntil=null;toastMsg("Bem-vinda de volta!");pushSync();break;}
+   case "switchAnual":{startSub("anual");S.sub="active";S.trialEnd=null;closeSheet();toastMsg("Mudaste para o plano anual");pushSync();break;}
+   case "invite":sheetInvite();return;
+   case "shareRef":{const url="https://www.nuvifit.app/?ref="+S.refCode,txt="Vamos treinar juntas na nuvifit? Com o meu convite ganhamos as duas 1 mês grátis.";if(navigator.share)navigator.share({title:"nuvifit",text:txt,url}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(txt+" "+url);toastMsg("Ligação copiada")}return;}
+   case "copyRef":{const url="https://www.nuvifit.app/?ref="+S.refCode;try{navigator.clipboard.writeText(url);toastMsg("Ligação copiada")}catch(e){}haptic();return;}
+   case "gift":sheetGift();return;
+   case "giftSel":sheetGift(arg);return;
+   case "giftBuy":toastMsg("Os pagamentos ficam disponíveis em breve");return;
+   case "giftRedeem":redeemGift();return;
    case "paywall":openSheet(sheetHead("")+renderPaywall(true));return;
    case "exlib":sheetExLib();return;
    case "exs":sheetEx(arg);return;
@@ -2031,7 +2150,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.id==="acc-
   if(e.key==="Enter"&&e.target.id==="otherIn"){e.preventDefault();document.querySelector('[data-a="addOther"]')?.click();return}if(e.key==="Escape"){if(document.getElementById("sheetWrap").classList.contains("open"))closeSheet();else if(PL)closePlayer()}});
 document.addEventListener("change",e=>{if(e.target.matches("[data-in]")){readInputs();clampProfile();save();e.target.value=dec(S.profile[e.target.dataset.in])}});
 
-migrate();applyLang();applyTheme();
+migrate();captureRef();applyLang();applyTheme();
 if(/[?&]weigh=1/.test(location.search)){history.replaceState(null,"",location.pathname);if(S.screen==="app"){S.tab="progresso";setTimeout(()=>{try{sheetWeight()}catch(e){}},600)}}
 if(S.push&&S.push.on&&pushSupported())swReady().catch(()=>{});
 if(location.hash==="#app"&&S.screen==="ob"){S.screen="app";S.sub="trial";S.profile.name="Ana";S.profile.goal="perder";seedWeights();}
