@@ -25,7 +25,7 @@ for m in _re.finditer(r'<script>(.*?)</script>',s,_re.S):
 SB='https://ruacruhgxshtmwnobqbq.supabase.co'
 csp=("default-src 'self'; script-src 'self' "+" ".join(hs)+"; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
      "font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: "+SB+"; media-src 'self' blob: "+SB+"; "
-     "connect-src 'self' "+SB+" wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; "
+     "connect-src 'self' "+SB+" wss://ruacruhgxshtmwnobqbq.supabase.co https://api.pwnedpasswords.com; worker-src 'self'; manifest-src 'self'; "
      "object-src 'none'; base-uri 'none'; form-action 'self'")
 s=s.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">',1)
 assert 'Content-Security-Policy' in s
