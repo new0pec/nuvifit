@@ -997,6 +997,7 @@ const CAL_EN={MES:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","
 
 /* __DICT__ */
 const DICT={
+"Apagar a conta":"Delete account","Vais apagar a tua conta e ":"You're about to delete your account and ","todos os dados guardados nela":"all the data saved in it",": perfil, pesos, treinos feitos, refeições, pratos e favoritos, em todos os dispositivos.":": profile, weights, completed workouts, meals, plates and favourites, on every device.","Esta ação não pode ser desfeita. A subscrição, se tiveres uma, é gerida à parte na loja onde a ativaste.":"This can't be undone. Any subscription is managed separately in the store where you started it.","Sim, apagar a conta":"Yes, delete my account","A apagar…":"Deleting…","Voltar":"Back","Vais apagar o teu plano, pesos, treinos, refeições, pratos e favoritos ":"You're about to delete your plan, weights, workouts, meals, plates and favourites ","deste telemóvel":"from this phone"," e voltar ao início.":" and start over.","Não tens conta, por isso estes dados não estão guardados em mais nenhum sítio. Esta ação não pode ser desfeita.":"You don't have an account, so this data isn't saved anywhere else. This can't be undone.","Sim, apagar tudo":"Yes, delete everything","Cancelar":"Cancel","Apagar dados":"Delete data","Escolhe o que queres apagar.":"Choose what to delete.","Apagar só deste telemóvel":"Delete from this phone only","Termina a sessão e limpa os dados aqui. Continuam na tua conta e voltam quando entrares outra vez.":"Signs you out and clears the data here. It stays in your account and comes back when you sign in again.","Apagar a conta e todos os dados":"Delete account and all data","Apaga a conta e tudo o que está guardado nela, em todos os dispositivos. Não pode ser desfeito.":"Deletes the account and everything saved in it, on every device. Can't be undone.","Não foi possível apagar a conta. Verifica a ligação à internet e tenta outra vez.":"Couldn't delete the account. Check your internet connection and try again.",
 "-12€":"-€12","Calorias":"Calories","Plano de treino e calorias recalculados":"Workout plan and calories updated","Registar peso":"Log weight","Agora não":"Not now",
 "Exercícios":"Exercises","Os meus exercícios":"My exercises","Toca no coração dos exercícios de que mais gostas: entram nos teus treinos no lugar de outros do mesmo grupo muscular.":"Tap the heart on the exercises you like most: they replace others for the same muscle group in your workouts.","Usar os meus favoritos nos treinos":"Use my favourites in workouts","favorito":"favourite","favoritos":"favourites","exercícios":"exercises","exercícios para casa e ginásio":"exercises for home and gym","Escolhe os exercícios de que mais gostas e eles passam a fazer parte dos teus treinos.":"Pick the exercises you like most and they become part of your workouts.","Ver todos e gerir favoritos":"See all and manage favourites","Escolher favoritos":"Choose favourites","Nos meus favoritos":"In my favourites","Adicionar aos favoritos":"Add to favourites","Remover dos favoritos":"Remove from favourites","Ginásio":"Gym","Em casa":"At home","No ginásio":"At the gym","Pernas e glúteos":"Legs and glutes","Parte superior":"Upper body","Core":"Core","Cardio":"Cardio","Todos":"All",
 "Construir prato":"Build a plate","Monta um prato à tua medida, com os valores da tabela oficial do INSA.":"Build a plate your way, with values from the official INSA food table.","O meu prato":"My plate","Quanto tem?":"What's in it?","Por calorias":"By calories","Por proteína":"By protein","Livre":"Free","Total do prato":"Plate total","Meta":"Goal","Na meta":"On target","Faltam":"To go:","Passaste":"Over by","proteína":"protein","O prato está vazio. Junta alimentos e as gramas: os valores vêm da tabela oficial do INSA.":"Your plate is empty. Add foods and grams: values come from the official INSA food table.","Adicionar alimento":"Add food","Ajustar à minha meta":"Fit to my goal","Desfazer":"Undo","Guardar em":"Save to","Limpar prato":"Clear plate","Os meus pratos":"My plates","alimentos":"foods","a mostrar os primeiros 60":"showing the first 60","Nenhum alimento encontrado.":"No food found.","Não foi possível carregar a tabela de alimentos. Verifica a ligação à internet e tenta de novo.":"Couldn't load the food table. Check your internet connection and try again.","Pesquisar alimento (ex.: salmão)":"Search food (e.g. salmão)","Ver o meu prato":"See my plate","do teu dia":"of your day","Fibra":"Fiber","Adicionar ao prato":"Add to plate","Remover do prato":"Remove from plate","Voltar à pesquisa":"Back to search","Fonte: INSA, Tabela da Composição de Alimentos v7.1 (2026). Valores por 100 g de parte edível.":"Source: INSA, Portuguese Food Composition Table v7.1 (2026). Values per 100 g of edible portion.","Todos":"All","Peixe e marisco":"Fish and seafood","Carne":"Meat","Ovos":"Eggs","Lacticínios":"Dairy","Cereais e pão":"Cereals and bread","Batata e tubérculos":"Potatoes and tubers","Legumes":"Vegetables","Fruta":"Fruit","Leguminosas e frutos secos":"Pulses and nuts","Azeite e gorduras":"Oils and fats","Pratos":"Dishes","Bebidas":"Drinks","Doces":"Sweets","Outros":"Other","Aumentámos as quantidades na mesma proporção para chegares à meta.":"We increased all amounts evenly so you reach your goal.","Reduzimos as quantidades na mesma proporção para ficares na meta.":"We reduced all amounts evenly so you stay on target.","Ajustámos as quantidades na mesma proporção para chegares à proteína.":"We adjusted all amounts evenly to reach your protein.","O prato já está na meta.":"Your plate is already on target.","Remover prato":"Remove plate","Gramas":"Grams","Menos 10 g":"10 g less","Mais 10 g":"10 g more",
@@ -1530,6 +1531,30 @@ function weighBanner(){
   host.appendChild(el);translateNode(el);haptic();requestAnimationFrame(()=>el.classList.add("show"));
 }
 function hideWeighBanner(){const el=document.getElementById("inappn");if(!el)return;el.classList.remove("show");setTimeout(()=>el.remove(),400)}
+
+/* ---------- apagar dados ---------- */
+let RESET_BUSY=false,RESET_ERR="";
+function sheetReset(step){
+  const A=S.account&&BACKEND&&uid;
+  if(step==="all"){openSheet(`${sheetHead("Apagar a conta")}<div class="stack"><p style="margin:0">Vais apagar a tua conta e <b>todos os dados guardados nela</b>: perfil, pesos, treinos feitos, refeições, pratos e favoritos, em todos os dispositivos.</p><p class="small muted" style="margin:0">Esta ação não pode ser desfeita. A subscrição, se tiveres uma, é gerida à parte na loja onde a ativaste.</p>${RESET_ERR?`<div class="authmsg err" role="alert">${esc(RESET_ERR)}</div>`:""}
+    <button class="btn press" style="background:#c63a62;box-shadow:none" data-a="resetAll" ${RESET_BUSY?"disabled":""}>${RESET_BUSY?"A apagar…":"Sim, apagar a conta"}</button><button class="btn ghost press" data-a="resetAsk">Voltar</button></div>`);return}
+  if(!A){openSheet(`${sheetHead("Apagar todos os dados")}<div class="stack"><p style="margin:0">Vais apagar o teu plano, pesos, treinos, refeições, pratos e favoritos <b>deste telemóvel</b> e voltar ao início.</p><p class="small muted" style="margin:0">Não tens conta, por isso estes dados não estão guardados em mais nenhum sítio. Esta ação não pode ser desfeita.</p>
+    <button class="btn press" style="background:#c63a62;box-shadow:none" data-a="resetLocal">Sim, apagar tudo</button><button class="btn ghost press" data-a="closeSheet">Cancelar</button></div>`);return}
+  openSheet(`${sheetHead("Apagar dados")}<div class="stack"><p class="small muted" style="margin:0 2px">Escolhe o que queres apagar.</p>
+   <button class="glass card press" style="text-align:left;width:100%" data-a="resetLocal"><b style="display:block">Apagar só deste telemóvel</b><span class="small muted">Termina a sessão e limpa os dados aqui. Continuam na tua conta e voltam quando entrares outra vez.</span></button>
+   <button class="glass card press" style="text-align:left;width:100%" data-a="resetAllAsk"><b style="display:block;color:#c63a62">Apagar a conta e todos os dados</b><span class="small muted">Apaga a conta e tudo o que está guardado nela, em todos os dispositivos. Não pode ser desfeito.</span></button>
+   <button class="btn ghost press" data-a="closeSheet">Cancelar</button></div>`);
+}
+function wipeLocal(){const lang=S.lang;try{localStorage.removeItem("nuvifit");localStorage.removeItem("brisa-fit")}catch(e){}
+  try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.pushManager.getSubscription()).then(x=>x&&x.unsubscribe()).catch(()=>{})}catch(e){}
+  S=structuredClone(DEF);S.lang=lang;AUTH.stage="";AUTH.msg="";AUTH.email="";applyLang();applyTheme();save(true);closeSheet();render();document.querySelector("#view .screen")?.scrollTo(0,0)}
+async function resetLocal(){if(BACKEND&&uid){uid=null;try{await sb.auth.signOut({scope:"local"})}catch(e){}}wipeLocal()}
+async function resetAll(){
+  if(RESET_BUSY)return;RESET_BUSY=true;RESET_ERR="";sheetReset("all");
+  try{const {data,error}=await sb.functions.invoke("delete-account",{method:"POST"});if(error||!data||!data.ok)throw error||new Error("fail");
+    uid=null;try{await sb.auth.signOut({scope:"local"})}catch(e){}RESET_BUSY=false;wipeLocal();toastMsg(S.lang==="en"?"Your account and data were deleted":"A tua conta e os teus dados foram apagados")}
+  catch(e){RESET_BUSY=false;RESET_ERR="Não foi possível apagar a conta. Verifica a ligação à internet e tenta outra vez.";sheetReset("all")}
+}
 function renderPerfil(){
   const p=S.profile,g=GOALS[p.goal],A=S.account;
   const ini=(p.name||"Tu").trim().slice(0,2).toUpperCase();
@@ -1562,7 +1587,7 @@ function renderPerfil(){
    ${remindersCard()}
    <div class="glass card stack" style="gap:10px"><div class="row between"><b>Idioma</b>${flags()}</div></div>
    ${A?`<button class="btn light press" data-a="logout">Terminar sessão</button>`:""}
-   <button class="btn ghost" data-a="reset" style="color:#c63a62">Apagar todos os dados</button>
+   <button class="btn ghost" data-a="resetAsk" style="color:#c63a62">Apagar todos os dados</button>
   </div>`;
 }
 const TABS=[["hoje","Hoje",IC.home],["treinos","Treinos",IC.dumb],["nutricao","Nutrição",IC.bowl],["progresso","Progresso",IC.chart],["perfil","Perfil",IC.user]];
@@ -1983,7 +2008,10 @@ document.addEventListener("click",ev=>{
    case "clearEx":S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length)S.weights=[{date:iso(today),kg:S.profile.weight}];break;
    case "goal":{const ch=S.profile.goal!==arg;S.profile.goal=arg;save();softRender();if(ch){const c=document.querySelector('[data-seg="goal"]');c&&c.closest(".card")&&c.closest(".card").classList.add("goalflash");toastMsg(S.lang==="en"?"Workout plan and calories updated":"Plano de treino e calorias recalculados")}return}
    case "redo":S.screen="ob";S.step=2;break;
-   case "reset":try{localStorage.removeItem("nuvifit");localStorage.removeItem("brisa-fit")}catch(e){}S=structuredClone(DEF);break;
+   case "reset":case "resetAsk":RESET_ERR="";sheetReset();return;
+   case "resetAllAsk":RESET_ERR="";sheetReset("all");return;
+   case "resetLocal":resetLocal();return;
+   case "resetAll":resetAll();return;
    case "start":if(arg==="r"){startWorkout("r");return}if(!premium()&&+arg>0){openSheet(sheetHead("")+renderPaywall(true));return}startWorkout(+arg);return;
    case "quit":closePlayer();return;
    case "closePlayer":closePlayer();return;
