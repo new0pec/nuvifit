@@ -301,6 +301,18 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 .oc.on{background:#fff;box-shadow:0 0 0 2px var(--accent)}
 .ocur{display:block;width:2px;height:28px;border-radius:1px;background:var(--accent);animation:ocb 1s steps(1) infinite}
 @keyframes ocb{50%{opacity:0}}
+.otpbox.ok .oc{animation:ocok .38s cubic-bezier(.2,.9,.25,1.3) both;background:var(--accent);color:var(--on-accent,#fff);box-shadow:none}
+.otpbox.ok .oc:nth-child(2){animation-delay:.05s}.otpbox.ok .oc:nth-child(3){animation-delay:.1s}.otpbox.ok .oc:nth-child(4){animation-delay:.15s}.otpbox.ok .oc:nth-child(5){animation-delay:.2s}.otpbox.ok .oc:nth-child(6){animation-delay:.25s}
+@keyframes ocok{0%{transform:scale(1)}45%{transform:scale(1.14) translateY(-4px)}100%{transform:scale(1)}}
+.otpok{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--accent);color:var(--on-accent,#fff);display:grid;place-items:center;box-shadow:0 0 0 6px var(--dev,#fbf8f2),0 12px 30px -8px rgba(0,0,0,.35);animation:okin .45s .42s cubic-bezier(.2,.9,.25,1.4) both;z-index:2}
+.otpok::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--accent);animation:okring .7s .55s ease-out both}
+.otpok svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:okdraw .35s .7s ease-out forwards}
+@keyframes okin{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes okring{from{transform:scale(.9);opacity:1}to{transform:scale(2.1);opacity:0}}
+@keyframes okdraw{to{stroke-dashoffset:0}}
+.otpbox.bad .otpcells{animation:obad .45s ease}
+@keyframes obad{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.otpbox.ok .oc,.otpok,.otpok::after,.otpbox.bad .otpcells{animation-duration:.01s!important;animation-delay:0s!important}.otpok svg path{stroke-dashoffset:0}}
 .otp-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px;color:transparent;caret-color:transparent;background:transparent}
 .acc-link[disabled]{opacity:.5;text-decoration:none}
 .authmsg{font-size:13.5px;font-weight:600;padding:10px 12px;border-radius:12px;width:100%;text-align:left}
@@ -1862,6 +1874,8 @@ if(BACKEND){
 }
 function otpCells(v,focus){v=String(v||"").replace(/\D/g,"").slice(0,6);const a=Math.min(v.length,5);return `<div class="otpcells" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<span class="oc${v[i]?" f":""}${focus&&i===a&&!(v.length===6)?" on":""}${focus&&v.length===6&&i===5?" on":""}">${v[i]?v[i]:(focus&&i===a?'<i class="ocur"></i>':"")}</span>`).join("")}</div>`}
 function otpSync(el){const v=el.value.replace(/\D/g,"").slice(0,6);if(el.value!==v)el.value=v;AUTH.code=v;const box=el.parentElement.querySelector(".otpcells");if(box)box.outerHTML=otpCells(v,document.activeElement===el)}
+function otpOk(){return new Promise(res=>{const b=document.querySelector(".otpbox");if(!b)return res();b.classList.remove("bad");b.classList.add("ok");const el=document.getElementById("otp");if(el)el.blur();const k=document.createElement("span");k.className="otpok";k.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.appendChild(k);try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}setTimeout(res,reduce?250:1250)})}
+function otpBad(){const b=document.querySelector(".otpbox");if(!b)return;b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}}
 function resendLeft(){return Math.max(0,Math.ceil(((AUTH.until||0)-Date.now())/1000))}
 function resendLabel(){const n=resendLeft();return n>0?`Reenviar código (${n} s)`:"Reenviar código"}
 setInterval(()=>{const b=document.getElementById("otpResend");if(!b)return;const n=resendLeft();b.disabled=n>0;const t=resendLabel();if(b.dataset.t!==t){b.dataset.t=t;b.textContent=t;if(S.lang==="en")b.textContent=n>0?`Resend code (${n} s)`:"Resend code"}},1000);
@@ -1885,10 +1899,11 @@ async function doOtpSend(){
 async function doOtpVerify(){
   const signup=S.step===10,email=AUTH.email;const token=(document.getElementById("otp")?.value||"").replace(/\D/g,"");AUTH.code=token;
   if(token.length<6)return setAuth("Escreve o código de 6 dígitos que recebeste.","err");
-  if(!BACKEND){S.account={method:"Email",email,since:iso(today)};AUTH.stage="";AUTH.msg="";if(signup){afterAccount()}else{S.screen="app";S.tab="perfil";save();render()}return}
+  if(!BACKEND){await otpOk();S.account={method:"Email",email,since:iso(today)};AUTH.stage="";AUTH.msg="";if(signup){afterAccount()}else{S.screen="app";S.tab="perfil";save();render()}return}
   setAuth("","",true);AUTH.verifying=true;
   const {data,error}=await sb.auth.verifyOtp({email,token,type:"email"});
-  if(error){AUTH.verifying=false;return setAuth(/expired|invalid/i.test(error.message)?"Código errado ou expirado. Confirma o código ou pede um novo.":errMsg(error),"err")}
+  if(error){AUTH.verifying=false;setAuth(/expired|invalid/i.test(error.message)?"Código errado ou expirado. Confirma o código ou pede um novo.":errMsg(error),"err");requestAnimationFrame(otpBad);return}
+  await otpOk();
   AUTH.msg="";AUTH.busy=false;AUTH.stage="";AUTH.code="";AUTH.until=0;
   const wasApp=S.screen==="app"||S.accFrom==="app";
   await onSession(data.session);AUTH.verifying=false;
