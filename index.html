@@ -1028,7 +1028,7 @@ const DICT={
 "Evolução semanal do IMC":"Weekly BMI trend","Evolução semanal do peso":"Weekly weight trend","Ex.: cogumelos":"E.g. mushrooms","Experimentar 7 dias grátis":"Try 7 days free",
 "Faltam":"To go","Para ganhar":"To gain","Faturado todos os meses":"Billed every month","Fechar":"Close","Feito":"Done","Feito à tua medida":"Made for you","Guarda o teu progresso":"Save your progress","Guardar":"Save",
 "Hidratos":"Carbs","Gordura":"Fat","Hoje":"Today","IMC":"BMI","IMC atual":"Current BMI","Idade":"Age","Idioma":"Language","Ingredientes principais":"Main ingredients","Ingredientes · 1 porção":"Ingredients · 1 serving",
-"Iniciante":"Beginner","Intermédio":"Intermediate","Início":"Start","Jantar":"Dinner","Lanche":"Snack","Local":"Location","Mais":"More","Mais 100 g":"Plus 100 g","Menos":"Less","Menos 100 g":"Minus 100 g","Mensal":"Monthly","Meta diária":"Daily target",
+"Iniciante":"Beginner","Intermédio":"Intermediate","Início":"Start","Jantar":"Dinner","Lanche":"Snack","Local":"Location","Mais":"More","Mais 500 g":"Plus 500 g","Menos":"Less","Menos 500 g":"Minus 500 g","Mensal":"Monthly","Meta diária":"Daily target",
 "Nenhuma restrição":"No restrictions","Neste prato":"In this dish","No ginásio":"At the gym","Nome":"Name","Nutrição":"Nutrition","Não gosto de":"I don't like","Não tenho restrições":"I have no restrictions",
 "Não és a única. Falta tempo e motivação, e os planos genéricos não ajudam.":"You're not the only one. Time and motivation run short, and generic plans don't help.",
 "Nível":"Level","O plano completo para o teu objetivo":"The complete plan for your goal","O teu plano está pronto":"Your plan is ready","O teu plano semanal":"Your weekly plan","Objetivo":"Goal","Onde vais treinar":"Where will you train",
@@ -1882,7 +1882,7 @@ function sheetDay(i){
 function sheetWeight(){
   const w=curWeight();
   openSheet(`${sheetHead("Registar peso")}<div class="stack"><p class="muted" style="margin:0">Pesa-te sempre no mesmo dia da semana, de manhã e em jejum, para comparar melhor.</p>
-   <div class="glass card row" style="justify-content:center;gap:16px"><button class="cbtn press" data-a="wbump:-0.1" aria-label="Menos 100 g">${I("<path d='M5 12h14'/>",20,2.6)}</button><div style="text-align:center"><input id="wIn" inputmode="decimal" value="${kg(w)}" aria-label="Peso em kg" style="width:120px;text-align:center;border:0;background:transparent;font-size:44px;font-weight:800;font-family:var(--display)"><div class="muted small">kg</div></div><button class="cbtn press" data-a="wbump:0.1" aria-label="Mais 100 g">${I(IC.plus,20,2.6)}</button></div>
+   <div class="glass card row" style="justify-content:center;gap:16px"><button class="cbtn press" data-a="wbump:-1" aria-label="Menos 500 g">${I("<path d='M5 12h14'/>",20,2.6)}</button><div style="text-align:center"><input id="wIn" inputmode="decimal" value="${kg(w)}" aria-label="Peso em kg" style="width:120px;text-align:center;border:0;background:transparent;font-size:44px;font-weight:800;font-family:var(--display)"><div class="muted small">kg</div></div><button class="cbtn press" data-a="wbump:1" aria-label="Mais 500 g">${I(IC.plus,20,2.6)}</button></div>
    <button class="btn press" data-a="saveW">Guardar</button></div>`);
 }
 
@@ -2007,7 +2007,7 @@ document.addEventListener("click",ev=>{
    case "pushOn":pushEnable();return;
    case "pushOff":pushDisable();return;
    case "pushInstall":sheetInstall();return;
-   case "wbump":{const i=document.getElementById("wIn");let v=parseFloat(i.value.replace(",","."))||curWeight();v=Math.max(35,Math.min(200,v+ +a.slice(6)));i.value=kg(v);return;}
+   case "wbump":{const i=document.getElementById("wIn");let v=parseFloat(i.value.replace(",","."))||curWeight();const dir=+a.slice(6);v=dir>0?Math.floor(v*2+1e-6)/2+.5:Math.ceil(v*2-1e-6)/2-.5;v=Math.max(35,Math.min(200,v));i.value=kg(v);haptic();return;}
    case "saveW":{const v=parseFloat(document.getElementById("wIn").value.replace(",","."));if(isNaN(v)||v<35||v>200)return;const ws=iso(today);const last=S.weights[S.weights.length-1];
      if(last&&(new Date(ws)-new Date(last.date))/864e5<4){last.kg=+v.toFixed(1);last.ex=false}else S.weights.push({date:ws,kg:+v.toFixed(1)});closeSheet();pushSync();break;}
    case "clearEx":S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length)S.weights=[{date:iso(today),kg:S.profile.weight}];break;
