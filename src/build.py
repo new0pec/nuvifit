@@ -9,7 +9,7 @@ open('index.html','w').write(t);print(len(t))
 # ---- versão web ligada à base de dados ----
 import os
 os.makedirs('site',exist_ok=True)
-cfg='<script>window.NUVIFIT_CFG={url:"https://ruacruhgxshtmwnobqbq.supabase.co",key:"sb_publishable_GtwR4cXP0Zx3TTrZndQ-mg_Ieg1rxAH"};</script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>\n<script>'
+cfg='<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n<script defer src="/_vercel/insights/script.js"></script>\n<script>window.NUVIFIT_CFG={url:"https://ruacruhgxshtmwnobqbq.supabase.co",key:"sb_publishable_GtwR4cXP0Zx3TTrZndQ-mg_Ieg1rxAH"};</script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>\n<script>'
 M='https://ruacruhgxshtmwnobqbq.supabase.co/storage/v1/object/public/media/v1/'
 t2=open('template.html').read()
 import re as _re
