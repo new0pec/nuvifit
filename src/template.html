@@ -314,6 +314,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 .otpbox.bad .otpcells{animation:obad .45s ease}
 @keyframes obad{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @media (prefers-reduced-motion:reduce){.otpbox.ok .oc,.otpok,.otpok::after,.otpbox.bad .otpcells{animation-duration:.01s!important;animation-delay:0s!important}.otpok svg path{stroke-dashoffset:0}}
+.acc-link.onphoto{color:#fff;font-size:16px;text-shadow:0 1px 2px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.45);text-decoration-color:rgba(255,255,255,.9)}
 .otppaste{display:inline-flex;align-items:center;gap:6px;margin:2px auto 0;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .otp-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px;color:transparent;caret-color:transparent;background:transparent}
 .acc-link[disabled]{opacity:.5;text-decoration:none}
@@ -1253,7 +1254,7 @@ function renderOB(){
   switch(S.step){
    case 0:
     body=`<div class="ob-welcome"><span>Bem-vinda à</span><h1 class="nvlogo" aria-label="nuvifit"><b>nuvi</b><i>fit<em></em></i></h1></div>${S.lang==="en"?`<div class="ob-hero"><h2>Your <em>Fitness</em> Journey Starts Here</h2><p>Track workouts, stay consistent and become your best self.</p></div>`:`<div class="ob-hero"><h2>A tua jornada <em>fitness</em> começa aqui</h2><p>Regista os treinos, mantém a consistência e torna-te a melhor versão de ti.</p></div>`}<div class="ob-card glass"><h1>Começas a treinar e desistes sempre?</h1><p>Não és a única. Falta tempo e motivação, e os planos genéricos não ajudam.</p></div>`;
-    foot=`<div class="stack" style="gap:6px"><button class="btn press" data-a="next">Avançar</button><button class="acc-link press" data-a="login">Já tenho conta? Entrar</button></div>`;break;
+    foot=`<div class="stack" style="gap:6px"><button class="btn press" data-a="next">Avançar</button><button class="acc-link onphoto press" data-a="login">Já tenho conta? Entrar</button></div>`;break;
    case 1:
     body=`<div class="ob-card glass"><div class="ob-demo">${media("agachamento")}</div><h1>Vamos resolver isso juntas</h1><p>Treinos curtos, ao teu ritmo, que encaixam no teu dia. Com receitas simples para acompanhar.</p></div><p class="ob-note">Começa o teu primeiro treino em 2 minutos.</p>`;
     foot=`<button class="btn press" data-a="next">Continuar</button>`;break;
