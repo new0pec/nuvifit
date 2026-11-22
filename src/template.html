@@ -230,6 +230,8 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 .zone .zl{width:78px;flex:none;border-radius:14px;background:linear-gradient(160deg,#ff8aa6,#f2557b);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;font-weight:800;font-size:12.5px;line-height:1.15}
 .zone .zl small{font-weight:600;opacity:.85;font-size:10.5px}
 .zone .gifbox{flex:1;height:84px}
+.zone .gifbox video.rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;display:block}
+.zone .gifbox{height:118px}
 .zone .rx{position:absolute;right:8px;bottom:6px;color:#fff;font-weight:800;font-size:17px;text-shadow:0 1px 6px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
 .zone .zn{position:absolute;left:8px;top:6px;color:#1d1a1f;font-weight:700;font-size:11.5px;background:rgba(255,255,255,.8);padding:2px 8px;border-radius:99px}
 .player .stagefig > .gifbox{width:100%;aspect-ratio:16/10;border-radius:24px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
@@ -1279,7 +1281,7 @@ function renderTreinos(){
    <div class="head"><span class="eyebrow">${g.short} · ${LEVELS[p.level]}</span><h1 class="large-title">Treinos</h1></div>
    <div class="glass card row" style="gap:12px"><span class="badge" style="width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;background:${g.grad};flex:none">${I(g.icon,22,2.1)}</span><div style="flex:1"><b>${p.days} treinos por semana</b><div class="small muted">${mins(p.minutes)} · ${p.place==="casa"?"em casa, com peso corporal ou halteres":"no ginásio"}</div></div></div>
    <div class="row between sechead"><h2 class="title2 sec">Rotina de chão 20 × 3</h2><span class="pill acc">${I(IC.clock,12,2.2)} 15 min</span></div>
-   <div class="glass" style="padding:4px">${ROUTINE.ex.map(e=>`<button class="zone press" data-a="ex:${e.id}"><span class="zl">${e.zone}</span><span class="gifbox" style="--gbg:${GBG[e.id]||"#cfced0"}"><img src="${GIF[e.id]}" alt="Demonstração animada: ${EX[e.id].name}"><span class="zn">${EX[e.id].name}</span><span class="rx">20 x 3</span></span></button>`).join("")}</div>
+   <div class="glass" style="padding:4px">${ROUTINE.ex.map(e=>`<button class="zone press" data-a="ex:${e.id}"><span class="zl">${e.zone}</span><span class="gifbox" style="--gbg:${GBG[e.id]||"#cfced0"}">${VID.has(e.id)?`<video class="rv" src="${MEDIA}exv/${e.id}.mp4" poster="${MEDIA}exv/${e.id}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demonstração em vídeo: ${EX[e.id].name}"></video>`:`<img src="${GIF[e.id]}" alt="Demonstração animada: ${EX[e.id].name}">`}<span class="zn">${EX[e.id].name}</span><span class="rx">20 x 3</span></span></button>`).join("")}</div>
    <button class="btn press" data-a="start:r">${I(IC.play,15)} Começar rotina de chão</button>
    <h2 class="title2 sec sechead">O teu plano semanal</h2>
    <div class="stack" style="gap:var(--gap-list)">${pl.map((d,i)=>{const locked=!premium()&&i>0;return `<button class="dayc glass press" data-a="${locked?"paywall":"day:"+i}"><span class="n" style="background:${g.grad}">${i+1}</span><span style="flex:1;min-width:0"><span class="tiny muted" style="font-weight:700">${DIAL[sc[i]].toUpperCase()}</span><b style="display:block;font-size:16.5px">${d.name}</b><span class="small muted">${d.ex.length} exercícios · ${mins(p.minutes)}</span></span>${locked?`<span class="pill" style="background:#1d1a1f;color:#fff;border:0">${I(IC.lock,12,2.4)}</span>`:`<span class="chev">${I(IC.chev,18,2.2)}</span>`}</button>`}).join("")}</div>
