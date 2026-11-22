@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-0XxJ/ABn7AFLJR+RDs5ifNjutwfJDxjUuKWPsQ04ozU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-hDbZ8szovCIGR7o+/wyTAqKJ/EKPfwxPPbcP3t9TM/4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1663,12 +1663,15 @@ function chartSVG(){
   const path=pts.map((p,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
   const area=path+`L${x(pts.length-1)},${H-B}L${x(0)},${H-B}Z`;
   const labels=pts.map((p,i)=>(i%2===0||i===pts.length-1)?`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="#6c6670">${p.d.getDate()} ${MES[p.d.getMonth()]}</text>`:"").join("");
-  const last=pts[pts.length-1];
+  const last=pts[pts.length-1],yt=y(tgt),yf=y(pts[0].v),yl=y(last.v);
+  // o rótulo do objetivo fica à esquerda, do lado da linha onde não há dados; o valor atual fica do lado oposto à linha do objetivo
+  const gy=Math.min(H-B-4,Math.max(T+9,yf<yt?yt+14:yt-6));
+  const ly=yl<=yt?Math.max(T+10,yl-11):(yl+19>H-B-2?yl-11:yl+19);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução semanal do ${mode==="peso"?"peso":"IMC"}"><defs><linearGradient id="ag" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c2a273" stop-opacity=".35"/><stop offset="1" stop-color="#c2a273" stop-opacity="0"/></linearGradient></defs>${grid}
-   <line x1="${L}" x2="${W-R}" y1="${y(tgt)}" y2="${y(tgt)}" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 5"/><text x="${W-R}" y="${y(tgt)-6}" text-anchor="end" font-size="10.5" font-weight="700" fill="#8f7d5e">Objetivo ${mode==="peso"?Math.round(tgt)+" kg":kg(tgt)}</text>
+   <line x1="${L}" x2="${W-R}" y1="${y(tgt)}" y2="${y(tgt)}" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 5"/><text x="${L+6}" y="${gy}" text-anchor="start" font-size="10.5" font-weight="700" fill="#8f7d5e">Objetivo ${mode==="peso"?Math.round(tgt)+" kg":kg(tgt)}</text>
    <path d="${area}" fill="url(#ag)"/><path class="ln" d="${path}" fill="none" stroke="#8f7d5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1000"/>
    ${pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.v)}" r="${i===pts.length-1?5.5:3}" fill="${i===pts.length-1?"#8f7d5e":"#fff"}" stroke="#8f7d5e" stroke-width="2"/>`).join("")}
-   <text x="${x(pts.length-1)}" y="${y(last.v)-11}" text-anchor="end" font-size="12" font-weight="800" fill="#1d1a1f">${kg(last.v)}</text>${labels}</svg>`;
+   <text x="${x(pts.length-1)-8}" y="${ly}" text-anchor="end" font-size="12" font-weight="800" fill="#1d1a1f">${kg(last.v)}</text>${labels}</svg>`;
 }
 function renderProgresso(){
   const p=S.profile,w=curWeight(),first=S.weights[0]?.kg??w,b=bmi(w),cat=bmiCat(b);
