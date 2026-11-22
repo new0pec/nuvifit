@@ -633,10 +633,18 @@ html[data-pal="aveia"][data-mode="dark"] input::placeholder{color:rgba(251,247,2
 @keyframes tabinL{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
 .tabpop svg{animation:tabpop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes tabpop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:none}}
-.inappn{position:absolute;left:10px;right:10px;top:calc(max(env(safe-area-inset-top),8px) + 6px);z-index:80;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:22px;background:rgba(247,243,236,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 18px 40px -14px rgba(51,41,26,.45);transform:translateY(-140%);opacity:0;transition:transform .5s cubic-bezier(.3,1.25,.5,1),opacity .3s}
+.inappn{position:absolute;left:10px;right:10px;top:calc(max(env(safe-area-inset-top),8px) + 6px);z-index:45;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:22px;background:rgba(247,243,236,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 18px 40px -14px rgba(51,41,26,.45);transform:translateY(-140%);opacity:0;transition:transform .5s cubic-bezier(.3,1.25,.5,1),opacity .3s}
 .inappn.show{transform:none;opacity:1}
 .lock{background:rgba(247,243,236,.9)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
 @media (prefers-reduced-motion:reduce){.tabin-r,.tabin-l,.tabpop svg,.segpop,.goalflash{animation:none}.aseg .segind{transition:none}}
+
+/* ecrãs pequenos (iPhone SE 1.ª geração, Android de 320–350 px) */
+@media (max-width:350px){
+ .hero:has(.fig-wrap){padding-right:108px}
+ .hero .fig-wrap{width:86px;height:86px;right:12px;border-radius:18px}
+ .hero h2{font-size:21px}
+ .aseg button,.seg.aseg button{white-space:normal;height:auto;min-height:38px;line-height:1.15;font-size:12.5px;padding:4px 3px}
+}
 </style>
 </head>
 <body>
