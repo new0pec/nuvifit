@@ -610,6 +610,18 @@ html[data-pal="aveia"][data-mode="dark"] input::placeholder{color:rgba(251,247,2
 .sw{width:51px;height:31px;border-radius:16px;background:rgba(120,120,128,.24);position:relative;flex:none;transition:background .2s}
 .sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
 .sw.on{background:#33291a}.sw.on i{transform:translateX(20px)}
+
+.vidbox{display:block;width:100%;aspect-ratio:9/16;max-height:62vh;border-radius:24px;background:#e9e2d6}
+.vidbox video{width:100%;height:100%;object-fit:cover;display:block}
+.exmedia>.gifbox.vidbox{aspect-ratio:9/16;max-width:260px;max-height:none;margin:0 auto}
+.player.vidmode{background:#d9d1c4}
+.player .pvid{position:absolute;left:0;right:0;top:0;bottom:250px;z-index:0;overflow:hidden;background:#e4dccf}
+.player .pvid video{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block}
+.player.vidmode>:not(.pvid){position:relative;z-index:1}
+.player.vidmode .top-safe .row{background:rgba(247,243,236,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:18px;padding:6px 10px}
+.player.vidmode .pbar{margin-top:8px}
+.vpanel{background:rgba(247,243,236,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:24px;padding:14px 16px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+.vpanel h1{font-size:24px!important}
 </style>
 </head>
 <body>
@@ -700,7 +712,8 @@ const EX={
 };
 const GIF={abdominal:"__GIF_abdominal__",ponte:"__GIF_ponte__",coice:"__GIF_coice__",flexao:"__GIF_flexao__",superman:"__GIF_superman__",agachamento:"__GIF_agachamento__",lateral:"__GIF_lateral__",afundo:"__GIF_afundo__",prancha:"__GIF_prancha__",polichinelos:"__GIF_polichinelos__",elevacao:"__GIF_elevacao__",escaladores:"__GIF_escaladores__",remada:"__GIF_remada__"};
 const GBG={agachamento:"#9a9ca1",afundo:"#d3d5d8",polichinelos:"#848587",elevacao:"#9a9ca2",remada:"#9a9ba0"};
-function media(id,cls=""){if(EX[id]&&EX[id].photo)return `<span class="gifbox photo ${cls}"><img class="p0" src="ex/${id}-0.webp" alt="Demonstração: ${EX[id].name}" loading="lazy"><img class="p1" src="ex/${id}-1.webp" alt="" aria-hidden="true" loading="lazy"></span>`;if(GIF[id])return `<span class="gifbox ${cls} ${GBG[id]?"fit":""}" style="--gbg:${GBG[id]||"#cfced0"}">${GBG[id]?`<img class="bgfill" src="${GIF[id]}" alt="" aria-hidden="true">`:""}<img class="main" src="${GIF[id]}" alt="Demonstração animada: ${EX[id].name}"></span>`;return cls?`<span class="${cls}">${figSVG(id)}</span>`:figSVG(id)}
+const VID=new Set(["agachamento", "afundo", "afundo_atras", "bulgaro", "sumo", "salto_agach", "ponte", "ponte_1perna", "coice", "lateral", "pm_romeno_h", "step_up", "gemeos", "monster_walk"]);
+function media(id,cls=""){if(VID.has(id)){if(cls)return `<span class="gifbox photo ${cls}"><img src="exv/${id}.jpg" alt="Demonstração: ${EX[id].name}" loading="lazy"></span>`;return `<span class="gifbox vidbox"><video src="exv/${id}.mp4" poster="exv/${id}.jpg" autoplay muted loop playsinline preload="auto" aria-label="Demonstração em vídeo: ${EX[id].name}"></video></span>`}if(EX[id]&&EX[id].photo)return `<span class="gifbox photo ${cls}"><img class="p0" src="ex/${id}-0.webp" alt="Demonstração: ${EX[id].name}" loading="lazy"><img class="p1" src="ex/${id}-1.webp" alt="" aria-hidden="true" loading="lazy"></span>`;if(GIF[id])return `<span class="gifbox ${cls} ${GBG[id]?"fit":""}" style="--gbg:${GBG[id]||"#cfced0"}">${GBG[id]?`<img class="bgfill" src="${GIF[id]}" alt="" aria-hidden="true">`:""}<img class="main" src="${GIF[id]}" alt="Demonstração animada: ${EX[id].name}"></span>`;return cls?`<span class="${cls}">${figSVG(id)}</span>`:figSVG(id)}
 const LIMBS=[["n","p"],["p","k"],["k","f"],["n","e"],["e","w"]];
 function farPose(P,ex){const o={};for(const k of ["k","f","e","w"]){const fk=k+"1";o[fk]=P[fk]||(ex.front?P[k]:[P[k][0]-5,P[k][1]-1]);}return o}
 function figSVG(id,cls=""){
@@ -1813,15 +1826,16 @@ function setStep(k){
 function nextStep(){if(PL.k<PL.steps.length-1)setStep(PL.k+1);else finishWorkout()}
 function renderPlayer(){
   const el=document.getElementById("player"),st=PL.steps[PL.k];const nEx=PL.d.ex.length;
-  el.classList.toggle("restbg",st.kind==="rest");
+  el.classList.toggle("restbg",st.kind==="rest");el.classList.toggle("vidmode",st.kind==="work"&&VID.has(st.e.id));
   const top=`<div class="top-safe" style="padding-top:max(env(safe-area-inset-top),56px)"><div class="row between"><button class="xbtn press" data-a="quit" aria-label="Sair do treino">${I(IC.x,16,2.4)}</button><b>${PL.d.name}</b><span class="small muted num">${PL.k+1}/${PL.steps.length}</span></div><div class="pbar">${PL.d.ex.map((_,i)=>`<i class="${i<(st.kind==="work"?st.ei:(PL.steps[PL.k-1]?.ei??0))+ (st.kind==="rest"?1:0)?"on":""}"></i>`).join("")}</div></div>`;
   if(st.kind==="rest"){
     el.innerHTML=`${top}<div class="stagefig enter" style="text-align:center"><div><span class="eyebrow" style="color:#1f8a3e">Descanso</span><div class="timer num" id="tLeft">${PL.left}</div><span class="muted">segundos</span><div class="glass card row" style="margin-top:22px;gap:12px;text-align:left">${media(st.next.id,"thumb")}<div><span class="tiny muted" style="font-weight:700">A SEGUIR</span><b style="display:block">${EX[st.next.id].name}</b><span class="small muted num">${rxText(st.next)}</span></div></div></div></div>
      <div class="ctrl" style="justify-content:center"><button class="btn light press" style="width:auto;padding:0 20px" data-a="addrest">+10 s</button><button class="btn press" style="width:auto;padding:0 26px" data-a="pnext">Saltar descanso</button></div>`;
   }else{
     const e=st.e,ex=EX[e.id];
-    el.innerHTML=`${top}<div class="stagefig">${media(e.id)}</div>
-     <div class="stack enter" style="gap:12px"><div><span class="eyebrow">Exercício ${st.ei+1} de ${nEx} · série ${st.s} de ${e.sets}</span><h1 style="font-size:30px;font-weight:800">${ex.name}</h1><span class="muted">${ex.cues[1]}</span></div>
+    const vm=VID.has(e.id);
+    el.innerHTML=`${vm?`<div class="pvid"><video src="exv/${e.id}.mp4" poster="exv/${e.id}.jpg" ${playerPaused?"":"autoplay"} muted loop playsinline preload="auto" aria-label="Demonstração em vídeo: ${ex.name}"></video></div>`:""}${top}<div class="stagefig">${vm?"":media(e.id)}</div>
+     <div class="stack enter ${vm?"vpanel":""}" style="gap:12px"><div><span class="eyebrow">Exercício ${st.ei+1} de ${nEx} · série ${st.s} de ${e.sets}</span><h1 style="font-size:30px;font-weight:800">${ex.name}</h1><span class="muted">${ex.cues[1]}</span></div>
      <div class="row between"><div>${e.secs?`<span class="timer num" id="tLeft">${PL.left}</span><span class="muted"> s</span>`:`<span class="timer num">${e.reps}</span><span class="muted"> repetições</span>`}</div>
       <div class="ctrl"><button class="cbtn press" data-a="pprev" aria-label="Anterior">${I(IC.prev,18,2.2)}</button>${e.secs?`<button class="cbtn press" data-a="ppause" aria-label="${playerPaused?"Retomar":"Pausar"}" style="background:var(--ink);color:var(--bg)">${I(playerPaused?IC.play:IC.pause,20,2.6)}</button>`:""}<button class="cbtn press" data-a="pnext" aria-label="Seguinte" style="${e.secs?"":"background:var(--accent);color:var(--on-accent,#fff);width:auto;padding:0 20px;border-radius:28px;font-weight:700;display:inline-flex;gap:6px;white-space:nowrap"}">${e.secs?I(IC.next,18,2.2):"Feito "+I(IC.check,18,2.8)}</button></div></div></div>`;
   }
