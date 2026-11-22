@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-hDbZ8szovCIGR7o+/wyTAqKJ/EKPfwxPPbcP3t9TM/4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-6lIacYHcgrNr5ipdlpAPowQxDrKFd9GUny1Lr2JAGXo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -304,8 +304,14 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 .chips.eq button{text-align:center;padding:10px 4px}
 .kcalbadge{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ffb36b,#ff8a5c);flex:none;box-shadow:0 10px 20px -10px rgba(255,138,92,.8)}
 .otp-mail{font-size:16px;word-break:break-all;margin-top:-6px}
-.otp-in{width:100%;max-width:280px;text-align:center;font-size:30px;font-weight:800;letter-spacing:.35em;padding:14px 10px 14px calc(10px + .35em);border-radius:18px;border:0;background:var(--glass);box-shadow:0 0 0 1.5px var(--bc);font-family:var(--display);font-variant-numeric:tabular-nums}
-.otp-in:focus{outline:none;box-shadow:0 0 0 2.5px var(--accent)}
+.otpbox{position:relative;width:100%;max-width:330px;margin:4px auto}
+.otpcells{display:flex;justify-content:center;gap:8px}
+.oc{flex:1;max-width:48px;height:60px;border-radius:16px;background:color-mix(in srgb,var(--accent) 16%,var(--dev,#f7f3ec));display:grid;place-items:center;font-size:28px;font-weight:800;color:var(--ink);font-family:var(--display);font-variant-numeric:tabular-nums;transition:background .15s,box-shadow .15s}
+.oc.f{background:color-mix(in srgb,var(--accent) 26%,var(--dev,#f7f3ec))}
+.oc.on{background:#fff;box-shadow:0 0 0 2px var(--accent)}
+.ocur{display:block;width:2px;height:28px;border-radius:1px;background:var(--accent);animation:ocb 1s steps(1) infinite}
+@keyframes ocb{50%{opacity:0}}
+.otp-in{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px;color:transparent;caret-color:transparent;background:transparent}
 .acc-link[disabled]{opacity:.5;text-decoration:none}
 .authmsg{font-size:13.5px;font-weight:600;padding:10px 12px;border-radius:12px;width:100%;text-align:left}
 .authmsg.err{background:rgba(214,69,69,.1);color:#c23b3b}
@@ -1176,7 +1182,7 @@ const fmtDay=d=>{const x=new Date(d+"T12:00");return x.getDate()+" "+MES[x.getMo
 function weightSince(){if(S.weights.length<2)return null;const a=new Date(S.weights[0].date+"T12:00"),b=new Date(S.weights[S.weights.length-1].date+"T12:00");const days=Math.round((b-a)/864e5);return days<7?`${days} ${days===1?"dia":"dias"}`:`${Math.round(days/7)} ${Math.round(days/7)===1?"semana":"semanas"}`}
 function plan(){return genPlan(S.profile)}
 function todayPlanIdx(){const sc=SCHED[S.profile.days];const i=sc.indexOf(today.getDay());return i}
-const premium=()=>S.sub==="trial"||S.sub==="active"||(S.sub==="gift"&&!!S.subUntil&&S.subUntil>=iso(new Date()));
+const premium=()=>(typeof IS_ADMIN!=="undefined"&&IS_ADMIN)||S.sub==="trial"||S.sub==="active"||(S.sub==="gift"&&!!S.subUntil&&S.subUntil>=iso(new Date()));
 
 /* ---------- onboarding ---------- */
 const OB_STEPS=7;
@@ -1234,8 +1240,8 @@ function renderOB(){
     const head=signup?`<h1 style="font-size:26px;margin-top:6px">Guarda o teu progresso</h1>`:`<h1 style="font-size:26px;margin-top:6px">Bem-vinda de volta</h1>`;
     if(code){
      body=`<div class="ob-card glass"><span class="pill acc">${I(IC.lock,13,2.2)} Código</span>${head}<p>Enviámos um código para</p><b class="otp-mail">${esc(AUTH.email)}</b>
-      <input id="otp" class="otp-in" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" enterkeyhint="go" maxlength="10" placeholder="••••••" aria-label="Código recebido por email" value="${esc(AUTH.code||"")}">
-      <span class="small muted">Vê também a pasta de spam. O código é válido durante pouco tempo.</span>${authMsg()}</div>`;
+      <div class="otpbox">${otpCells(AUTH.code||"",false)}<input id="otp" class="otp-in" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" enterkeyhint="go" maxlength="6" aria-label="Código recebido por email" value="${esc(AUTH.code||"")}"></div>
+      <span class="small muted">${S.lang==="en"?"Check your <b>spam</b> folder too. The code is only valid for a short time.":"Vê também a pasta de <b>spam</b>. O código é válido durante pouco tempo."}</span>${authMsg()}</div>`;
      foot=`<div class="stack" style="gap:var(--gap-list)"><button class="btn press" data-a="otpVerify" ${AUTH.busy?"disabled":""}>${AUTH.busy?"A confirmar…":"Confirmar"}</button><button class="acc-link" id="otpResend" data-a="otpSend" ${resendLeft()>0?"disabled":""}>${resendLabel()}</button><button class="btn ghost" data-a="otpEmail">Usar outro email</button>${BACKEND?"":`<p class="note">Protótipo: escreve quaisquer 6 dígitos.</p>`}</div>`;
     }else{
      body=`<div class="ob-card glass"><span class="pill acc">${I(IC.user,13,2.2)} Conta</span>${head}<p>${signup?"Cria a conta para não perderes o plano, o peso registado e os treinos feitos.":"Entra na tua conta para recuperares o teu plano, as tuas escolhas e o teu progresso."}</p>
@@ -1868,6 +1874,8 @@ if(BACKEND){
   sb.auth.getSession().then(({data})=>{if(data.session)onSession(data.session)});
   sb.auth.onAuthStateChange((ev,session)=>{if(ev==="SIGNED_IN"&&session&&session.user.id!==uid&&!AUTH.verifying)onSession(session);if(ev==="SIGNED_OUT"){uid=null}});
 }
+function otpCells(v,focus){v=String(v||"").replace(/\D/g,"").slice(0,6);const a=Math.min(v.length,5);return `<div class="otpcells" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<span class="oc${v[i]?" f":""}${focus&&i===a&&!(v.length===6)?" on":""}${focus&&v.length===6&&i===5?" on":""}">${v[i]?v[i]:(focus&&i===a?'<i class="ocur"></i>':"")}</span>`).join("")}</div>`}
+function otpSync(el){const v=el.value.replace(/\D/g,"").slice(0,6);if(el.value!==v)el.value=v;AUTH.code=v;const box=el.parentElement.querySelector(".otpcells");if(box)box.outerHTML=otpCells(v,document.activeElement===el)}
 function resendLeft(){return Math.max(0,Math.ceil(((AUTH.until||0)-Date.now())/1000))}
 function resendLabel(){const n=resendLeft();return n>0?`Reenviar código (${n} s)`:"Reenviar código"}
 setInterval(()=>{const b=document.getElementById("otpResend");if(!b)return;const n=resendLeft();b.disabled=n>0;const t=resendLabel();if(b.dataset.t!==t){b.dataset.t=t;b.textContent=t;if(S.lang==="en")b.textContent=n>0?`Resend code (${n} s)`:"Resend code"}},1000);
@@ -2189,7 +2197,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.id==="acc-
   if(e.key==="Enter"&&e.target.id==="otp"){e.preventDefault();e.target.blur();document.querySelector('[data-a="otpVerify"]')?.click();return}
   if(e.key==="Enter"&&e.target.id==="pf-name"){e.preventDefault();e.target.blur();return}
   if(e.key==="Enter"&&e.target.id==="otherIn"){e.preventDefault();document.querySelector('[data-a="addOther"]')?.click();return}if(e.key==="Escape"){if(document.getElementById("sheetWrap").classList.contains("open"))closeSheet();else if(PL)closePlayer()}});
-document.addEventListener("input",e=>{if(e.target.id==="otp"&&!AUTH.busy&&e.target.value.replace(/\D/g,"").length===6){e.target.blur();document.querySelector('[data-a="otpVerify"]')?.click()}});
+document.addEventListener("input",e=>{if(e.target.id==="otp")otpSync(e.target);if(e.target.id==="otp"&&!AUTH.busy&&e.target.value.replace(/\D/g,"").length===6){e.target.blur();document.querySelector('[data-a="otpVerify"]')?.click()}});
+document.addEventListener("focusin",e=>{if(e.target.id==="otp")otpSync(e.target)});document.addEventListener("focusout",e=>{if(e.target.id==="otp")setTimeout(()=>{const el=document.getElementById("otp");if(el)otpSync(el)},0)});
 document.addEventListener("change",e=>{if(e.target.matches("[data-in]")){readInputs();clampProfile();save();e.target.value=dec(S.profile[e.target.dataset.in])}});
 
 migrate();captureRef();applyLang();applyTheme();
