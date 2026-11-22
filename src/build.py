@@ -10,6 +10,11 @@ open('index.html','w').write(t);print(len(t))
 import os
 os.makedirs('site',exist_ok=True)
 cfg='<script>window.NUVIFIT_CFG={url:"https://ruacruhgxshtmwnobqbq.supabase.co",key:"sb_publishable_GtwR4cXP0Zx3TTrZndQ-mg_Ieg1rxAH"};</script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>\n<script>'
-s=t.replace('<script>',cfg,1)
+M='https://ruacruhgxshtmwnobqbq.supabase.co/storage/v1/object/public/media/v1/'
+t2=open('template.html').read()
+import re as _re
+t2=_re.sub(r'__IMG_([a-z_]+)__',lambda m:M+'img/'+m.group(1)+'.jpg',t2)
+t2=_re.sub(r'__GIF_([a-z]+)__',lambda m:M+'webp/'+m.group(1)+'.webp',t2)
+s=t2.replace('<script>',cfg,1)
 s=s.replace('<meta name="viewport"','<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">\n<meta name="apple-mobile-web-app-title" content="nuvifit">\n<meta name="theme-color" content="#f7f3ec">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">\n<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">\n<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">\n<link rel="alternate icon" href="/favicon.ico?v=2">\n<link rel="manifest" href="/manifest.json?v=2">\n<meta name="viewport"',1)
 open('site/index.html','w').write(s);print('site',len(s))
