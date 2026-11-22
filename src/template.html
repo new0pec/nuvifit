@@ -219,11 +219,8 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 .thumb svg{width:100%;height:100%}
 .gifbox{position:relative;overflow:hidden;border-radius:16px;background:var(--gbg,#cfced0)}
 .gifbox img{width:100%;height:100%;object-fit:cover;display:block}
-.gifbox.fit img.main{object-fit:contain;position:relative}
-.gifbox img.bgfill{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(14px) saturate(.9);opacity:.9}
 .exmedia>.gifbox{display:block;width:100%;aspect-ratio:16/10;border-radius:24px}
-.player .stagefig > .gifbox.fit,.exmedia>.gifbox.fit{aspect-ratio:1/1;max-width:300px;margin:0 auto;width:100%}
-.thumb.gifbox{width:88px;height:58px}
+.player .stagefig > .thumb.gifbox{width:88px;height:58px}
 .lib .thumb.gifbox{width:100%;height:110px}
 .zone{display:flex;align-items:stretch;gap:10px;padding:8px;width:100%;text-align:left}
 .zone+.zone{border-top:1px solid var(--hair)}
@@ -469,8 +466,6 @@ html[data-mode="dark"] .chart text[fill="#1d1a1f"]{fill:var(--ink)}
 html[data-mode="dark"] .chart text[fill="#6c6670"]{fill:var(--ink-2)}
 html[data-mode="dark"] .chart circle[fill="#fff"]{fill:#141116}
 html[data-mode="dark"] .chart line[stroke="rgba(29,26,31,.07)"]{stroke:rgba(255,255,255,.07)}
-html[data-mode="dark"] .fig line[stroke="rgba(29,26,31,.12)"]{stroke:rgba(255,255,255,.15)}
-html[data-mode="dark"] .fig rect[fill="#1d1a1f"],html[data-mode="dark"] .fig g[fill="#1d1a1f"]{fill:#e9e3e7}
 html[data-mode="dark"] .warn{background:rgba(224,82,82,.14);color:#ffaaaa}
 html[data-mode="dark"] .meal .pill[style*="31,138,62"],html[data-mode="dark"] [style*="color:#1f8a3e"]{color:#7be09a!important}
 html[data-mode="dark"] [style*="color:#c63a62"]{color:#ff8fab!important}
@@ -730,40 +725,10 @@ const EX={
   A:{h:[40,134],n:[53,138],p:[96,140],k:[118,118],f:[134,145],e:[56,124],w:[44,128]},
   B:{h:[52,112],n:[61,123],p:[96,140],k:[118,118],f:[134,145],e:[70,108],w:[54,110]}}
 };
-const GIF={abdominal:"__GIF_abdominal__",ponte:"__GIF_ponte__",coice:"__GIF_coice__",flexao:"__GIF_flexao__",superman:"__GIF_superman__",agachamento:"__GIF_agachamento__",lateral:"__GIF_lateral__",afundo:"__GIF_afundo__",prancha:"__GIF_prancha__",polichinelos:"__GIF_polichinelos__",elevacao:"__GIF_elevacao__",escaladores:"__GIF_escaladores__",remada:"__GIF_remada__"};
-const GBG={agachamento:"#9a9ca1",afundo:"#d3d5d8",polichinelos:"#848587",elevacao:"#9a9ca2",remada:"#9a9ba0"};
 const MEDIA=(window.NUVIFIT_CFG?window.NUVIFIT_CFG.url+"/storage/v1/object/public/media/v1/":"");
 const VID=new Set(["agachamento", "afundo", "afundo_atras", "bulgaro", "sumo", "salto_agach", "ponte", "ponte_1perna", "coice", "lateral", "pm_romeno_h", "step_up", "gemeos", "monster_walk", "flexao", "abdominal", "superman", "prancha", "polichinelos", "escaladores", "elevacao", "remada", "flexao_incl", "remada_1braco", "press_ombros", "elev_frontal", "aberturas_inv", "band_pull", "curl_biceps", "curl_martelo", "dead_bug", "triceps_haltere", "fundos_cadeira", "prancha_lateral", "abd_bicicleta", "abd_invertido", "rotacao_russa", "flutter", "skipping", "calcanhares"]);
-function media(id,cls=""){if(VID.has(id)){if(cls)return `<span class="gifbox photo ${cls}"><img src="${MEDIA}exv/${id}.jpg" alt="Demonstração: ${EX[id].name}" loading="lazy"></span>`;return `<span class="gifbox vidbox"><video src="${MEDIA}exv/${id}.mp4" poster="${MEDIA}exv/${id}.jpg" autoplay muted loop playsinline preload="auto" aria-label="Demonstração em vídeo: ${EX[id].name}"></video></span>`}if(EX[id]&&EX[id].photo)return `<span class="gifbox photo ${cls}"><img class="p0" src="${MEDIA}ex/${id}-0.webp" alt="Demonstração: ${EX[id].name}" loading="lazy"><img class="p1" src="${MEDIA}ex/${id}-1.webp" alt="" aria-hidden="true" loading="lazy"></span>`;if(GIF[id])return `<span class="gifbox ${cls} ${GBG[id]?"fit":""}" style="--gbg:${GBG[id]||"#cfced0"}">${GBG[id]?`<img class="bgfill" src="${GIF[id]}" alt="" aria-hidden="true">`:""}<img class="main" src="${GIF[id]}" alt="Demonstração animada: ${EX[id].name}"></span>`;return cls?`<span class="${cls}">${figSVG(id)}</span>`:figSVG(id)}
-const LIMBS=[["n","p"],["p","k"],["k","f"],["n","e"],["e","w"]];
-function farPose(P,ex){const o={};for(const k of ["k","f","e","w"]){const fk=k+"1";o[fk]=P[fk]||(ex.front?P[k]:[P[k][0]-5,P[k][1]-1]);}return o}
-function figSVG(id,cls=""){
-  const ex=EX[id];const col="var(--figc,#ff6f91)";
-  let s=`<svg class="fig ${cls}" data-ex="${id}" viewBox="20 0 160 160" role="img" aria-label="Demonstração animada: ${ex.name}"><line x1="22" y1="147" x2="178" y2="147" stroke="rgba(29,26,31,.12)" stroke-width="3" stroke-linecap="round"/>`;
-  const op=ex.front?1:.42;
-  s+=`<g stroke="${col}" stroke-linecap="round" stroke-width="9" opacity="${op}"><line data-l="p-k1"/><line data-l="k1-f1"/><line data-l="n-e1"/><line data-l="e1-w1"/></g>`;
-  if(ex.weights)s+=`<g fill="#1d1a1f" opacity="${op}"><rect data-wt="w1" width="14" height="7" rx="3"/></g>`;
-  s+=`<g stroke="${col}" stroke-linecap="round" stroke-width="10"><line data-l="n-p" stroke-width="13"/><line data-l="p-k"/><line data-l="k-f"/><line data-l="n-e"/><line data-l="e-w"/></g>`;
-  if(ex.weights)s+=`<g fill="#1d1a1f"><rect data-wt="w" width="14" height="7" rx="3"/></g>`;
-  s+=`<circle data-h r="9.5" fill="${col}"/></svg>`;return s;
-}
-const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function media(id,cls=""){if(VID.has(id)){if(cls)return `<span class="gifbox photo ${cls}"><img src="${MEDIA}exv/${id}.jpg" alt="Demonstração: ${EX[id].name}" loading="lazy"></span>`;return `<span class="gifbox vidbox"><video src="${MEDIA}exv/${id}.mp4" poster="${MEDIA}exv/${id}.jpg" autoplay muted loop playsinline preload="auto" aria-label="Demonstração em vídeo: ${EX[id].name}"></video></span>`}if(EX[id]&&EX[id].photo)return `<span class="gifbox photo ${cls}"><img class="p0" src="${MEDIA}ex/${id}-0.webp" alt="Demonstração: ${EX[id].name}" loading="lazy"><img class="p1" src="${MEDIA}ex/${id}-1.webp" alt="" aria-hidden="true" loading="lazy"></span>`;return ""}
 let playerPaused=false;
-function animate(now){
-  document.querySelectorAll("svg.fig").forEach(svg=>{
-    const ex=EX[svg.dataset.ex];if(!ex||!ex.A)return;
-    if(svg.classList.contains("hold")&&playerPaused&&svg.dataset.t){} else svg.dataset.t=now;
-    const tt=+svg.dataset.t;
-    let t=reduce?.6:(1-Math.cos(2*Math.PI*tt/ex.period))/2;
-    const A={...ex.A,...farPose(ex.A,ex)},B={...ex.B,...farPose(ex.B,ex)};
-    const P={};for(const k in A)P[k]=lerp(A[k],B[k]||A[k],t);
-    svg.querySelectorAll("[data-l]").forEach(l=>{const [a,b]=l.dataset.l.split("-");l.setAttribute("x1",P[a][0]);l.setAttribute("y1",P[a][1]);l.setAttribute("x2",P[b][0]);l.setAttribute("y2",P[b][1]);});
-    const h=svg.querySelector("[data-h]");h.setAttribute("cx",P.h[0]);h.setAttribute("cy",P.h[1]);
-    svg.querySelectorAll("[data-wt]").forEach(r=>{const q=P[r.dataset.wt];r.setAttribute("x",q[0]-7);r.setAttribute("y",q[1]-3.5);});
-  });
-  requestAnimationFrame(animate);
-}
 
 /* ---------- recipes ---------- */
 /* ingredient option: [texto, chaves de alergénios/alimentos, nome curto usado nos passos, novo nome do prato?] */
@@ -1019,7 +984,7 @@ const DICT={
 "Nenhuma restrição":"No restrictions","Neste prato":"In this dish","No ginásio":"At the gym","Nome":"Name","Nutrição":"Nutrition","Não gosto de":"I don't like","Não tenho restrições":"I have no restrictions",
 "Não és a única. Falta tempo e motivação, e os planos genéricos não ajudam.":"You're not the only one. Time and motivation run short, and generic plans don't help.",
 "Nível":"Level","O plano completo para o teu objetivo":"The complete plan for your goal","O teu plano está pronto":"Your plan is ready","O teu plano semanal":"Your weekly plan","Objetivo":"Goal","Onde vais treinar":"Where will you train",
-"Outro alimento":"Other food","POUPA 17%":"SAVE 17%","A palavra-passe precisa de pelo menos 8 caracteres.":"Your password needs at least 8 characters.","A verificar a palavra-passe…":"Checking your password…","Esta palavra-passe já apareceu em fugas de dados de outros sites. Escolhe outra.":"This password has appeared in data breaches on other sites. Please choose another.","Mínimo 8 caracteres":"At least 8 characters","Preço de fundadora":"Founder price","PREÇO DE FUNDADORA":"FOUNDER PRICE","Garantido enquanto mantiveres a subscrição":"Locked in for as long as you stay subscribed","Promoção de Ano Novo":"New Year offer","PROMOÇÃO DE ANO NOVO":"NEW YEAR OFFER","Operação verão":"Summer offer","OPERAÇÃO VERÃO":"SUMMER OFFER","Só no primeiro ano":"First year only","Faturado todos os meses · sem teste grátis":"Billed monthly · no free trial","Treina sem limites":"Train without limits","Cancela quando quiseres.":"Cancel anytime.","Todos os exercícios com demonstração em vídeo":"Every exercise with a video demo","Construtor de pratos com o teu objetivo":"Plate builder for your goal","Recebes um lembrete 2 dias antes do fim do teste.":"You get a reminder 2 days before the trial ends.","Experimentar 7 dias grátis":"Try 7 days free","Tens um código de oferta?":"Have a gift code?","Partilhar":"Share","Convida uma amiga":"Invite a friend","As duas ganham 1 mês grátis":"You both get 1 month free","Oferecer nuvifit":"Gift nuvifit","Cartão-presente de 3 meses ou 1 ano":"3-month or 1-year gift card","A tua subscrição":"Your subscription","Cancelar subscrição":"Cancel subscription","Antes de ires…":"Before you go…","Sabemos que há fases em que é difícil treinar. Em vez de cancelar, podes:":"We know some phases make training hard. Instead of cancelling, you can:","Pausar 1 mês":"Pause for 1 month","3 meses a metade do preço":"3 months at half price","Cancelar mesmo assim":"Cancel anyway","Atenção: se cancelares, perdes o preço de fundadora.":"Note: if you cancel, you lose the founder price.","O teu preço de fundadora fica garantido enquanto mantiveres a subscrição.":"Your founder price is locked in for as long as you stay subscribed.","Subscrição em pausa":"Subscription paused","Retomar":"Resume","Gerir":"Manage","Premium · oferta":"Premium · gift","Treinar juntas é mais fácil":"Training together is easier","Tu e ela ganham 1 mês grátis":"You both get 1 month free","Partilha a tua ligação. Quando a tua amiga começar a subscrição, as duas recebem um mês de Premium.":"Share your link. When your friend subscribes, you both get a month of Premium.","O teu código":"Your code","Partilhar ligação":"Share link","Copiar ligação":"Copy link","Ligação copiada":"Link copied","Cria conta para acompanhares os teus convites.":"Create an account to track your invites.","Cartão-presente":"Gift card","Oferece treinos e receitas":"Give workouts and recipes","Pagas uma vez, também com MB WAY. Recebes um código para dar a quem quiseres.":"Pay once. You get a code to give to anyone you like.","Pagamento único · sem renovação":"One-off payment · no renewal","Comprar cartão-presente":"Buy gift card","Recebeste um código?":"Got a code?","Código de oferta":"Gift code","Ativar":"Activate","Os pagamentos ficam disponíveis em breve":"Payments are coming soon","Código inválido ou já usado":"Invalid or already used code","Demasiadas tentativas. Tenta daqui a uma hora.":"Too many attempts. Try again in an hour.","Subscrição cancelada":"Subscription cancelled","Bem-vinda de volta!":"Welcome back!","Feito: 3 meses a metade do preço":"Done: 3 months at half price","Mudaste para o plano anual":"You switched to the annual plan","Premium ativo":"Premium active","Passo":"Step","Paywall":"Paywall","Pequeno-almoço":"Breakfast","Perfil":"Profile","Perguntas":"Questions",
+"Outro alimento":"Other food","POUPA 17%":"SAVE 17%","Mínimo 8 caracteres":"At least 8 characters","Preço de fundadora":"Founder price","PREÇO DE FUNDADORA":"FOUNDER PRICE","Garantido enquanto mantiveres a subscrição":"Locked in for as long as you stay subscribed","Promoção de Ano Novo":"New Year offer","PROMOÇÃO DE ANO NOVO":"NEW YEAR OFFER","Operação verão":"Summer offer","OPERAÇÃO VERÃO":"SUMMER OFFER","Só no primeiro ano":"First year only","Faturado todos os meses · sem teste grátis":"Billed monthly · no free trial","Treina sem limites":"Train without limits","Cancela quando quiseres.":"Cancel anytime.","Todos os exercícios com demonstração em vídeo":"Every exercise with a video demo","Construtor de pratos com o teu objetivo":"Plate builder for your goal","Recebes um lembrete 2 dias antes do fim do teste.":"You get a reminder 2 days before the trial ends.","Experimentar 7 dias grátis":"Try 7 days free","Tens um código de oferta?":"Have a gift code?","Partilhar":"Share","Convida uma amiga":"Invite a friend","As duas ganham 1 mês grátis":"You both get 1 month free","Oferecer nuvifit":"Gift nuvifit","Cartão-presente de 3 meses ou 1 ano":"3-month or 1-year gift card","A tua subscrição":"Your subscription","Cancelar subscrição":"Cancel subscription","Antes de ires…":"Before you go…","Sabemos que há fases em que é difícil treinar. Em vez de cancelar, podes:":"We know some phases make training hard. Instead of cancelling, you can:","Pausar 1 mês":"Pause for 1 month","3 meses a metade do preço":"3 months at half price","Cancelar mesmo assim":"Cancel anyway","Atenção: se cancelares, perdes o preço de fundadora.":"Note: if you cancel, you lose the founder price.","O teu preço de fundadora fica garantido enquanto mantiveres a subscrição.":"Your founder price is locked in for as long as you stay subscribed.","Subscrição em pausa":"Subscription paused","Retomar":"Resume","Gerir":"Manage","Premium · oferta":"Premium · gift","Treinar juntas é mais fácil":"Training together is easier","Tu e ela ganham 1 mês grátis":"You both get 1 month free","Partilha a tua ligação. Quando a tua amiga começar a subscrição, as duas recebem um mês de Premium.":"Share your link. When your friend subscribes, you both get a month of Premium.","O teu código":"Your code","Partilhar ligação":"Share link","Copiar ligação":"Copy link","Ligação copiada":"Link copied","Cria conta para acompanhares os teus convites.":"Create an account to track your invites.","Cartão-presente":"Gift card","Oferece treinos e receitas":"Give workouts and recipes","Pagas uma vez, também com MB WAY. Recebes um código para dar a quem quiseres.":"Pay once. You get a code to give to anyone you like.","Pagamento único · sem renovação":"One-off payment · no renewal","Comprar cartão-presente":"Buy gift card","Recebeste um código?":"Got a code?","Código de oferta":"Gift code","Ativar":"Activate","Os pagamentos ficam disponíveis em breve":"Payments are coming soon","Código inválido ou já usado":"Invalid or already used code","Demasiadas tentativas. Tenta daqui a uma hora.":"Too many attempts. Try again in an hour.","Subscrição cancelada":"Subscription cancelled","Bem-vinda de volta!":"Welcome back!","Feito: 3 meses a metade do preço":"Done: 3 months at half price","Mudaste para o plano anual":"You switched to the annual plan","Premium ativo":"Premium active","Passo":"Step","Paywall":"Paywall","Pequeno-almoço":"Breakfast","Perfil":"Profile","Perguntas":"Questions",
 "Pesa-te sempre no mesmo dia da semana, de manhã e em jejum, para comparar melhor.":"Weigh yourself on the same day each week, in the morning before eating, for a fair comparison.",
 "Peso":"Weight","Peso atual":"Current weight","Peso em kg":"Weight in kg","Peso objetivo":"Target weight","Peso saudável":"Healthy weight","Abaixo do peso":"Underweight","Excesso de peso":"Overweight","Obesidade":"Obesity",
 "Plano":"Plan","Premium · teste grátis":"Premium · free trial","Preparação":"Method","Progresso":"Progress","Proteína":"Protein",
@@ -1037,7 +1002,7 @@ const DICT={
 "Vamos resolver isso juntas":"Let's fix that together","Ver o meu plano":"See my plan","Ver todas":"See all","Versão gratuita":"Free version","Voltar":"Back","anos":"yrs",
 "kcal (estimativa)":"kcal (estimate)","kg até ao objetivo":"kg to goal","repetições":"reps","segundos":"seconds","treinos esta semana":"workouts this week","· exemplo":"· sample","Índice de massa corporal":"Body mass index",
 "Dia de recuperar":"Recovery day","Semana completa. Excelente!":"Week complete. Great job!","Sem receitas nesta categoria.":"No recipes in this category.","Sem receitas compatíveis com as tuas restrições.":"No recipes match your restrictions.",
-"Sem nome":"No name","dia":"day","dias":"days","semana":"week","semanas":"weeks","Sem halteres? Usa duas garrafas de água de 1,5 L.":"No dumbbells? Use two 1.5 L water bottles.","até ao objetivo":"to goal","Palavra-passe":"Password","Mínimo 6 caracteres":"At least 6 characters","A tua palavra-passe":"Your password","Entrar":"Sign in","A criar conta…":"Creating account…","A entrar…":"Signing in…","nome@email.com":"name@email.com","Email ou palavra-passe incorretos.":"Wrong email or password.","Ainda não confirmaste o teu email. Abre a mensagem que te enviámos.":"You haven't confirmed your email yet. Open the message we sent you.","Já existe uma conta com este email. Entra com ela.":"There's already an account with this email. Sign in with it.","A palavra-passe precisa de pelo menos 6 caracteres.":"Your password needs at least 6 characters.","Demasiadas tentativas. Espera um pouco e tenta de novo.":"Too many attempts. Wait a little and try again.","Não foi possível ligar ao servidor. Verifica a internet e tenta de novo.":"Couldn't reach the server. Check your connection and try again.","Escreve um email válido.":"Enter a valid email.","Escreve o email e a palavra-passe.":"Enter your email and password.","Podes criar uma conta agora ou mais tarde, se preferires.":"You can create an account now or later, if you prefer.","Com conta, o teu plano, o peso e os treinos ficam guardados.":"With an account, your plan, weight and workouts are saved.","Criar conta":"Create account","Continuar sem conta":"Continue without an account","Já tenho conta? Entrar":"Already have an account? Sign in","Agora não":"Not now","Bem-vinda de volta":"Welcome back","Entra na tua conta para recuperares o teu plano, as tuas escolhas e o teu progresso.":"Sign in to get back your plan, choices and progress.","Entrar com Apple":"Sign in with Apple","Entrar com Google":"Sign in with Google","Entrar com email":"Sign in with email","Protótipo: não há início de sessão real, os dados ficam só neste navegador.":"Prototype: there's no real sign-in, data stays in this browser only.","Ainda não tens conta":"You don't have an account yet","Cria uma conta para guardares o plano, as escolhas e o progresso.":"Create an account to save your plan, choices and progress.","Já tenho conta":"I have an account","As minhas escolhas e preferências":"My choices and preferences","Escolhas e preferências":"Choices and preferences","Treino":"Training","Corpo":"Body","Alimentação":"Food","App":"App","Terminar sessão":"Sign out","Conta":"Account","Aparência":"Appearance","Automático":"Automatic","Claro":"Light","Escuro":"Dark","Cria já a tua conta":"Create your account now","kcal restantes":"kcal left","kcal acima da meta":"kcal over goal","Comido hoje":"Eaten today","Refeição OK":"Meal OK","Refeição OK, marcada":"Meal OK, marked","refeição":"meal","refeições":"meals","Toca em «Refeição OK» numa refeição":"Tap «Meal OK» on a meal","Marcar como comida hoje":"Mark as eaten today","Comida hoje · desfazer":"Eaten today · undo","Estimativa pela fórmula de Mifflin-St Jeor · recomeça todos os dias":"Mifflin-St Jeor estimate · resets every day","Reenviar email de confirmação":"Resend confirmation email","Esqueci-me da palavra-passe":"I forgot my password","Já tenho conta? Entrar":"Already have an account? Sign in","Nova palavra-passe":"New password","Escolhe uma nova palavra-passe para a tua conta.":"Choose a new password for your account.","Guardar palavra-passe":"Save password","Palavra-passe alterada. Já tens sessão iniciada.":"Password changed. You're signed in.","Este email já tem conta, por isso não enviámos outro email. Entra com a tua palavra-passe.":"This email already has an account, so we didn't send another email. Sign in with your password.","Escreve o teu email e toca outra vez em «Esqueci-me da palavra-passe».":"Enter your email and tap «I forgot my password» again.","Faz Login aqui":"Sign in here","Editar":"Edit","Editar perfil":"Edit profile","Guardar alterações":"Save changes","Alterar palavra-passe":"Change password","O peso atual regista-se no separador Progresso. A idade, a altura e o objetivo recalculam as calorias e o IMC.":"Your current weight is logged in the Progress tab. Age, height and goal recalculate your calories and BMI.","Enviámos um link de confirmação para o novo email. O email só muda depois de o confirmares.":"We sent a confirmation link to the new email. The email only changes after you confirm it.","anos":"yrs","Sem conta":"No account","Idade":"Age","Peso":"Weight","Altura":"Height","Bem-vinda à":"Welcome to","Já tenho conta! Entrar":"Already have an account! Sign in","Avançar":"Continue","Código":"Code","Enviámos um código para":"We sent a code to","Vê também a pasta de spam. O código é válido durante pouco tempo.":"Check your spam folder too. The code is only valid for a short time.","Confirmar":"Confirm","A confirmar…":"Confirming…","Reenviar código":"Resend code","Usar outro email":"Use another email","Protótipo: escreve quaisquer 6 dígitos.":"Prototype: type any 6 digits.","Vamos enviar-te um código de 6 dígitos. Não precisas de palavra-passe.":"We'll send you a 6-digit code. No password needed.","Enviar código":"Send code","A enviar…":"Sending…","Ainda não tens conta? Criar conta":"No account yet? Create one","Código enviado.":"Code sent.","Escreve o código de 6 dígitos que recebeste.":"Type the 6-digit code you received.","Código errado ou expirado. Confirma o código ou pede um novo.":"Wrong or expired code. Check it or ask for a new one.","Não encontrámos uma conta com este email. Toca em «Criar conta» para começar.":"We couldn't find an account with this email. Tap «Create one» to start.","Cereais":"Grains","Leite e ovos":"Milk and eggs","Peixe e marisco":"Fish and shellfish","Frutos secos e sementes":"Nuts and seeds","Outros":"Other","Calorias":"Calories","Por refeição":"By meal","Toca em «Refeição OK» numa refeição · ":"Tap «Meal OK» on a meal · ","A tua evolução aparece aqui":"Your progress shows up here","a partir do 2.º registo de peso":"from your 2nd weigh-in","Lembrete para registar o peso":"Weigh-in reminder","No iPhone, adiciona primeiro a app ao ecrã principal.":"On iPhone, add the app to your Home Screen first.","As notificações estão bloqueadas. Ativa-as nas Definições do telemóvel.":"Notifications are blocked. Turn them on in your phone Settings.","Este navegador não suporta notificações.":"This browser doesn't support notifications.","Ativar lembretes no iPhone":"Turn on reminders on iPhone","No iPhone, as notificações só funcionam com a app instalada no ecrã principal.":"On iPhone, notifications only work when the app is installed on your Home Screen.","Percebi":"Got it","Hora de te pesares":"Time to weigh in","Estás a meio da semana de treino. Regista o peso desta semana.":"You're halfway through your training week. Log this week's weight.","Não foi possível ativar os lembretes. Tenta outra vez.":"Couldn't turn on reminders. Please try again.","Começa o teu primeiro treino em 2 minutos.":"Start your first workout in 2 minutes.","Segue o tema claro ou escuro do teu iPhone.":"Follows your iPhone's light or dark theme.","Segue o tema claro ou escuro do teu iPhone. Agora está em escuro.":"Follows your iPhone's light or dark theme. It's dark right now.","Segue o tema claro ou escuro do teu iPhone. Agora está em claro.":"Follows your iPhone's light or dark theme. It's light right now.","A app fica sempre em tema claro.":"The app always uses the light theme.","A app fica sempre em tema escuro.":"The app always uses the dark theme.","Com base nas tuas 7 respostas":"Based on your 7 answers","Pausar":"Pause","Retomar":"Resume","Língua":"Language","Português":"Português","English":"English",
+"Sem nome":"No name","dia":"day","dias":"days","semana":"week","semanas":"weeks","Sem halteres? Usa duas garrafas de água de 1,5 L.":"No dumbbells? Use two 1.5 L water bottles.","até ao objetivo":"to goal","Palavra-passe":"Password","Entrar":"Sign in","A criar conta…":"Creating account…","A entrar…":"Signing in…","nome@email.com":"name@email.com","Email ou palavra-passe incorretos.":"Wrong email or password.","Ainda não confirmaste o teu email. Abre a mensagem que te enviámos.":"You haven't confirmed your email yet. Open the message we sent you.","Já existe uma conta com este email. Entra com ela.":"There's already an account with this email. Sign in with it.","A palavra-passe precisa de pelo menos 6 caracteres.":"Your password needs at least 6 characters.","Demasiadas tentativas. Espera um pouco e tenta de novo.":"Too many attempts. Wait a little and try again.","Não foi possível ligar ao servidor. Verifica a internet e tenta de novo.":"Couldn't reach the server. Check your connection and try again.","Escreve um email válido.":"Enter a valid email.","Podes criar uma conta agora ou mais tarde, se preferires.":"You can create an account now or later, if you prefer.","Com conta, o teu plano, o peso e os treinos ficam guardados.":"With an account, your plan, weight and workouts are saved.","Criar conta":"Create account","Continuar sem conta":"Continue without an account","Já tenho conta? Entrar":"Already have an account? Sign in","Agora não":"Not now","Bem-vinda de volta":"Welcome back","Entra na tua conta para recuperares o teu plano, as tuas escolhas e o teu progresso.":"Sign in to get back your plan, choices and progress.","Entrar com Apple":"Sign in with Apple","Entrar com Google":"Sign in with Google","Entrar com email":"Sign in with email","Protótipo: não há início de sessão real, os dados ficam só neste navegador.":"Prototype: there's no real sign-in, data stays in this browser only.","Ainda não tens conta":"You don't have an account yet","Cria uma conta para guardares o plano, as escolhas e o progresso.":"Create an account to save your plan, choices and progress.","Já tenho conta":"I have an account","As minhas escolhas e preferências":"My choices and preferences","Escolhas e preferências":"Choices and preferences","Treino":"Training","Corpo":"Body","Alimentação":"Food","App":"App","Terminar sessão":"Sign out","Conta":"Account","Aparência":"Appearance","Automático":"Automatic","Claro":"Light","Escuro":"Dark","Cria já a tua conta":"Create your account now","kcal restantes":"kcal left","kcal acima da meta":"kcal over goal","Comido hoje":"Eaten today","Refeição OK":"Meal OK","Refeição OK, marcada":"Meal OK, marked","refeição":"meal","refeições":"meals","Toca em «Refeição OK» numa refeição":"Tap «Meal OK» on a meal","Marcar como comida hoje":"Mark as eaten today","Comida hoje · desfazer":"Eaten today · undo","Estimativa pela fórmula de Mifflin-St Jeor · recomeça todos os dias":"Mifflin-St Jeor estimate · resets every day","Esqueci-me da palavra-passe":"I forgot my password","Já tenho conta? Entrar":"Already have an account? Sign in","Faz Login aqui":"Sign in here","Editar":"Edit","Editar perfil":"Edit profile","Guardar alterações":"Save changes","O peso atual regista-se no separador Progresso. A idade, a altura e o objetivo recalculam as calorias e o IMC.":"Your current weight is logged in the Progress tab. Age, height and goal recalculate your calories and BMI.","Enviámos um link de confirmação para o novo email. O email só muda depois de o confirmares.":"We sent a confirmation link to the new email. The email only changes after you confirm it.","anos":"yrs","Sem conta":"No account","Idade":"Age","Peso":"Weight","Altura":"Height","Bem-vinda à":"Welcome to","Já tenho conta! Entrar":"Already have an account! Sign in","Avançar":"Continue","Código":"Code","Enviámos um código para":"We sent a code to","Vê também a pasta de spam. O código é válido durante pouco tempo.":"Check your spam folder too. The code is only valid for a short time.","Confirmar":"Confirm","A confirmar…":"Confirming…","Reenviar código":"Resend code","Usar outro email":"Use another email","Protótipo: escreve quaisquer 6 dígitos.":"Prototype: type any 6 digits.","Vamos enviar-te um código de 6 dígitos. Não precisas de palavra-passe.":"We'll send you a 6-digit code. No password needed.","Enviar código":"Send code","A enviar…":"Sending…","Ainda não tens conta? Criar conta":"No account yet? Create one","Código enviado.":"Code sent.","Escreve o código de 6 dígitos que recebeste.":"Type the 6-digit code you received.","Código errado ou expirado. Confirma o código ou pede um novo.":"Wrong or expired code. Check it or ask for a new one.","Não encontrámos uma conta com este email. Toca em «Criar conta» para começar.":"We couldn't find an account with this email. Tap «Create one» to start.","Cereais":"Grains","Leite e ovos":"Milk and eggs","Peixe e marisco":"Fish and shellfish","Frutos secos e sementes":"Nuts and seeds","Outros":"Other","Calorias":"Calories","Por refeição":"By meal","Toca em «Refeição OK» numa refeição · ":"Tap «Meal OK» on a meal · ","A tua evolução aparece aqui":"Your progress shows up here","a partir do 2.º registo de peso":"from your 2nd weigh-in","Lembrete para registar o peso":"Weigh-in reminder","No iPhone, adiciona primeiro a app ao ecrã principal.":"On iPhone, add the app to your Home Screen first.","As notificações estão bloqueadas. Ativa-as nas Definições do telemóvel.":"Notifications are blocked. Turn them on in your phone Settings.","Este navegador não suporta notificações.":"This browser doesn't support notifications.","Ativar lembretes no iPhone":"Turn on reminders on iPhone","No iPhone, as notificações só funcionam com a app instalada no ecrã principal.":"On iPhone, notifications only work when the app is installed on your Home Screen.","Percebi":"Got it","Hora de te pesares":"Time to weigh in","Estás a meio da semana de treino. Regista o peso desta semana.":"You're halfway through your training week. Log this week's weight.","Não foi possível ativar os lembretes. Tenta outra vez.":"Couldn't turn on reminders. Please try again.","Começa o teu primeiro treino em 2 minutos.":"Start your first workout in 2 minutes.","Segue o tema claro ou escuro do teu iPhone.":"Follows your iPhone's light or dark theme.","Segue o tema claro ou escuro do teu iPhone. Agora está em escuro.":"Follows your iPhone's light or dark theme. It's dark right now.","Segue o tema claro ou escuro do teu iPhone. Agora está em claro.":"Follows your iPhone's light or dark theme. It's light right now.","A app fica sempre em tema claro.":"The app always uses the light theme.","A app fica sempre em tema escuro.":"The app always uses the dark theme.","Com base nas tuas 7 respostas":"Based on your 7 answers","Pausar":"Pause","Retomar":"Resume","Língua":"Language","Português":"Português","English":"English",
 "4,99 €":"€4.99","5,99 €":"€5.99","Fechar o painel":"Close"
 };
 const PATTERNS=[
@@ -1390,12 +1355,6 @@ function mealSplit(goal,eatenK){
    <div class="msbar">${Object.keys(MEAL_COL).map(n=>by[n]?`<i style="width:${Math.min(100,by[n]/Math.max(goal,eatenK)*100)}%;background:${MEAL_COL[n]}"></i>`:"").join("")}</div>
    <div class="mslist">${Object.keys(MEAL_COL).map(n=>`<div><i style="background:${MEAL_COL[n]}"></i><span>${n}</span><b class="num">${by[n]||"—"}</b></div>`).join("")}</div></div>`;
 }
-function kcalDonut(goal,it,size=150){
-  const R=52,C=2*Math.PI*R,sw=14,tot=Math.max(goal,it.kcal);let off=0;
-  const seg=(kc,col)=>{if(kc<=0)return "";const len=C*kc/tot,gap=it.kcal>0&&len>4?2:0;const el=`<circle cx="64" cy="64" r="${R}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-dasharray="${Math.max(0,len-gap)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 64 64)" stroke-linecap="butt"/>`;off+=len;return el};
-  const left=goal-it.kcal;
-  return `<div class="donut" style="width:${size}px;height:${size}px"><svg viewBox="0 0 128 128" role="img" aria-label="Calorias de hoje: ${it.kcal} de ${goal} kcal"><circle cx="64" cy="64" r="${R}" fill="none" stroke="rgba(29,26,31,.07)" stroke-width="${sw}"/>${seg(it.p*4,MACRO_COL.p)}${seg(it.c*4,MACRO_COL.c)}${seg(it.f*9,MACRO_COL.f)}</svg><div class="dc"><b class="num">${Math.abs(left)}</b><span>${left>=0?"kcal restantes":"kcal acima da meta"}</span></div></div>`;
-}
 function mealCard(r,idx,a){
   a=a||adapt(r);const locked=!premium()&&idx>=2;
   return `<button class="meal glass press" data-a="${locked?"paywall":"recipe:"+r.id}"><img src="${a.img}" alt="${esc(a.name)}"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><span class="tiny muted" style="font-weight:600">${r.meal.toUpperCase()} · ${r.min} MIN</span><span class="mt">${a.name}</span><span class="tags" aria-label="Ingredientes principais">${a.tags.map(x=>`<span>${x}</span>`).join("")}</span>${a.adapted?`<span class="pill" style="align-self:flex-start;padding:2px 8px;font-size:11px;background:rgba(55,184,90,.12);border-color:transparent;color:#1f8a3e">Adaptada para ti</span>`:""}<span class="row small" style="gap:8px"><b class="num">${r.kcal} kcal</b><span class="muted num">${r.p} g proteína</span></span>${r.goals.includes(S.profile.goal)?`<span class="pill acc" style="align-self:flex-start;padding:2px 8px;font-size:11px">Ideal para ${GOALS[S.profile.goal].short.toLowerCase()}</span>`:""}</div>${locked?`<div class="lock"><span>${I(IC.lock,14,2.4)} Premium</span></div>`:""}</button>`;
@@ -1410,7 +1369,7 @@ function renderTreinos(){
    <div class="head"><span class="eyebrow">${g.short} · ${LEVELS[p.level]}</span><h1 class="large-title">Treinos</h1></div>
    <div class="glass card row" style="gap:12px"><span class="badge" style="width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;background:${g.grad};flex:none">${I(g.icon,22,2.1)}</span><div style="flex:1"><b>${p.days} treinos por semana</b><div class="small muted">${mins(p.minutes)} · ${p.place==="casa"?"em casa, com peso corporal ou halteres":"no ginásio"}</div></div></div>
    <div class="row between sechead"><h2 class="title2 sec">Rotina de chão 20 × 3</h2><span class="pill acc">${I(IC.clock,12,2.2)} 15 min</span></div>
-   <div class="glass" style="padding:4px">${ROUTINE.ex.map(e=>`<button class="zone press" data-a="ex:${e.id}"><span class="zl">${e.zone}</span><span class="gifbox" style="--gbg:${GBG[e.id]||"#cfced0"}">${VID.has(e.id)?`<video class="rv" src="${MEDIA}exv/${e.id}.mp4" poster="${MEDIA}exv/${e.id}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demonstração em vídeo: ${EX[e.id].name}"></video>`:`<img src="${GIF[e.id]}" alt="Demonstração animada: ${EX[e.id].name}">`}<span class="zn">${EX[e.id].name}</span><span class="rx">20 x 3</span></span></button>`).join("")}</div>
+   <div class="glass" style="padding:4px">${ROUTINE.ex.map(e=>`<button class="zone press" data-a="ex:${e.id}"><span class="zl">${e.zone}</span><span class="gifbox"><video class="rv" src="${MEDIA}exv/${e.id}.mp4" poster="${MEDIA}exv/${e.id}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demonstração em vídeo: ${EX[e.id].name}"></video><span class="zn">${EX[e.id].name}</span><span class="rx">20 x 3</span></span></button>`).join("")}</div>
    <button class="btn press" data-a="start:r">${I(IC.play,15)} Começar rotina de chão</button>
    <h2 class="title2 sec sechead">O teu plano semanal</h2>
    <div class="stack" style="gap:var(--gap-list)">${pl.map((d,i)=>{const locked=!premium()&&i>0;return `<button class="dayc glass press" data-a="${locked?"paywall":"day:"+i}"><span class="n" style="background:${g.grad}">${i+1}</span><span style="flex:1;min-width:0"><span class="tiny muted" style="font-weight:700">${DIAL[sc[i]].toUpperCase()}</span><b style="display:block;font-size:16.5px">${d.name}</b><span class="small muted">${d.ex.length} exercícios · ${mins(p.minutes)}</span></span>${locked?`<span class="pill" style="background:#1d1a1f;color:#fff;border:0">${I(IC.lock,12,2.4)}</span>`:`<span class="chev">${I(IC.chev,18,2.2)}</span>`}</button>`}).join("")}</div>
@@ -1572,7 +1531,6 @@ function renderNutricao(){
   const t=targets(),cats=["Todas","Pequeno-almoço","Almoço","Jantar","Lanche"];
   const allV=visibleRecipes(),hiddenN=RECIPES.length-allV.length;const list=allV.filter(x=>S.meal==="Todas"||x.r.meal===S.meal);
   const it=intake(),nEat=eatenToday().length+platesToday().length;
-  const mb=(l,v,max,c)=>`<div class="macro"><div class="small"><b style="display:flex;align-items:center;gap:5px"><i class="mdot" style="background:${c}"></i>${l}</b><span class="muted num">${v} / ${max} g</span></div><div class="bar"><b style="width:${Math.min(100,v/max*100)}%;background:${c}"></b></div></div>`;
   return `<div class="screen top-safe enter">
    <div class="head"><span class="eyebrow">Para ${GOALS[S.profile.goal].short.toLowerCase()}</span><h1 class="large-title">Nutrição</h1></div>
    <div class="glass card stack kcalcard"><span class="eyebrow"><span>Meta diária</span> · <span class="num">${t.kcal} kcal</span></span>
@@ -1747,15 +1705,13 @@ function translateNode(root){
   [root,...root.querySelectorAll("[aria-label],[placeholder],[alt]")].forEach(el=>{for(const a of ["aria-label","placeholder","alt"]){const v=el.getAttribute&&el.getAttribute(a);if(v){const r=trStr(v);if(r!==null)el.setAttribute(a,r)}}});
 }
 new MutationObserver(ms=>{if(S.lang!=="en")return;for(const m of ms)m.addedNodes.forEach(translateNode)}).observe(document.getElementById("device"),{childList:true,subtree:true});
-const FLAG_PT=`<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.2" fill="#ffe900"/><circle cx="12" cy="10" r="2.6" fill="#da291c"/><rect x="11" y="8.4" width="2" height="3.2" rx=".5" fill="#fff"/></svg>`;
-const FLAG_UK=`<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg>`;
 function flags(){return `<div class="flags glass" role="group" aria-label="Idioma"><button class="flag ${S.lang==="pt"?"on":""}" data-a="lang:pt" aria-label="Português" aria-pressed="${S.lang==="pt"}">PT</button><button class="flag ${S.lang==="en"?"on":""}" data-a="lang:en" aria-label="English" aria-pressed="${S.lang==="en"}">UK</button></div>`}
 /* ---------- base de dados (Supabase) ---------- */
 const CFG=window.NUVIFIT_CFG||null;
 const BACKEND=!!(CFG&&window.supabase);
 const sb=BACKEND?window.supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
 const AUTH={busy:false,msg:"",kind:"",email:"",resend:false};
-function authMsg(){return AUTH.msg?`<div class="authmsg ${AUTH.kind}" role="status">${esc(AUTH.msg)}${AUTH.resend?`<button class="acc-link" style="margin:4px 0 0;padding:6px 0;min-height:36px" data-a="resend">Reenviar email de confirmação</button>`:""}</div>`:""}
+function authMsg(){return AUTH.msg?`<div class="authmsg ${AUTH.kind}" role="status">${esc(AUTH.msg)}</div>`:""}
 function setAuth(msg,kind,busy=false){AUTH.msg=msg;AUTH.kind=kind;AUTH.busy=busy;softRender()}
 const ERRS={"Invalid login credentials":"Email ou palavra-passe incorretos.","Email not confirmed":"Ainda não confirmaste o teu email. Abre a mensagem que te enviámos.","User already registered":"Já existe uma conta com este email. Entra com ela.","Password should be at least 6 characters.":"A palavra-passe precisa de pelo menos 6 caracteres."};
 const errMsg=e=>ERRS[e&&e.message]||(e&&/rate limit|security purposes/i.test(e.message)?"Demasiadas tentativas. Espera um pouco e tenta de novo.":"Não foi possível ligar ao servidor. Verifica a internet e tenta de novo.");
@@ -1804,7 +1760,7 @@ async function onSession(session){
 }
 if(BACKEND){
   sb.auth.getSession().then(({data})=>{if(data.session)onSession(data.session)});
-  sb.auth.onAuthStateChange((ev,session)=>{if(ev==="SIGNED_IN"&&session&&session.user.id!==uid&&!AUTH.verifying)onSession(session);if(ev==="SIGNED_OUT"){uid=null}if(ev==="PASSWORD_RECOVERY"){setTimeout(sheetNewPass,400)}});
+  sb.auth.onAuthStateChange((ev,session)=>{if(ev==="SIGNED_IN"&&session&&session.user.id!==uid&&!AUTH.verifying)onSession(session);if(ev==="SIGNED_OUT"){uid=null}});
 }
 function resendLeft(){return Math.max(0,Math.ceil(((AUTH.until||0)-Date.now())/1000))}
 function resendLabel(){const n=resendLeft();return n>0?`Reenviar código (${n} s)`:"Reenviar código"}
@@ -1841,20 +1797,6 @@ async function doOtpVerify(){
   if(HAS_REMOTE||wasApp){S.screen="app"}else{S.screen="ob";S.step=2}save();render();
 }
 function afterAccount(){if(S.accFrom==="app"){S.screen="app";S.tab="perfil"}else if(S.sub==="none"){S.step=9}else{S.screen="app";S.tab="hoje"}save();render()}
-async function doForgot(){
-  const email=(document.getElementById("acc-email")?.value||"").trim();AUTH.email=email;AUTH.resend=false;
-  if(!/^\S+@\S+\.\S+$/.test(email))return setAuth("Escreve o teu email e toca outra vez em «Esqueci-me da palavra-passe».","err");
-  setAuth("","",true);
-  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
-  if(error)return setAuth(errMsg(error),"err");
-  setAuth("Se existir uma conta com "+email+", enviámos um link para escolheres uma nova palavra-passe. Vê também a pasta de spam.","ok");
-}
-async function doResend(){
-  const email=(document.getElementById("acc-email")?.value||AUTH.email||"").trim();AUTH.resend=false;setAuth("","",true);
-  const {error}=await sb.auth.resend({type:"signup",email,options:{emailRedirectTo:location.origin+location.pathname}});
-  if(error)return setAuth(errMsg(error),"err");
-  setAuth("Enviámos de novo o email de confirmação para "+email+". Vê também a pasta de spam.","ok");
-}
 function sheetProfile(){
   const A=S.account,p=S.profile;
   openSheet(`${sheetHead("Editar perfil")}<div class="stack">
@@ -1876,38 +1818,6 @@ async function saveProfile(){
   if(note){m.innerHTML=`<div class="authmsg ok">${esc(note)}</div>`;return}
   closeSheet();
 }
-function sheetNewPass(){openSheet(`${sheetHead("Nova palavra-passe")}<div class="stack"><p class="muted" style="margin:0">Escolhe uma nova palavra-passe para a tua conta.</p><div class="glass" style="border-radius:16px"><div class="field"><label for="np" style="font-weight:600">Palavra-passe</label><input id="np" type="password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" class="authin"></div></div><div id="npmsg"></div><button class="btn press" data-a="setpass">Guardar palavra-passe</button></div>`)}
-/* verifica se a palavra-passe aparece em fugas de dados conhecidas (Have I Been Pwned, k-anonimato:
-   só os 5 primeiros caracteres do SHA-1 saem do telemóvel; nunca a palavra-passe). Se o serviço falhar, deixa continuar. */
-async function pwnedPass(pw){
-  try{
-    const h=[...new Uint8Array(await crypto.subtle.digest("SHA-1",new TextEncoder().encode(pw)))].map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
-    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),4000);
-    const r=await fetch("https://api.pwnedpasswords.com/range/"+h.slice(0,5),{headers:{"Add-Padding":"true"},signal:ctl.signal,referrerPolicy:"no-referrer"});
-    clearTimeout(t);if(!r.ok)return false;
-    const suf=h.slice(5);return (await r.text()).split("\n").some(l=>{const [a,c]=l.trim().split(":");return a===suf&&+c>0});
-  }catch(e){return false}
-}
-async function doSetPass(){
-  const v=document.getElementById("np")?.value||"",m=document.getElementById("npmsg");
-  if(v.length<8){m.innerHTML=`<div class="authmsg err">A palavra-passe precisa de pelo menos 8 caracteres.</div>`;return}
-  m.innerHTML=`<div class="authmsg">A verificar a palavra-passe…</div>`;translateNode(m);
-  if(await pwnedPass(v)){m.innerHTML=`<div class="authmsg err">Esta palavra-passe já apareceu em fugas de dados de outros sites. Escolhe outra.</div>`;translateNode(m);return}
-  const {error}=await sb.auth.updateUser({password:v});
-  if(error){m.innerHTML=`<div class="authmsg err">${esc(errMsg(error))}</div>`;return}
-  m.innerHTML=`<div class="authmsg ok">Palavra-passe alterada. Já tens sessão iniciada.</div>`;setTimeout(()=>{closeSheet()},1400);
-}
-async function doSignin(){
-  const email=(document.getElementById("acc-email")?.value||"").trim(),pass=document.getElementById("acc-pass")?.value||"";
-  if(!email||!pass)return setAuth("Escreve o email e a palavra-passe.","err");
-  if(!BACKEND){S.account={method:"Email",email,since:iso(today)};S.screen="app";S.tab="perfil";save();render();return}
-  setAuth("","",true);
-  AUTH.email=email;AUTH.resend=false;
-  const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
-  if(error){AUTH.resend=error.message==="Email not confirmed";return setAuth(errMsg(error),"err")}
-  AUTH.msg="";AUTH.busy=false;const wasApp=S.screen==="app"||S.accFrom==="app";S.tab=wasApp?"perfil":"hoje";await onSession(data.session);
-  if(HAS_REMOTE||wasApp){S.screen="app"}else{S.screen="ob";S.step=2;AUTH.msg="";}save();render();
-}
 async function logMeal(id,d,add){if(!BACKEND||!uid)return;try{if(add)await sb.from("meal_logs").upsert({user_id:uid,log_date:d,recipe_id:id},{onConflict:"user_id,log_date,recipe_id"});else await sb.from("meal_logs").delete().eq("user_id",uid).eq("log_date",d).eq("recipe_id",id)}catch(e){}}
 async function logPlate(p,d,add){if(!BACKEND||!uid)return;try{if(add)await sb.from("plate_logs").upsert({user_id:uid,id:p.id,log_date:d,meal:p.meal,name:p.name,kcal:p.k,protein:p.p,carbs:p.c,fat:p.f,items:p.items},{onConflict:"user_id,id"});else await sb.from("plate_logs").delete().eq("user_id",uid).eq("id",p.id)}catch(e){}}
 async function logWorkout(day){if(!BACKEND||!uid)return;try{await sb.from("workout_sessions").insert({user_id:uid,session_date:iso(today),plan_day:day==="r"?null:day,routine:day==="r"?"floor":"plan"})}catch(e){}}
@@ -1917,7 +1827,6 @@ function applyTheme(){S.theme="light";const eff="light";const h=document.documen
 try{mqDark.addEventListener("change",()=>{})}catch(e){}
 const TH_ICON={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',dark:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
 const TH_LABEL={auto:"Automático",light:"Claro",dark:"Escuro"};
-function themeBtn(){const nx={auto:"light",light:"dark",dark:"auto"}[S.theme];return `<button class="theme-btn glass press" data-a="theme:${nx}" aria-label="Tema: ${TH_LABEL[S.theme]}">${I(TH_ICON[S.theme],18,2)}</button>`}
 function topControls(){return `<div class="toprow">${flags()}</div>`}
 /* ---------- render ---------- */
 let NOANIM=false;
@@ -1999,7 +1908,7 @@ function sheetRecipe(id){
 }
 function sheetEx(id){
   const e=EX[id];
-  openSheet(`${sheetHead(e.name)}<div class="stack">${GIF[id]||e.photo?`<span class="exmedia">${media(id)}</span>`:`<div class="thumb" style="width:100%;height:230px;border-radius:24px">${figSVG(id)}</div>`}<div class="row" style="gap:8px;flex-wrap:wrap"><span class="pill acc">${e.muscles}</span>${e.place==="gin"?'<span class="pill">Ginásio</span>':'<span class="pill">Em casa</span>'}</div>
+  openSheet(`${sheetHead(e.name)}<div class="stack"><span class="exmedia">${media(id)}</span><div class="row" style="gap:8px;flex-wrap:wrap"><span class="pill acc">${e.muscles}</span>${e.place==="gin"?'<span class="pill">Ginásio</span>':'<span class="pill">Em casa</span>'}</div>
    <button class="btn ${isFav(id)?"dark":"dark lt"} press" data-a="favS:${id}">${I(IC.heart,16,2.2)} <span>${isFav(id)?"Nos meus favoritos":"Adicionar aos favoritos"}</span></button>
    <div class="glass card"><b>Como fazer</b><ol class="steps" style="margin-top:8px">${e.cues.map(c=>`<li>${c}</li>`).join("")}</ol></div>${e.weights?`<p class="small muted" style="margin:0">Sem halteres? Usa duas garrafas de água de 1,5 L.</p>`:""}</div>`);
 }
@@ -2065,21 +1974,17 @@ document.addEventListener("click",ev=>{
   if(S.screen==="ob")readInputs();
   switch(cmd){
    case "next":if(S.editOne){S.editOne=false;clampProfile();S.screen="app";break}S.step++;break;
-   case "signin":doSignin();return;
+   return;
    case "otpSend":doOtpSend();return;
    case "otpVerify":doOtpVerify();return;
    case "otpEmail":AUTH.stage="";AUTH.msg="";AUTH.until=0;softRender();return;
    case "toSignup":AUTH.msg="";AUTH.stage="";S.step=10;softRender();return;
-   case "setpass":doSetPass();return;
    case "accNow":AUTH.msg="";AUTH.stage="";S.accFrom="plan";S.step=10;break;
-   case "accLater":S.step=9;break;
    case "accSkip":if(S.accFrom==="app"){S.screen="app"}else S.step=9;break;
    case "login":AUTH.msg="";AUTH.stage="";S.accFrom=S.screen==="app"?"app":(S.step===0?"intro":"plan");S.screen="ob";S.step=11;break;
    case "editProfile":sheetProfile();return;
    case "saveProfile":saveProfile();return;
-   case "changePass":sheetNewPass();return;
    case "newAccount":AUTH.msg="";AUTH.stage="";S.accFrom="app";S.screen="ob";S.step=10;break;
-   case "doLogin":S.account={method:arg,since:iso(today)};S.screen="app";S.tab="perfil";break;
    case "logout":{const lang=S.lang;if(BACKEND){uid=null;sb.auth.signOut()}try{localStorage.removeItem("nuvifit")}catch(e){}S=structuredClone(DEF);S.lang=lang;AUTH.stage="";AUTH.msg="";AUTH.email="";applyLang();applyTheme();save(true);render();document.querySelector("#view .screen")?.scrollTo(0,0);return}
    case "edit":S.editOne=true;S.screen="ob";S.step=+arg;break;
    case "theme":S.theme=arg;applyTheme();save();softRender();return;
@@ -2095,7 +2000,6 @@ document.addEventListener("click",ev=>{
    case "plan":S.plan=arg;save();if(S.screen==="ob")softRender();else openSheet(sheetHead("")+renderPaywall(true));return;
    case "subscribe":startSub(S.plan==="mensal"?"mensal":"anual");haptic();toastMsg(S.sub==="trial"?"Teste grátis ativo até "+dShort(S.trialEnd):"Premium ativo");closeSheet();if(S.screen==="ob"){S.screen="app";S.tab="hoje"}break;
    case "free":S.sub="free";closeSheet();if(S.screen==="ob"){S.screen="app";S.tab="hoje"}break;
-   case "finish":readInputs();S.account={method:arg||"Email",since:iso(today)};if(S.accFrom==="app"){S.screen="app";S.tab="perfil"}else if(S.sub==="none"){S.step=9}else{S.screen="app";S.tab="hoje"}break;
    case "tab":{const from=TABS.findIndex(t=>t[0]===S.tab),to=TABS.findIndex(t=>t[0]===arg);S.tab=arg;closeSheet();save();render();const sc=document.querySelector("#view .screen");if(sc){sc.scrollTo(0,0);if(from!==to)sc.classList.add(to>from?"tabin-r":"tabin-l")}const tb=document.querySelector(".tab.on");tb&&tb.classList.add("tabpop");haptic();return}
    case "day":sheetDay(+arg);return;
    case "ex":sheetEx(arg);return;
@@ -2156,8 +2060,7 @@ document.addEventListener("click",ev=>{
      if(same){same.kg=+v.toFixed(1);same.ex=false}else{S.weights.push({date:ws,kg:+v.toFixed(1)});S.weights.sort((a,b)=>a.date<b.date?-1:1)}closeSheet();pushSync();break;}
    case "clearEx":S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length)S.weights=[{date:iso(today),kg:S.profile.weight}];break;
    case "goal":{const ch=S.profile.goal!==arg;S.profile.goal=arg;save();softRender();if(ch){const c=document.querySelector('[data-seg="goal"]');c&&c.closest(".card")&&c.closest(".card").classList.add("goalflash");toastMsg(S.lang==="en"?"Workout plan and calories updated":"Plano de treino e calorias recalculados")}return}
-   case "redo":S.screen="ob";S.step=2;break;
-   case "reset":case "resetAsk":RESET_ERR="";sheetReset();return;
+   case "resetAsk":RESET_ERR="";sheetReset();return;
    case "resetAllAsk":RESET_ERR="";sheetReset("all");return;
    case "resetLocal":resetLocal();return;
    case "resetAll":resetAll();return;
@@ -2171,7 +2074,7 @@ document.addEventListener("click",ev=>{
   }
   save();if(["meal","chart","clearEx","saveW","goal","logout"].includes(cmd))softRender();else render();
 });
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.id==="acc-pass"||e.target.id==="acc-email")){e.preventDefault();document.querySelector('[data-a="signup"],[data-a="signin"]')?.click();return}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.id==="acc-email")){e.preventDefault();document.querySelector('[data-a="signup"],[data-a="signin"]')?.click();return}
   if(e.key==="Enter"&&e.target.id==="otherIn"){e.preventDefault();document.querySelector('[data-a="addOther"]')?.click();return}if(e.key==="Escape"){if(document.getElementById("sheetWrap").classList.contains("open"))closeSheet();else if(PL)closePlayer()}});
 document.addEventListener("change",e=>{if(e.target.matches("[data-in]")){readInputs();clampProfile();save();e.target.value=dec(S.profile[e.target.dataset.in])}});
 
@@ -2180,7 +2083,7 @@ if(/[?&]weigh=1/.test(location.search)){history.replaceState(null,"",location.pa
 if(S.push&&S.push.on&&pushSupported())swReady().catch(()=>{});
 if(location.hash==="#app"&&S.screen==="ob"){S.screen="app";S.sub="trial";S.profile.name="Ana";S.profile.goal="perder";seedWeights();}
 if(S.screen==="ob"&&S.step===7)S.step=6;
-render();requestAnimationFrame(animate);
+render();
 </script>
 </body>
 </html>
