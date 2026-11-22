@@ -1100,7 +1100,7 @@ const DIAL=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const mins=m=>m>=60?(m%60?`${Math.floor(m/60)} h ${m%60} min`:`${m/60} h`):`${m} min`;
 const kg=n=>S.lang==="en"?n.toFixed(1):n.toFixed(1).replace(".",",");
 const dec=v=>S.lang==="en"?String(v):String(v).replace(".",",");
-const iso=d=>d.toISOString().slice(0,10);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=new Date();today.setHours(12,0,0,0);
 function weekStart(d){const x=new Date(d);const wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);return x}
 const curWeight=()=>S.weights.length?S.weights[S.weights.length-1].kg:S.profile.weight;
@@ -2008,8 +2008,8 @@ document.addEventListener("click",ev=>{
    case "pushOff":pushDisable();return;
    case "pushInstall":sheetInstall();return;
    case "wbump":{const i=document.getElementById("wIn");let v=parseFloat(i.value.replace(",","."))||curWeight();const dir=+a.slice(6);v=dir>0?Math.floor(v*2+1e-6)/2+.5:Math.ceil(v*2-1e-6)/2-.5;v=Math.max(35,Math.min(200,v));i.value=kg(v);haptic();return;}
-   case "saveW":{const v=parseFloat(document.getElementById("wIn").value.replace(",","."));if(isNaN(v)||v<35||v>200)return;const ws=iso(today);const last=S.weights[S.weights.length-1];
-     if(last&&(new Date(ws)-new Date(last.date))/864e5<4){last.kg=+v.toFixed(1);last.ex=false}else S.weights.push({date:ws,kg:+v.toFixed(1)});closeSheet();pushSync();break;}
+   case "saveW":{const v=parseFloat(document.getElementById("wIn").value.replace(",","."));if(isNaN(v)||v<35||v>200)return;const nw=new Date();nw.setHours(12,0,0,0);const ws=iso(nw);const same=S.weights.find(x=>x.date===ws);
+     if(same){same.kg=+v.toFixed(1);same.ex=false}else{S.weights.push({date:ws,kg:+v.toFixed(1)});S.weights.sort((a,b)=>a.date<b.date?-1:1)}closeSheet();pushSync();break;}
    case "clearEx":S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length)S.weights=[{date:iso(today),kg:S.profile.weight}];break;
    case "goal":{const ch=S.profile.goal!==arg;S.profile.goal=arg;save();softRender();if(ch){const c=document.querySelector('[data-seg="goal"]');c&&c.closest(".card")&&c.closest(".card").classList.add("goalflash");toastMsg(S.lang==="en"?"Workout plan and calories updated":"Plano de treino e calorias recalculados")}return}
    case "redo":S.screen="ob";S.step=2;break;
