@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-CnTgpGQcWAfAdkIDwvNd1goxT09Lyy0ogqOg7pKaPQ0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-LHV/8SmFIYYpwa2npoGfhZmHzeZugpxZVpfEKLrzJ2Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1883,20 +1883,20 @@ function chartExample(mode){
 const MESL={pt:["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
 function regBounds(){const t=new Date(today),f=S.weights.length?new Date(S.weights[0].date+"T12:00"):t;return {min:f.getFullYear()*12+f.getMonth(),max:t.getFullYear()*12+t.getMonth()}}
 function regCal(){
-  const en=S.lang==="en",bd=regBounds();let cur=Number.isInteger(S.regM)?S.regM:bd.max;cur=Math.max(bd.min,Math.min(bd.max,cur));
+  const en=S.lang==="en",bd=regBounds(),up=S.profile.goal==="massa";let cur=Number.isInteger(S.regM)?S.regM:bd.max;cur=Math.max(bd.min,Math.min(bd.max,cur));
   const y=Math.floor(cur/12),mo=cur%12,first=new Date(y,mo,1),n=new Date(y,mo+1,0).getDate(),off=(first.getDay()+6)%7,td=iso(today);
   const W=S.weights,map={};W.forEach((x,i)=>{map[x.date]=i});
   let cells="";for(let i=0;i<off;i++)cells+="<div></div>";
   for(let d=1;d<=n;d++){const k=iso(new Date(y,mo,d)),i=map[k],x=i!=null?W[i]:null,pv=i>0?W[i-1]:null,df=x&&pv?Math.round((x.kg-pv.kg)*10)/10:0;
-    const cls=x?(df<0?"dn":df>0?"up":"eq"):"";cells+=`<div class="rc ${cls}${k===td?" td":""}"${x?` aria-label="${d} ${MES[mo]}: ${kg(x.kg)} kg"`:""}><span>${d}</span>${x?`<b class="num">${kg(x.kg)}</b>`:""}</div>`}
+    const cls=x?(df===0?"eq":(df>0)===up?"dn":"up"):"";cells+=`<div class="rc ${cls}${k===td?" td":""}"${x?` aria-label="${d} ${MES[mo]}: ${kg(x.kg)} kg"`:""}><span>${d}</span>${x?`<b class="num">${kg(x.kg)}</b>`:""}</div>`}
   const mw=W.filter(x=>{const d=new Date(x.date+"T12:00");return d.getFullYear()===y&&d.getMonth()===mo});
   const prevM=W.filter(x=>x.date<iso(first)),base=prevM.length?prevM[prevM.length-1].kg:(mw[0]?.kg??0),dm=mw.length?Math.round((mw[mw.length-1].kg-base)*10)/10:0;
-  const col=dm<0?"#1f8a3e":dm>0?"#c63a62":"var(--ink-2)";
+  const col=dm===0?"var(--ink-2)":(dm>0)===up?"#1f8a3e":"#c63a62";
   const wd=en?["M","T","W","T","F","S","S"]:["S","T","Q","Q","S","S","D"];
   return `<div class="glass card stack regcal" style="gap:12px"><div class="row between"><button class="cbtn press rcnav" data-a="regM:-1" aria-label="${en?"Previous month":"Mês anterior"}" ${cur<=bd.min?"disabled":""}>‹</button><b style="font-size:17px">${(en?MESL.en:MESL.pt)[mo].replace(/^./,c=>c.toUpperCase())} ${y}</b><button class="cbtn press rcnav" data-a="regM:1" aria-label="${en?"Next month":"Mês seguinte"}" ${cur>=bd.max?"disabled":""}>›</button></div>
    <div class="rcgrid">${wd.map(l=>`<span class="tiny muted" style="font-weight:700">${l}</span>`).join("")}${cells}</div>
    <div class="row between small" style="padding-top:8px;border-top:1px solid var(--hair)"><span class="muted">${mw.length} ${mw.length===1?(en?"entry":"registo"):(en?"entries":"registos")} ${en?"this month":"este mês"}</span>${mw.length?`<b class="num" style="color:${col}">${dm>0?"+":""}${kg(dm)} kg</b>`:""}</div>
-   <div class="row tiny muted" style="gap:14px"><span><i class="rcl dn"></i> ${en?"went down":"desceu"}</span><span><i class="rcl up"></i> ${en?"went up":"subiu"}</span><span><i class="rcl eq"></i> ${en?"same":"igual"}</span></div></div>`}
+   <div class="row tiny muted" style="gap:14px"><span><i class="rcl dn"></i> ${up?(en?"went up":"subiu"):(en?"went down":"desceu")}</span><span><i class="rcl up"></i> ${up?(en?"went down":"desceu"):(en?"went up":"subiu")}</span><span><i class="rcl eq"></i> ${en?"same":"igual"}</span></div></div>`}
 function chartSVG(){
   const mode=S.chartMode,pts=S.weights.map(w=>({d:new Date(w.date+"T12:00"),v:mode==="peso"?w.kg:bmi(w.kg)}));
   if(pts.length<2)return chartExample(mode);
