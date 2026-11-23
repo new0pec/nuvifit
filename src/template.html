@@ -724,6 +724,13 @@ html[data-pal="aveia"][data-mode="dark"] input::placeholder{color:rgba(251,247,2
 .gl .gbt{position:relative;width:100%;max-width:400px;display:flex;flex-direction:column;gap:10px}
 .gl .gbt .row2{display:flex;gap:10px}.gl .gbt .row2 .btn{flex:1}
 @media (prefers-reduced-motion:reduce){.gl .cf{display:none}.gl .gtk{transition:none;transform:none}}
+.rcgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.rc{aspect-ratio:1/1.15;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0}
+.rc span{font-size:11px;font-weight:700;color:var(--ink-2)}.rc b{font-size:11.5px;letter-spacing:-.02em;white-space:nowrap}
+.rc.dn,.rcl.dn{background:rgba(31,138,62,.13)}.rc.up,.rcl.up{background:rgba(198,58,98,.11)}.rc.eq,.rcl.eq{background:rgba(143,125,94,.13)}
+.rc.td{box-shadow:inset 0 0 0 2px var(--accent)}
+.rcl{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px}
+.rcnav{width:36px;height:36px;font-size:22px;line-height:1;padding:0}.rcnav:disabled{opacity:.3;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.tabin-r,.tabin-l,.tabpop svg,.segpop,.goalflash{animation:none}.aseg .segind{transition:none}}
 
 /* ecrãs pequenos (iPhone SE 1.ª geração, Android de 320–350 px) */
@@ -1859,6 +1866,23 @@ function chartExample(mode){
    <div class="chart-ex-msg"><b>A tua evolução aparece aqui</b><span class="small muted">a partir do 2.º registo de peso</span></div></div>
    <span class="tiny muted" style="text-align:center;display:block">${S.lang==="en"?`Illustrative example · 1st weigh-in: ${kg(first.kg)} kg on ${fmtDay(first.date)}`:`Exemplo ilustrativo · 1.º registo: ${kg(first.kg)} kg a ${fmtDay(first.date)}`}</span>`;
 }
+const MESL={pt:["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
+function regBounds(){const t=new Date(today),f=S.weights.length?new Date(S.weights[0].date+"T12:00"):t;return {min:f.getFullYear()*12+f.getMonth(),max:t.getFullYear()*12+t.getMonth()}}
+function regCal(){
+  const en=S.lang==="en",bd=regBounds();let cur=Number.isInteger(S.regM)?S.regM:bd.max;cur=Math.max(bd.min,Math.min(bd.max,cur));
+  const y=Math.floor(cur/12),mo=cur%12,first=new Date(y,mo,1),n=new Date(y,mo+1,0).getDate(),off=(first.getDay()+6)%7,td=iso(today);
+  const W=S.weights,map={};W.forEach((x,i)=>{map[x.date]=i});
+  let cells="";for(let i=0;i<off;i++)cells+="<div></div>";
+  for(let d=1;d<=n;d++){const k=iso(new Date(y,mo,d)),i=map[k],x=i!=null?W[i]:null,pv=i>0?W[i-1]:null,df=x&&pv?Math.round((x.kg-pv.kg)*10)/10:0;
+    const cls=x?(df<0?"dn":df>0?"up":"eq"):"";cells+=`<div class="rc ${cls}${k===td?" td":""}"${x?` aria-label="${d} ${MES[mo]}: ${kg(x.kg)} kg"`:""}><span>${d}</span>${x?`<b class="num">${kg(x.kg)}</b>`:""}</div>`}
+  const mw=W.filter(x=>{const d=new Date(x.date+"T12:00");return d.getFullYear()===y&&d.getMonth()===mo});
+  const prevM=W.filter(x=>x.date<iso(first)),base=prevM.length?prevM[prevM.length-1].kg:(mw[0]?.kg??0),dm=mw.length?Math.round((mw[mw.length-1].kg-base)*10)/10:0;
+  const col=dm<0?"#1f8a3e":dm>0?"#c63a62":"var(--ink-2)";
+  const wd=en?["M","T","W","T","F","S","S"]:["S","T","Q","Q","S","S","D"];
+  return `<div class="glass card stack regcal" style="gap:12px"><div class="row between"><button class="cbtn press rcnav" data-a="regM:-1" aria-label="${en?"Previous month":"Mês anterior"}" ${cur<=bd.min?"disabled":""}>‹</button><b style="font-size:17px">${(en?MESL.en:MESL.pt)[mo].replace(/^./,c=>c.toUpperCase())} ${y}</b><button class="cbtn press rcnav" data-a="regM:1" aria-label="${en?"Next month":"Mês seguinte"}" ${cur>=bd.max?"disabled":""}>›</button></div>
+   <div class="rcgrid">${wd.map(l=>`<span class="tiny muted" style="font-weight:700">${l}</span>`).join("")}${cells}</div>
+   <div class="row between small" style="padding-top:8px;border-top:1px solid var(--hair)"><span class="muted">${mw.length} ${mw.length===1?(en?"entry":"registo"):(en?"entries":"registos")} ${en?"this month":"este mês"}</span>${mw.length?`<b class="num" style="color:${col}">${dm>0?"+":""}${kg(dm)} kg</b>`:""}</div>
+   <div class="row tiny muted" style="gap:14px"><span><i class="rcl dn"></i> ${en?"went down":"desceu"}</span><span><i class="rcl up"></i> ${en?"went up":"subiu"}</span><span><i class="rcl eq"></i> ${en?"same":"igual"}</span></div></div>`}
 function chartSVG(){
   const mode=S.chartMode,pts=S.weights.map(w=>({d:new Date(w.date+"T12:00"),v:mode==="peso"?w.kg:bmi(w.kg)}));
   if(pts.length<2)return chartExample(mode);
@@ -1868,7 +1892,7 @@ function chartSVG(){
   const step=(hi-lo)>6?2:1;let grid="";for(let v=lo;v<=hi;v+=step){grid+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(29,26,31,.07)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="10.5" fill="#6c6670">${v}</text>`}
   const path=pts.map((p,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
   const area=path+`L${x(pts.length-1)},${H-B}L${x(0)},${H-B}Z`;
-  const labels=pts.map((p,i)=>(i%2===0||i===pts.length-1)?`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="#6c6670">${p.d.getDate()} ${MES[p.d.getMonth()]}</text>`:"").join("");
+  const nL=Math.min(pts.length,5),li=[...new Set(Array.from({length:nL},(_,j)=>Math.round(j*(pts.length-1)/(nL-1))))];const labels=li.map((i,j)=>`<text x="${x(i)}" y="${H-8}" text-anchor="${j===0?"start":j===li.length-1?"end":"middle"}" font-size="10.5" fill="#6c6670">${pts[i].d.getDate()} ${MES[pts[i].d.getMonth()]}</text>`).join("");
   const last=pts[pts.length-1],yt=y(tgt),yf=y(pts[0].v),yl=y(last.v);
   // o rótulo do objetivo fica à esquerda, do lado da linha onde não há dados; o valor atual fica do lado oposto à linha do objetivo
   const gy=Math.min(H-B-4,Math.max(T+9,yf<yt?yt+14:yt-6));
@@ -1898,7 +1922,7 @@ function renderProgresso(){
      <div class="gauge"><i style="left:${pos}%"></i></div><div class="row between tiny muted num"><span>15</span><span>${dec(18.5)}</span><span>25</span><span>30</span><span>40</span></div>
      <p class="small muted" style="margin:10px 0 0">Para ${p.height} cm, o intervalo de peso saudável é <b class="num" style="color:var(--ink)">${kg(18.5*hm)} – ${kg(24.9*hm)} kg</b>. O IMC é uma referência geral e não mede músculo nem gordura.</p></div>
    <h2 class="title2 sec sechead">Registos</h2>
-   <div class="glass" style="padding:2px 0">${S.weights.slice().reverse().map((x,i,a)=>{const d=new Date(x.date+"T12:00");const prev=a[i+1];const df=prev?x.kg-prev.kg:0;return `<div class="listrow"><span>${d.getDate()} ${MES[d.getMonth()]}${x.ex?' <span class="tiny muted">· exemplo</span>':""}</span><span class="row" style="gap:10px"><span class="small num" style="color:${df<0?"#1f8a3e":df>0?"#c63a62":"var(--ink-2)"}">${prev?(df>0?"+":"")+kg(df):"—"}</span><b class="num">${kg(x.kg)} kg</b></span></div>`}).join("")}</div>
+   ${regCal()}
    ${hasEx?`<button class="btn ghost" data-a="clearEx">Apagar dados de exemplo</button>`:""}
   </div>`;
 }
@@ -2535,6 +2559,7 @@ function readInputs(){document.querySelectorAll("[data-in]").forEach(inp=>{const
 function clampProfile(){const p=S.profile;p.age=Math.round(Math.min(90,Math.max(14,p.age)));p.height=Math.round(Math.min(210,Math.max(130,p.height)));p.weight=Math.min(200,Math.max(35,p.weight));p.target=Math.round(Math.min(200,Math.max(35,p.target)))}
 document.addEventListener("click",ev=>{
   const el=ev.target.closest("[data-a]");if(!el)return;const a=el.dataset.a;const [cmd,arg,arg2]=a.split(":");
+  if(cmd==="regM"){const bd=regBounds();const c=Number.isInteger(S.regM)?S.regM:bd.max;S.regM=Math.max(bd.min,Math.min(bd.max,c+(+arg||0)));softRender();return}
   if(cmd==="goalShare"){goalShare();return}if(cmd==="goalSave"){goalSave();return}if(cmd==="goalClose"){goalClose();return}if(cmd==="histBuy"){toastMsg(S.lang==="en"?"Payments are not active yet":"Os pagamentos ainda não estão ativos");return}
   if(cmd==="histOpen"){HIST_OPEN=new Set([iso(today)]);sheetHist();return}
   if(cmd==="histP"){S.histP=arg;save();sheetHist();return}
