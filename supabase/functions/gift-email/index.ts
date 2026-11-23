@@ -1,0 +1,64 @@
+// nuvifit · envia por email um código vitalício (só administradores). Usa a Resend (segredo RESEND_API_KEY).
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const ORIGINS = ["https://www.nuvifit.app", "https://nuvifit.app", "https://nuvifit.vercel.app"];
+const cors = (req: Request) => {
+  const o = req.headers.get("origin") || "";
+  return { "Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : ORIGINS[0], "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" };
+};
+const json = (req: Request, b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...cors(req), "Content-Type": "application/json" } });
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+
+function mail(code: string) {
+  const subject = "Ofereceram-te a nuvifit Premium para sempre 🎁";
+  const steps = [
+    "Abre www.nuvifit.app no telemóvel (no iPhone, usa o Safari).",
+    "Para a teres como app: no iPhone toca em Partilhar → «Adicionar ao ecrã principal»; no Android, no menu ⋮ → «Instalar app».",
+    "Cria a tua conta ou entra com este email.",
+    "Vai a Perfil → Oferecer nuvifit → «Recebeste um código?».",
+    "Escreve o código acima e toca em Ativar. Pronto: tens o Premium para sempre.",
+  ];
+  const text = `Olá!\n\nOfereceram-te a nuvifit Premium vitalícia: todos os treinos, receitas, plano semanal e lista de compras, para sempre.\n\nO teu código: ${code}\n\nComo usar:\n${steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nO código só pode ser usado uma vez.\n\nBons treinos!\nnuvifit · www.nuvifit.app`;
+  const html = `<!doctype html><html lang="pt"><body style="margin:0;background:#f3ede3;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#33291a">
+<div style="max-width:520px;margin:0 auto;padding:28px 20px">
+<div style="font-size:34px;line-height:.86;letter-spacing:-1.5px;margin-bottom:22px"><b style="font-weight:800">nuvi</b><br><span style="font-weight:500;color:#8f7d5e">fit.</span></div>
+<div style="background:#fffaf2;border-radius:22px;padding:26px">
+<h1 style="font-size:24px;letter-spacing:-.5px;margin:0 0 8px">Ofereceram-te a nuvifit Premium para sempre 🎁</h1>
+<p style="margin:0 0 20px;color:#6f6250;font-size:15px;line-height:1.5">Todos os treinos, receitas, plano semanal e lista de compras, sem pagar nada, para sempre.</p>
+<div style="background:#33291a;color:#f7f1e7;border-radius:16px;padding:18px;text-align:center"><div style="font-size:12px;font-weight:700;letter-spacing:2px;color:#d8c29a">O TEU CÓDIGO</div><div style="font-size:22px;font-weight:800;letter-spacing:2px;margin-top:6px;font-family:Menlo,Consolas,monospace">${esc(code)}</div></div>
+<h2 style="font-size:16px;margin:24px 0 10px">Como usar</h2>
+<ol style="margin:0;padding-left:20px;font-size:15px;line-height:1.55;color:#33291a">${steps.map((s) => `<li style="margin-bottom:6px">${esc(s)}</li>`).join("")}</ol>
+<p style="text-align:center;margin:24px 0 4px"><a href="https://www.nuvifit.app" style="display:inline-block;background:#8f7d5e;color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:14px">Abrir a nuvifit</a></p>
+<p style="font-size:13px;color:#8f7d5e;margin:16px 0 0;text-align:center">O código só pode ser usado uma vez.</p>
+</div><p style="font-size:12px;color:#8f7d5e;text-align:center;margin-top:18px">nuvifit · www.nuvifit.app</p></div></body></html>`;
+  return { subject, text, html };
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors(req) });
+  if (req.method !== "POST") return json(req, { error: "method" }, 405);
+  const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!token) return json(req, { error: "unauthorized" }, 401);
+  const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+  const { data: u } = await db.auth.getUser(token);
+  if (!u?.user) return json(req, { error: "unauthorized" }, 401);
+  const { data: adm } = await db.from("admins").select("user_id").eq("user_id", u.user.id).maybeSingle();
+  if (!adm) return json(req, { error: "forbidden" }, 403);
+  let body: { code?: string } = {};
+  try { body = await req.json(); } catch { /* vazio */ }
+  const code = String(body.code || "").toUpperCase().trim();
+  if (!/^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/.test(code)) return json(req, { error: "bad_code" }, 400);
+  const { data: g } = await db.from("gift_codes").select("code,recipient_email,lifetime,redeemed_by").eq("code", code).maybeSingle();
+  if (!g || !g.lifetime || !g.recipient_email) return json(req, { error: "not_found" }, 404);
+  const key = Deno.env.get("RESEND_API_KEY");
+  if (!key) return json(req, { sent: false, error: "not_configured" });
+  const m = mail(code);
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: Deno.env.get("MAIL_FROM") || "nuvifit <ola@nuvifit.app>", to: [g.recipient_email], subject: m.subject, text: m.text, html: m.html }),
+  });
+  if (!r.ok) return json(req, { sent: false, error: "send_failed", status: r.status });
+  await db.from("gift_codes").update({ emailed_at: new Date().toISOString() }).eq("code", code);
+  return json(req, { sent: true });
+});
