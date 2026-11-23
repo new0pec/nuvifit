@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-wkiMA0GxRsdRaLCYPl4TTXfm97nkg3GzhO0ddCZHWvc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-WqVHSYbOV0jFCkOmsBGHlRd1pg/W2gg62feKb6ORItk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1528,7 +1528,7 @@ function premiumCard(){
   }
   const o=annualOffer();
   return `<div class="glass card row" style="gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(255,111,145,.18),rgba(255,255,255,.6))"><span class="pill rose" style="padding:8px">${I(IC.star,16,2.2)}</span><div style="flex:1"><b>Versão gratuita</b><div class="small muted">${o.promo?`${o.title}: anual a <span class="num">${eur(o.price)}</span>`:"1 treino e 2 receitas desbloqueados"}</div></div><button class="btn sm press" data-a="paywall">Ativar</button>
-   <div class="pfcode">${CODE_OPEN?`<b class="small">Tenho um código</b><div class="pfcode-row"><input id="giftIn2" placeholder="Código de oferta" autocapitalize="characters" autocomplete="off" maxlength="20" aria-label="Código de oferta"><button class="btn sm press" data-a="giftRedeem:card">Ativar</button></div>`:`<button class="pfcode-link press" data-a="codeOpen">🎁 Tenho um código</button>`}</div></div>`;
+   <div class="pfcode"><b class="small">Tenho um código</b><div class="pfcode-row"><input id="giftIn2" placeholder="Código de oferta" autocapitalize="characters" autocomplete="off" maxlength="20" aria-label="Código de oferta"><button class="btn sm press" data-a="giftRedeem:card">Ativar</button></div></div></div>`;
 }
 let CODE_OPEN=false;
 function shareCard(){
