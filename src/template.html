@@ -2326,8 +2326,8 @@ function sheetHistBuy(){const en=S.lang==="en";openSheet(sheetHead("")+`<div cla
   <h2 style="font-size:24px;font-weight:800">${en?"Meal history":"Histórico de refeições"}</h2>
   <p class="muted" style="margin:-6px 0 0">${en?"See everything you ate, day by day, month by month.":"Vê tudo o que comeste, dia a dia e mês a mês."}</p>
   <div class="glass card stack" style="gap:10px;text-align:left">${(en?["Every day with its meals, calories and macros","Filter by 7 days, 30 days, month or all time","Days in a row with entries and your daily average","Recipes and the plates you built"]:["Cada dia com as refeições, calorias e macros","Filtra por 7 dias, 30 dias, mês ou tudo","Dias seguidos com registo e a tua média diária","Receitas e os pratos que montaste"]).map(f=>`<div class="feat"><span style="color:var(--accent)">${I(IC.check,18,2.6)}</span>${f}</div>`).join("")}</div>
-  <div class="glass card row between"><span style="text-align:left"><b style="display:block">${en?"Lifetime purchase":"Compra vitalícia"}</b><span class="small muted">${en?"Pay once, yours forever · not a subscription":"Pagas uma vez e fica teu para sempre · não é uma subscrição"}</span></span><b class="num" style="font-size:22px;white-space:nowrap">${eur(HIST_PRICE)}</b></div>
-  <button class="btn press" data-a="histBuy">${en?"Unlock for":"Desbloquear por"} ${eur(HIST_PRICE)}</button>
+  <div class="glass card row between"><span style="text-align:left"><b style="display:block">${en?"Lifetime purchase · yours forever":"Compra para sempre"}</b><span class="small muted">${en?"Pay once and it's yours forever. Not a subscription: nothing renews.":"Pagas uma única vez e fica teu para sempre. Não é uma subscrição: nada se renova."}</span></span><b class="num" style="font-size:22px;white-space:nowrap">${eur(HIST_PRICE)}</b></div>
+  <button class="btn press" data-a="histBuy">${en?"Unlock forever for":"Desbloquear para sempre por"} ${eur(HIST_PRICE)}</button>
   <p class="note">${en?"Payments are not active yet. As soon as they are, you can unlock it here.":"Os pagamentos ainda não estão ativos. Assim que estiverem, podes desbloquear aqui."}</p></div>`)}
 function sheetHist(keep){
   if(!hasHist())return sheetHistBuy();
@@ -2348,7 +2348,7 @@ function sheetHist(keep){
   if(keep)document.getElementById("sheetBody").scrollTop=y;
 }
 function histCard0(){const pr=hasHist(),en=S.lang==="en",st=pr?histStreak():0;
-  return `<button class="glass card row press" style="gap:12px;text-align:left;width:100%" data-a="histOpen"><span class="pill acc" style="padding:10px">${I(IC.calendar,18,2.2)}</span><span style="flex:1;min-width:0"><b>${en?"Meal history":"Histórico de refeições"}</b><span class="small muted" style="display:block">${!pr?(en?"See what you ate on any day.":"Vê o que comeste em cada dia."):st?(en?`${st} ${st===1?"day":"days"} in a row with entries`:`${st} ${st===1?"dia seguido":"dias seguidos"} com registo`):(en?"See what you ate on any day":"Vê o que comeste em cada dia")}</span></span>${pr?I(IC.chev,16,2.4):`<span class="pill acc tiny num">${eur(HIST_PRICE)}</span>`}</button>`}
+  return `<button class="glass card row press" style="gap:12px;text-align:left;width:100%" data-a="histOpen"><span class="pill acc" style="padding:10px">${I(IC.calendar,18,2.2)}</span><span style="flex:1;min-width:0"><b>${en?"Meal history":"Histórico de refeições"}</b><span class="small muted" style="display:block">${!pr?(en?"See what you ate on any day.":"Vê o que comeste em cada dia."):st?(en?`${st} ${st===1?"day":"days"} in a row with entries`:`${st} ${st===1?"dia seguido":"dias seguidos"} com registo`):(en?"See what you ate on any day":"Vê o que comeste em cada dia")}</span></span>${I(IC.chev,16,2.4)}</button>`}
 
 function resendLeft(){return Math.max(0,Math.ceil(((AUTH.until||0)-Date.now())/1000))}
 function resendLabel(){const n=resendLeft();return n>0?`Reenviar código (${n} s)`:"Reenviar código"}
