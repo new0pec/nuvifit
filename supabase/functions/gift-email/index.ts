@@ -13,14 +13,15 @@ const json = (req: Request, b: unknown, status = 200) => new Response(JSON.strin
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
 function mail(code: string, months: number | null) {
-  const what = months ? (months === 12 ? "1 ano de nuvifit Premium" : `${months} meses de nuvifit Premium`) : "a nuvifit Premium para sempre";
+  const dur = (n: number) => n === 12 ? "1 ano" : n === 1 ? "1 mês" : `${n} meses`;
+  const what = months ? `${dur(months)} de nuvifit Premium` : "a nuvifit Premium para sempre";
   const subject = `Ofereceram-te ${what} 🎁`;
   const steps = [
     "Abre www.nuvifit.app no telemóvel (no iPhone, usa o Safari).",
     "Para a teres como app: no iPhone toca em Partilhar → «Adicionar ao ecrã principal»; no Android, no menu ⋮ → «Instalar app».",
     "Cria a tua conta ou entra com este email (o código só funciona nesta conta).",
     "Vai a Perfil e toca em «Tenho um código» (no cartão Versão gratuita).",
-    months ? `Escreve o código acima e toca em Ativar. Pronto: tens ${months === 12 ? "1 ano" : months + " meses"} de Premium.` : "Escreve o código acima e toca em Ativar. Pronto: tens o Premium para sempre.",
+    months ? `Escreve o código acima e toca em Ativar. Pronto: tens ${dur(months)} de Premium.` : "Escreve o código acima e toca em Ativar. Pronto: tens o Premium para sempre.",
   ];
   const text = `Olá!\n\nOfereceram-te ${what}: todos os treinos, receitas, plano semanal, lista de compras e histórico de refeições${months ? "" : ", para sempre"}.\n\nO teu código: ${code}\n\nComo usar:\n${steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nO código só pode ser usado uma vez.\n\nBons treinos!\nnuvifit · www.nuvifit.app`;
   const html = `<!doctype html><html lang="pt"><body style="margin:0;background:#f3ede3;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#33291a">
