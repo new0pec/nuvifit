@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-ywXLOxmxegbn9mQKcpfyWM5IcGQa/hnyxOFWK4UaCrE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-U8gDK2W0Isytuz/re/O/of38bUbyuLM2v12si75FE78='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1332,7 +1332,7 @@ function cleanState(){
   S.done=ob(S.done);for(const d in S.done){const v=S.done[d];if(!D.test(d)||!(v==="r"||Number.isInteger(v)))delete S.done[d]}
   if(S.favEx!==undefined)S.favEx=Array.isArray(S.favEx)?S.favEx.filter(x=>typeof x==="string"&&EX[x]):[];
 }
-function migrate(){try{cleanState()}catch(e){console.error(e)}if(!S.eaten)S.eaten={};{const lim=new Date(today);lim.setDate(lim.getDate()-400);for(const d in S.eaten)if(new Date(d+"T12:00")<lim)delete S.eaten[d];for(const d in (S.plates||{}))if(new Date(d+"T12:00")<lim)delete S.plates[d]}if(!S.plates)S.plates={};{const lim=new Date(today);lim.setDate(lim.getDate()-60);for(const d in S.plates)if(new Date(d+"T12:00")<lim)delete S.plates[d]}if(S.weights&&S.weights.some(w=>w.ex)){S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length&&S.screen==="app")seedWeights()}if(S.screen==="app"&&!S.weights.length)seedWeights();if(!S.startDate&&S.weights.length)S.startDate=S.weights[0].date;if(S.sub==="trial"&&!S.trialEnd)S.trialEnd=iso(addDays(new Date(),7));try{subActive()}catch(e){}}
+function migrate(){try{cleanState()}catch(e){console.error(e)}if(!S.eaten)S.eaten={};{const lim=new Date(today);lim.setDate(lim.getDate()-400);for(const d in S.eaten)if(new Date(d+"T12:00")<lim)delete S.eaten[d];for(const d in (S.plates||{}))if(new Date(d+"T12:00")<lim)delete S.plates[d]}if(!S.plates)S.plates={};if(S.weights&&S.weights.some(w=>w.ex)){S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length&&S.screen==="app")seedWeights()}if(S.screen==="app"&&!S.weights.length)seedWeights();if(!S.startDate&&S.weights.length)S.startDate=S.weights[0].date;if(S.sub==="trial"&&!S.trialEnd)S.trialEnd=iso(addDays(new Date(),7));try{subActive()}catch(e){}}
 function save(local){try{localStorage.setItem("nuvifit",JSON.stringify(S));localStorage.removeItem("brisa-fit")}catch(e){}if(!local)schedulePush()}
 
 /* ---------- helpers ---------- */
