@@ -1,5 +1,8 @@
-// nuvifit · envia por email um código vitalício (só administradores). Usa a Resend (segredo RESEND_API_KEY).
+// nuvifit · envia por email um código vitalício (só administradores).
+// Envia pela caixa de email própria (segredos SMTP_HOST, SMTP_USER, SMTP_PASS e, opcional, SMTP_PORT, por defeito 465)
+// ou, em alternativa, pela Resend (RESEND_API_KEY). O remetente é MAIL_FROM ou, por defeito, «nuvifit <SMTP_USER>».
 import { createClient } from "npm:@supabase/supabase-js@2";
+import nodemailer from "npm:nodemailer@6.9.16";
 
 const ORIGINS = ["https://www.nuvifit.app", "https://nuvifit.app", "https://nuvifit.vercel.app"];
 const cors = (req: Request) => {
@@ -50,15 +53,28 @@ Deno.serve(async (req) => {
   if (!/^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/.test(code)) return json(req, { error: "bad_code" }, 400);
   const { data: g } = await db.from("gift_codes").select("code,recipient_email,lifetime,redeemed_by").eq("code", code).maybeSingle();
   if (!g || !g.lifetime || !g.recipient_email) return json(req, { error: "not_found" }, 404);
-  const key = Deno.env.get("RESEND_API_KEY");
-  if (!key) return json(req, { sent: false, error: "not_configured" });
   const m = mail(code);
-  const r = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: Deno.env.get("MAIL_FROM") || "nuvifit <ola@nuvifit.app>", to: [g.recipient_email], subject: m.subject, text: m.text, html: m.html }),
-  });
-  if (!r.ok) return json(req, { sent: false, error: "send_failed", status: r.status });
+  const host = Deno.env.get("SMTP_HOST"), user = Deno.env.get("SMTP_USER"), pass = Deno.env.get("SMTP_PASS");
+  const key = Deno.env.get("RESEND_API_KEY");
+  if (host && user && pass) {
+    const port = Number(Deno.env.get("SMTP_PORT") || 465);
+    try {
+      const t = nodemailer.createTransport({ host, port, secure: port === 465, auth: { user, pass } });
+      await t.sendMail({ from: Deno.env.get("MAIL_FROM") || `nuvifit <${user}>`, to: g.recipient_email, subject: m.subject, text: m.text, html: m.html });
+    } catch (e) {
+      console.error("smtp", String(e).slice(0, 300));
+      return json(req, { sent: false, error: "send_failed" });
+    }
+  } else if (key) {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: Deno.env.get("MAIL_FROM") || "nuvifit <geral@nuvifit.app>", to: [g.recipient_email], subject: m.subject, text: m.text, html: m.html }),
+    });
+    if (!r.ok) return json(req, { sent: false, error: "send_failed", status: r.status });
+  } else {
+    return json(req, { sent: false, error: "not_configured" });
+  }
   await db.from("gift_codes").update({ emailed_at: new Date().toISOString() }).eq("code", code);
   return json(req, { sent: true });
 });
