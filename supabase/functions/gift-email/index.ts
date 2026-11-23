@@ -1,4 +1,4 @@
-// nuvifit · envia por email um código vitalício (só administradores).
+// nuvifit · envia por email um código de oferta (vitalício ou por meses; só administradores).
 // Envia pela caixa de email própria (segredos SMTP_HOST, SMTP_USER, SMTP_PASS e, opcional, SMTP_PORT, por defeito 465)
 // ou, em alternativa, pela Resend (RESEND_API_KEY). O remetente é MAIL_FROM ou, por defeito, «nuvifit <SMTP_USER>».
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -12,22 +12,23 @@ const cors = (req: Request) => {
 const json = (req: Request, b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...cors(req), "Content-Type": "application/json" } });
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
-function mail(code: string) {
-  const subject = "Ofereceram-te a nuvifit Premium para sempre 🎁";
+function mail(code: string, months: number | null) {
+  const what = months ? (months === 12 ? "1 ano de nuvifit Premium" : `${months} meses de nuvifit Premium`) : "a nuvifit Premium para sempre";
+  const subject = `Ofereceram-te ${what} 🎁`;
   const steps = [
     "Abre www.nuvifit.app no telemóvel (no iPhone, usa o Safari).",
     "Para a teres como app: no iPhone toca em Partilhar → «Adicionar ao ecrã principal»; no Android, no menu ⋮ → «Instalar app».",
     "Cria a tua conta ou entra com este email (o código só funciona nesta conta).",
     "Vai a Perfil e toca em «Tenho um código» (no cartão Versão gratuita).",
-    "Escreve o código acima e toca em Ativar. Pronto: tens o Premium para sempre.",
+    months ? `Escreve o código acima e toca em Ativar. Pronto: tens ${months === 12 ? "1 ano" : months + " meses"} de Premium.` : "Escreve o código acima e toca em Ativar. Pronto: tens o Premium para sempre.",
   ];
-  const text = `Olá!\n\nOfereceram-te a nuvifit Premium vitalícia: todos os treinos, receitas, plano semanal e lista de compras, para sempre.\n\nO teu código: ${code}\n\nComo usar:\n${steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nO código só pode ser usado uma vez.\n\nBons treinos!\nnuvifit · www.nuvifit.app`;
+  const text = `Olá!\n\nOfereceram-te ${what}: todos os treinos, receitas, plano semanal, lista de compras e histórico de refeições${months ? "" : ", para sempre"}.\n\nO teu código: ${code}\n\nComo usar:\n${steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nO código só pode ser usado uma vez.\n\nBons treinos!\nnuvifit · www.nuvifit.app`;
   const html = `<!doctype html><html lang="pt"><body style="margin:0;background:#f3ede3;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#33291a">
 <div style="max-width:520px;margin:0 auto;padding:28px 20px">
 <div style="font-size:34px;line-height:.86;letter-spacing:-1.5px;margin-bottom:22px"><b style="font-weight:800">nuvi</b><br><span style="font-weight:500;color:#8f7d5e">fit.</span></div>
 <div style="background:#fffaf2;border-radius:22px;padding:26px">
-<h1 style="font-size:24px;letter-spacing:-.5px;margin:0 0 8px">Ofereceram-te a nuvifit Premium para sempre 🎁</h1>
-<p style="margin:0 0 20px;color:#6f6250;font-size:15px;line-height:1.5">Todos os treinos, receitas, plano semanal e lista de compras, sem pagar nada, para sempre.</p>
+<h1 style="font-size:24px;letter-spacing:-.5px;margin:0 0 8px">Ofereceram-te ${esc(what)} 🎁</h1>
+<p style="margin:0 0 20px;color:#6f6250;font-size:15px;line-height:1.5">Todos os treinos, receitas, plano semanal, lista de compras e histórico de refeições${months ? ", sem pagar nada." : ", sem pagar nada, para sempre."}</p>
 <div style="background:#33291a;color:#f7f1e7;border-radius:16px;padding:18px;text-align:center"><div style="font-size:12px;font-weight:700;letter-spacing:2px;color:#d8c29a">O TEU CÓDIGO</div><div style="font-size:22px;font-weight:800;letter-spacing:2px;margin-top:6px;font-family:Menlo,Consolas,monospace">${esc(code)}</div></div>
 <h2 style="font-size:16px;margin:24px 0 10px">Como usar</h2>
 <ol style="margin:0;padding-left:20px;font-size:15px;line-height:1.55;color:#33291a">${steps.map((s) => `<li style="margin-bottom:6px">${esc(s)}</li>`).join("")}</ol>
@@ -51,9 +52,9 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { /* vazio */ }
   const code = String(body.code || "").toUpperCase().trim();
   if (!/^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/.test(code)) return json(req, { error: "bad_code" }, 400);
-  const { data: g } = await db.from("gift_codes").select("code,recipient_email,lifetime,redeemed_by").eq("code", code).maybeSingle();
-  if (!g || !g.lifetime || !g.recipient_email) return json(req, { error: "not_found" }, 404);
-  const m = mail(code);
+  const { data: g } = await db.from("gift_codes").select("code,recipient_email,lifetime,months,redeemed_by").eq("code", code).maybeSingle();
+  if (!g || !g.recipient_email || (!g.lifetime && !g.months)) return json(req, { error: "not_found" }, 404);
+  const m = mail(code, g.lifetime ? null : Number(g.months));
   const host = Deno.env.get("SMTP_HOST"), user = Deno.env.get("SMTP_USER"), pass = Deno.env.get("SMTP_PASS");
   const key = Deno.env.get("RESEND_API_KEY");
   if (host && user && pass) {
