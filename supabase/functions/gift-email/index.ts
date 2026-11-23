@@ -17,7 +17,7 @@ function mail(code: string) {
   const steps = [
     "Abre www.nuvifit.app no telemóvel (no iPhone, usa o Safari).",
     "Para a teres como app: no iPhone toca em Partilhar → «Adicionar ao ecrã principal»; no Android, no menu ⋮ → «Instalar app».",
-    "Cria a tua conta ou entra com este email.",
+    "Cria a tua conta ou entra com este email (o código só funciona nesta conta).",
     "Vai a Perfil → Oferecer nuvifit → «Recebeste um código?».",
     "Escreve o código acima e toca em Ativar. Pronto: tens o Premium para sempre.",
   ];
