@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-4ENkpje2ZpQYeUylI2VmRh+gYEGcwQ28PA0+kNp+erg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-p0cMoX09eZa6wIBJa67HELhBmrSzhcD6ImiNR4SF/YE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1564,7 +1564,7 @@ async function sheetInvite(){
   if(!canInvite()){openSheet(`${sheetHead(en?"Invite friends":"Convida amigas")}<div class="stack" style="text-align:center">
    <span class="pill crownpill" style="align-self:center;padding:12px">${I(IC.crown,26,1.6)}</span>
    <h2 style="font-size:23px;font-weight:800;margin:4px 0">${en?"Invites unlock with your subscription":"Os convites desbloqueiam com a subscrição"}</h2>
-   <p class="muted" style="margin:0">${en?"Once you pay for Premium you can invite your friends. And you'll find out how your app can be unlocked forever!":"Quando pagares o Premium já vais poder convidar as tuas amigas. E vais saber como a tua aplicação pode ficar desbloqueada para sempre!"}</p>
+   <p class="muted" style="margin:0">${en?"Once you get Premium, you can invite your friends, and you both win. And you have the option of getting your app fully unlocked.":"Quando adquirires o Premium, ficas habilitada a poder convidar as tuas amigas, e ambas ficam a ganhar. E tens a opção da tua aplicação ficar totalmente desbloqueada."}</p>
    ${S.sub==="trial"?`<p class="small muted" style="margin:0">${en?"You're on the free trial: invites unlock on your first payment.":"Estás no teste grátis: os convites desbloqueiam no primeiro pagamento."}</p>`:`<button class="btn press" data-a="paywall">${en?"See Premium":"Ver o Premium"}</button>`}</div>`);return}
   if(!S.refCode){S.refCode=refCodeNew();save();schedulePush()}
   const link="https://www.nuvifit.app/?ref="+S.refCode,life=!!(S.addons&&S.addons.ref_lifetime);
