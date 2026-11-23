@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-OVuQWl4DBXqHpCp91p6a+QLYVOXLCiXIZ1kAIbMxZXw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-1qYQWsCo6tH2bhFNbZCswXpm3jJDrqxaFMZef4+bFpI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2664,7 +2664,7 @@ document.addEventListener("click",ev=>{
   const el=ev.target.closest("[data-a]");if(!el)return;const a=el.dataset.a;const [cmd,arg,arg2]=a.split(":");
   if(cmd==="regM"){const bd=regBounds();const c=Number.isInteger(S.regM)?S.regM:bd.max;S.regM=Math.max(bd.min,Math.min(bd.max,c+(+arg||0)));softRender();return}
   if(cmd==="goalShare"){goalShare();return}if(cmd==="goalSave"){goalSave();return}if(cmd==="goalClose"){goalClose();return}if(cmd==="histBuy"){toastMsg(S.lang==="en"?"Payments are not active yet":"Os pagamentos ainda não estão ativos");return}
-  if(cmd==="histOpen"){HIST_OPEN=new Set([iso(today)]);sheetHist();return}
+  if(cmd==="histOpen"){HIST_OPEN=new Set();sheetHist();return}
   if(cmd==="histP"){S.histP=arg;save();sheetHist();return}
   if(cmd==="histM"){S.histM=a.slice(6);save();sheetHist();return}
   if(cmd==="histTog"){const d=a.slice(8);HIST_OPEN.has(d)?HIST_OPEN.delete(d):HIST_OPEN.add(d);sheetHist(true);return}

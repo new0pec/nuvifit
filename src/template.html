@@ -2650,7 +2650,7 @@ document.addEventListener("click",ev=>{
   const el=ev.target.closest("[data-a]");if(!el)return;const a=el.dataset.a;const [cmd,arg,arg2]=a.split(":");
   if(cmd==="regM"){const bd=regBounds();const c=Number.isInteger(S.regM)?S.regM:bd.max;S.regM=Math.max(bd.min,Math.min(bd.max,c+(+arg||0)));softRender();return}
   if(cmd==="goalShare"){goalShare();return}if(cmd==="goalSave"){goalSave();return}if(cmd==="goalClose"){goalClose();return}if(cmd==="histBuy"){toastMsg(S.lang==="en"?"Payments are not active yet":"Os pagamentos ainda não estão ativos");return}
-  if(cmd==="histOpen"){HIST_OPEN=new Set([iso(today)]);sheetHist();return}
+  if(cmd==="histOpen"){HIST_OPEN=new Set();sheetHist();return}
   if(cmd==="histP"){S.histP=arg;save();sheetHist();return}
   if(cmd==="histM"){S.histM=a.slice(6);save();sheetHist();return}
   if(cmd==="histTog"){const d=a.slice(8);HIST_OPEN.has(d)?HIST_OPEN.delete(d):HIST_OPEN.add(d);sheetHist(true);return}
