@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-LHV/8SmFIYYpwa2npoGfhZmHzeZugpxZVpfEKLrzJ2Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-ALctt1dZjPbc8S6tBLRUEf7ZExEt/2SNQTt/HLGNWl0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1502,7 +1502,7 @@ function premiumCard(){
 }
 function shareCard(){
   return `<span class="eyebrow grouplabel">Partilhar</span><div class="glass" style="padding:2px 0">
-   <button class="listrow press" style="width:100%;text-align:left;gap:12px;justify-content:flex-start" data-a="invite"><span class="pill rose" style="padding:7px">${I(IC.heart,15,2.2)}</span><span style="flex:1"><b style="display:block">Convida amigas</b><span class="small muted">${canInvite()?"10 amigas a pagar = nuvifit para sempre":"Desbloqueia quando subscreves o Premium"}</span></span>${canInvite()?`<span class="chev">${I(IC.chev,16,2.2)}</span>`:`<span class="pill tiny">${I(IC.lock,11,2.4)}</span>`}</button>
+   <button class="listrow press" style="width:100%;text-align:left;gap:12px;justify-content:flex-start" data-a="invite"><span class="pill rose" style="padding:7px">${I(IC.heart,15,2.2)}</span><span style="flex:1"><b style="display:block">Convida amigas</b></span>${canInvite()?`<span class="chev">${I(IC.chev,16,2.2)}</span>`:`<span class="pill tiny">${I(IC.lock,11,2.4)}</span>`}</button>
    <button class="listrow press" style="width:100%;text-align:left;gap:12px;justify-content:flex-start" data-a="gift"><span class="pill acc" style="padding:7px">${I(IC.star,15,2.2)}</span><span style="flex:1"><b style="display:block">Oferecer nuvifit</b><span class="small muted">Cartão-presente de 3 meses ou 1 ano</span></span><span class="chev">${I(IC.chev,16,2.2)}</span></button>
   </div>`;
 }
