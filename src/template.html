@@ -695,6 +695,31 @@ html[data-pal="aveia"][data-mode="dark"] input::placeholder{color:rgba(251,247,2
 .inappn{position:absolute;left:10px;right:10px;top:calc(max(env(safe-area-inset-top),8px) + 6px);z-index:45;display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:22px;background:rgba(247,243,236,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 18px 40px -14px rgba(51,41,26,.45);transform:translateY(-140%);opacity:0;transition:transform .5s cubic-bezier(.3,1.25,.5,1),opacity .3s}
 .inappn.show{transform:none;opacity:1}
 .lock{background:rgba(247,243,236,.9)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+/* meta atingida */
+.gl{position:fixed;inset:0;z-index:300;background:var(--bg,#f3ede3);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 20px);opacity:0;transition:opacity .3s}
+.gl.show{opacity:1}
+.gl .cf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.gl .cf i{position:absolute;top:-24px;border-radius:2px;animation:glfall linear forwards}
+@keyframes glfall{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(var(--dx),110vh,0) rotate(var(--r))}}
+.gl .gtk{position:relative;width:min(322px,86vw);background:#33291a;border-radius:28px;box-shadow:0 30px 60px -20px rgba(40,25,10,.6);color:#f7f1e7;padding:26px;box-sizing:border-box;overflow:hidden;transform:scale(.7) translateY(40px);opacity:0;transition:transform .7s cubic-bezier(.2,1.5,.4,1) .15s,opacity .4s .15s;text-align:left}
+.gl.show .gtk{transform:none;opacity:1}
+.gtk .top{display:flex;justify-content:space-between;align-items:flex-start}
+.gtk .nvlogo{font-size:40px;margin:0}.gtk .nvlogo b{color:#f7f1e7!important}.gtk .nvlogo i{color:#d8c29a!important}.gtk .nvlogo em{background:#d8c29a!important}
+.gtk .bdg{padding:6px 10px;border-radius:999px;background:rgba(243,210,122,.18);color:#f3d27a;font-size:11px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.gtk .lb{font-size:13px;font-weight:700;letter-spacing:.1em;color:#d8c29a;margin-top:36px}
+.gtk .big{font-family:var(--display);font-size:clamp(64px,24vw,96px);font-weight:900;letter-spacing:-.05em;line-height:.95;white-space:nowrap}
+.gtk .big small{font-size:.36em;letter-spacing:-.02em}
+.gtk .cut{margin:24px -26px 0;border-top:2px dashed rgba(247,241,231,.25);position:relative}
+.gtk .cut::before,.gtk .cut::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg,#f3ede3)}
+.gtk .cut::before{left:-12px}.gtk .cut::after{right:-12px}
+.gtk .sts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:22px}
+.gtk .sts span{display:block;font-size:11px;color:#d8c29a;font-weight:700;letter-spacing:.04em}
+.gtk .sts b{font-size:21px;font-weight:800;font-family:var(--display);white-space:nowrap}
+.gtk .ft{margin-top:44px;display:flex;justify-content:space-between;font-size:12px;color:#d8c29a;font-weight:600}
+.gl h2{font-size:26px;letter-spacing:-.03em;text-align:center;position:relative}
+.gl .gbt{position:relative;width:100%;max-width:400px;display:flex;flex-direction:column;gap:10px}
+.gl .gbt .row2{display:flex;gap:10px}.gl .gbt .row2 .btn{flex:1}
+@media (prefers-reduced-motion:reduce){.gl .cf{display:none}.gl .gtk{transition:none;transform:none}}
 @media (prefers-reduced-motion:reduce){.tabin-r,.tabin-l,.tabpop svg,.segpop,.goalflash{animation:none}.aseg .segind{transition:none}}
 
 /* ecrãs pequenos (iPhone SE 1.ª geração, Android de 320–350 px) */
@@ -2347,6 +2372,42 @@ async function pushDisable(){const ep=S.push&&S.push.endpoint;S.push={on:false};
   try{const reg=await swReady();const sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}
   if(ep)pushCall({action:"unsubscribe",endpoint:ep}).catch(()=>{})}
 function pushSync(extra){if(S.push&&S.push.on&&S.push.endpoint)pushCall({action:"update",endpoint:S.push.endpoint,days:S.profile.days,lang:S.lang,lastWeighed:lastWeighed(),...(extra||{})}).catch(()=>{})}
+function goalInfo(){const t=+S.profile.target,real=S.weights.filter(w=>!w.ex);if(!real.length||!t)return null;const st=+(S.weights[0]?.kg??S.profile.weight),w=real[real.length-1].kg;if(Math.abs(st-t)<.25)return null;const lose=st>t,hit=lose?w<=t+.05:w>=t-.05;const d0=new Date((S.startDate||S.weights[0].date)+"T12:00"),d1=new Date(real[real.length-1].date+"T12:00");return {hit,t,w,st,lose,diff:Math.abs(w-st),weeks:Math.max(1,Math.round((d1-d0)/6048e5)),wk:Object.values(S.done).filter(v=>v!=="r").length,date:real[real.length-1].date}}
+function goalCheck(){const g=goalInfo();if(!g||!g.hit)return;const key=g.t+"|"+(g.lose?"-":"+");if(S.goalHit===key)return;S.goalHit=key;save();goalShow(g)}
+const goalN=v=>Math.abs(v-Math.round(v))<.05?String(Math.round(v)):kg(v);
+function goalDate(d){const x=new Date(d+"T12:00");return `${x.getDate()} ${MES[x.getMonth()]} ${x.getFullYear()}`}
+function goalShow(g){g=g||goalInfo();if(!g)return;const en=S.lang==="en";document.getElementById("goalLayer")?.remove();
+  const el=document.createElement("div");el.id="goalLayer";el.className="gl";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",en?"Goal reached":"Meta atingida");
+  const C=["#b8945f","#e2cfa8","#33291a","#d9776b","#8fb38a","#f3d27a"];let cf="";for(let i=0;i<150;i++){const w=6+Math.random()*5,h=Math.random()<.3?w:10+Math.random()*8;cf+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;background:${C[i%C.length]};${h===w?"border-radius:50%;":""}--dx:${(Math.random()*120-60).toFixed(0)}px;--r:${(Math.random()*900-450).toFixed(0)}deg;animation-duration:${(2.4+Math.random()*2.2).toFixed(2)}s;animation-delay:${(Math.random()*1.4).toFixed(2)}s"></i>`}
+  el.innerHTML=`<div class="cf">${cf}</div><h2>🎉 ${en?"You reached your goal!":"Atingiste a tua meta!"}</h2>
+  <div class="gtk"><div class="top"><div class="nvlogo" aria-label="nuvifit"><b>nuvi</b><i>fit<em></em></i></div><span class="bdg">🎉 ${en?"GOAL":"META"}</span></div>
+   <div class="lb">${en?"I REACHED":"CHEGUEI AOS"}</div><div class="big num">${goalN(g.t)}<small> kg</small></div><div class="cut"></div>
+   <div class="sts"><div><span>${g.lose?(en?"LOST":"PERDI"):(en?"GAINED":"GANHEI")}</span><b class="num">${kg(g.diff)} kg</b></div><div><span>${en?"WEEKS":"SEMANAS"}</span><b class="num">${g.weeks}</b></div><div><span>${en?"WORKOUTS":"TREINOS"}</span><b class="num">${g.wk}</b></div></div>
+   <div class="ft"><span>${goalDate(g.date)}</span><span>nuvifit.app</span></div></div>
+  <div class="gbt"><button class="btn press" data-a="goalShare">${I(IC.share,18,2.2)} ${en?"Share on social media":"Partilhar nas redes sociais"}</button><div class="row2"><button class="btn light press" data-a="goalSave">${en?"Save image":"Guardar imagem"}</button><button class="btn ghost press" data-a="goalClose">${en?"Close":"Fechar"}</button></div></div>`;
+  document.body.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("show")));
+  try{navigator.vibrate&&navigator.vibrate([30,60,30,60,120])}catch(e){}haptic()}
+function goalClose(){const el=document.getElementById("goalLayer");if(!el)return;el.classList.remove("show");setTimeout(()=>el.remove(),320)}
+function goalCanvas(){const g=goalInfo();if(!g)return null;const en=S.lang==="en",W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),F='-apple-system,BlinkMacSystemFont,"SF Pro Display","Manrope",system-ui,sans-serif';
+  x.fillStyle="#f3ede3";x.fillRect(0,0,W,H);
+  const C=["#b8945f","#e2cfa8","#33291a","#d9776b","#8fb38a","#f3d27a"];let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+  for(let i=0;i<110;i++){const px=rnd()*W,py=rnd()*H;x.save();x.translate(px,py);x.rotate(rnd()*6.3);x.fillStyle=C[i%6];if(rnd()<.3){x.beginPath();x.arc(0,0,9,0,7);x.fill()}else x.fillRect(-8,-13,16,26);x.restore()}
+  const cx=110,cy=95,cw=W-220,ch=H-190,r=64;x.save();x.shadowColor="rgba(40,25,10,.45)";x.shadowBlur=60;x.shadowOffsetY=24;x.fillStyle="#33291a";x.beginPath();x.roundRect(cx,cy,cw,ch,r);x.fill();x.restore();
+  const L=cx+72;x.textBaseline="alphabetic";
+  x.fillStyle="#f7f1e7";x.font=`800 112px ${F}`;x.letterSpacing="-5px";x.fillText("nuvi",L,cy+170);x.fillStyle="#d8c29a";x.font=`500 112px ${F}`;x.fillText("fit",L,cy+262);const fw=x.measureText("fit").width;x.beginPath();x.arc(L+fw+22,cy+248,13,0,7);x.fill();
+  x.letterSpacing="2px";x.font=`800 30px ${F}`;const bt="🎉 "+(en?"GOAL":"META"),bw=x.measureText(bt).width+48;x.fillStyle="rgba(243,210,122,.18)";x.beginPath();x.roundRect(cx+cw-72-bw,cy+80,bw,62,31);x.fill();x.fillStyle="#f3d27a";x.fillText(bt,cx+cw-72-bw+24,cy+122);
+  x.fillStyle="#d8c29a";x.font=`700 36px ${F}`;x.letterSpacing="4px";x.fillText(en?"I REACHED":"CHEGUEI AOS",L,cy+420);
+  x.fillStyle="#f7f1e7";x.letterSpacing="-14px";x.font=`900 300px ${F}`;const n=goalN(g.t);x.fillText(n,L-8,cy+680);const nw=x.measureText(n).width;x.letterSpacing="-2px";x.font=`800 100px ${F}`;x.fillText(" kg",L+nw-6,cy+680);
+  const dy=cy+780;x.setLineDash([16,14]);x.strokeStyle="rgba(247,241,231,.25)";x.lineWidth=4;x.beginPath();x.moveTo(cx,dy);x.lineTo(cx+cw,dy);x.stroke();x.setLineDash([]);x.fillStyle="#f3ede3";for(const k of [cx,cx+cw]){x.beginPath();x.arc(k,dy,34,0,7);x.fill()}
+  const col=(cw-144)/3,st=[[g.lose?(en?"LOST":"PERDI"):(en?"GAINED":"GANHEI"),kg(g.diff)+" kg"],[en?"WEEKS":"SEMANAS",String(g.weeks)],[en?"WORKOUTS":"TREINOS",String(g.wk)]];
+  st.forEach(([a,b],i)=>{const sx=L+i*col;x.fillStyle="#d8c29a";x.font=`700 30px ${F}`;x.letterSpacing="2px";x.fillText(a,sx,dy+110);x.fillStyle="#f7f1e7";x.font=`800 62px ${F}`;x.letterSpacing="-1px";x.fillText(b,sx,dy+185)});
+  x.fillStyle="#d8c29a";x.font=`600 32px ${F}`;x.letterSpacing="0px";x.fillText(goalDate(g.date),L,cy+ch-64);x.textAlign="right";x.fillText("nuvifit.app",cx+cw-72,cy+ch-64);x.textAlign="left";
+  return c}
+function goalBlob(){return new Promise(res=>{const c=goalCanvas();if(!c)return res(null);c.toBlob(b=>res(b),"image/png")})}
+async function goalSave(){const b=await goalBlob();if(!b)return;const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="nuvifit-meta.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);haptic();toastMsg(S.lang==="en"?"Image saved":"Imagem guardada")}
+async function goalShare(){const b=await goalBlob();if(!b)return;const en=S.lang==="en",f=new File([b],"nuvifit-meta.png",{type:"image/png"}),txt=en?"I reached my goal with nuvifit! 🎉 www.nuvifit.app":"Atingi a minha meta com a nuvifit! 🎉 www.nuvifit.app";
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
+  goalSave()}
 function toastMsg(t){let el=document.getElementById("toast");if(!el){el=document.createElement("div");el.id="toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=t;el.className="show";clearTimeout(toastMsg._t);toastMsg._t=setTimeout(()=>el.className="",3200)}
 function remindersCard(){
   const st=pushState(),on=st==="on",day=DIAL[midDay(S.profile.days)];
@@ -2456,7 +2517,8 @@ function closePlayer(){clearInterval(tick);document.getElementById("player").cla
 function readInputs(){document.querySelectorAll("[data-in]").forEach(inp=>{const v=parseFloat(inp.value.replace(",","."));if(!isNaN(v))S.profile[inp.dataset.in]=v});const n=document.querySelector("[data-name]");if(n)S.profile.name=n.value.trim().slice(0,30)}
 function clampProfile(){const p=S.profile;p.age=Math.round(Math.min(90,Math.max(14,p.age)));p.height=Math.round(Math.min(210,Math.max(130,p.height)));p.weight=Math.min(200,Math.max(35,p.weight));p.target=Math.round(Math.min(200,Math.max(35,p.target)))}
 document.addEventListener("click",ev=>{
-  const el=ev.target.closest("[data-a]");if(!el)return;const a=el.dataset.a;const [cmd,arg,arg2]=a.split(":");if(cmd==="histBuy"){toastMsg(S.lang==="en"?"Payments are not active yet":"Os pagamentos ainda não estão ativos");return}
+  const el=ev.target.closest("[data-a]");if(!el)return;const a=el.dataset.a;const [cmd,arg,arg2]=a.split(":");
+  if(cmd==="goalShare"){goalShare();return}if(cmd==="goalSave"){goalSave();return}if(cmd==="goalClose"){goalClose();return}if(cmd==="histBuy"){toastMsg(S.lang==="en"?"Payments are not active yet":"Os pagamentos ainda não estão ativos");return}
   if(cmd==="histOpen"){HIST_OPEN=new Set([iso(today)]);sheetHist();return}
   if(cmd==="histP"){S.histP=arg;save();sheetHist();return}
   if(cmd==="histM"){S.histM=a.slice(6);save();sheetHist();return}
@@ -2567,7 +2629,7 @@ document.addEventListener("click",ev=>{
    case "pushInstall":sheetInstall();return;
    case "wbump":{const i=document.getElementById("wIn");let v=parseFloat(i.value.replace(",","."))||curWeight();const dir=+a.slice(6);v=dir>0?Math.floor(v*2+1e-6)/2+.5:Math.ceil(v*2-1e-6)/2-.5;v=Math.max(35,Math.min(200,v));i.value=kg(v);haptic();return;}
    case "saveW":{const v=parseFloat(document.getElementById("wIn").value.replace(",","."));if(isNaN(v)||v<35||v>200)return;const nw=new Date();nw.setHours(12,0,0,0);const ws=iso(nw);const same=S.weights.find(x=>x.date===ws);
-     if(same){same.kg=+v.toFixed(1);same.ex=false}else{S.weights.push({date:ws,kg:+v.toFixed(1)});S.weights.sort((a,b)=>a.date<b.date?-1:1)}closeSheet();pushSync();break;}
+     if(same){same.kg=+v.toFixed(1);same.ex=false}else{S.weights.push({date:ws,kg:+v.toFixed(1)});S.weights.sort((a,b)=>a.date<b.date?-1:1)}closeSheet();pushSync();setTimeout(goalCheck,450);break;}
    case "clearEx":S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length)S.weights=[{date:iso(today),kg:S.profile.weight}];break;
    case "goal":{const ch=S.profile.goal!==arg;S.profile.goal=arg;save();softRender();if(ch){const c=document.querySelector('[data-seg="goal"]');c&&c.closest(".card")&&c.closest(".card").classList.add("goalflash");toastMsg(S.lang==="en"?"Workout plan and calories updated":"Plano de treino e calorias recalculados")}return}
    case "resetAsk":RESET_ERR="";sheetReset();return;
