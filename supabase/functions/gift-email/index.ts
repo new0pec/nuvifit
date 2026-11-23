@@ -18,7 +18,7 @@ function mail(code: string) {
     "Abre www.nuvifit.app no telemóvel (no iPhone, usa o Safari).",
     "Para a teres como app: no iPhone toca em Partilhar → «Adicionar ao ecrã principal»; no Android, no menu ⋮ → «Instalar app».",
     "Cria a tua conta ou entra com este email (o código só funciona nesta conta).",
-    "Vai a Perfil → Oferecer nuvifit → «Recebeste um código?».",
+    "Vai a Perfil e toca em «Tenho um código» (no cartão Versão gratuita).",
     "Escreve o código acima e toca em Ativar. Pronto: tens o Premium para sempre.",
   ];
   const text = `Olá!\n\nOfereceram-te a nuvifit Premium vitalícia: todos os treinos, receitas, plano semanal e lista de compras, para sempre.\n\nO teu código: ${code}\n\nComo usar:\n${steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\nO código só pode ser usado uma vez.\n\nBons treinos!\nnuvifit · www.nuvifit.app`;
