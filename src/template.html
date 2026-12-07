@@ -185,7 +185,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 .card{padding:16px}
 .hero{border-radius:28px;padding:20px;color:#fff;position:relative;overflow:hidden;box-shadow:0 20px 40px -18px rgba(240,80,110,.55)}
 .hero .fig-wrap{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:118px;height:118px;border-radius:22px;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 14px 28px -12px rgba(0,0,0,.45)}
-.hero .fig-wrap .gifbox{width:100%;height:100%;border-radius:0}
+.hero .fig-wrap .gifbox{display:block;width:100%;height:100%;border-radius:0}
 .hero > .stack{max-width:calc(100% - 132px)}
 .ob-demo{width:100%;max-width:260px;aspect-ratio:16/10;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px -16px rgba(0,0,0,.35)}
 .ob-demo .gifbox{width:100%;height:100%;border-radius:0}
@@ -680,6 +680,9 @@ html[data-pal="aveia"][data-mode="dark"] input::placeholder{color:rgba(251,247,2
 .flowc .tags{margin-top:3px}
 .flowc .fbadge{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.85);border:1px solid var(--stroke);color:var(--ink)}
 .flowc .fcorner{position:absolute;top:12px;right:12px}
+.flowc .fthumb.sm{width:58px;height:72px;border-radius:14px}
+.flowc:has(.fgo) .fbody{padding-right:52px}
+.flowc .fgo{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
 .fxbr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fxbr>span{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;font-size:13.5px;line-height:1.35}
 .fxbr .in{background:rgba(120,150,190,.14)}.fxbr .out{background:rgba(201,162,39,.14)}
@@ -1422,7 +1425,7 @@ const CAL_EN={MES:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","
 
 /* __DICT__ */
 const DICT={
-"Yoga e Pilates":"Yoga and Pilates","Todas":"All","Pilates":"Pilates","Yoga":"Yoga","Grátis":"Free","min":"min","s":"s","os dois lados":"both sides","Os dois lados":"Both sides","Segue a modelo ao teu ritmo. Toca num exercício para veres os passos, a respiração e os erros comuns.":"Follow the model at your own pace. Tap an exercise to see the steps, breathing and common mistakes.","Começar":"Start","Se sentires dor, para. Na gravidez, com tensão alta ou lesões, fala primeiro com o teu médico.":"If you feel pain, stop. If you're pregnant or have high blood pressure or an injury, talk to your doctor first.","Se sentires dor, para. Na gravidez, com tensão alta, glaucoma ou lesões, fala primeiro com o teu médico.":"If you feel pain, stop. If you're pregnant or have high blood pressure, glaucoma or an injury, talk to your doctor first.","Nível 1":"Level 1","Nível 2":"Level 2","Como fazer":"How to do it","Respiração":"Breathing","Inspira":"Breathe in","Expira":"Breathe out","Erros comuns":"Common mistakes","Mais fácil":"Easier","Mais difícil":"Harder","Inspira…":"Breathe in…","Expira…":"Breathe out…",
+"Para completar o dia":"To round off your day","Para descontrair depois do treino":"To unwind after your workout","Descanso ativo":"Active rest","Yoga e Pilates":"Yoga and Pilates","Todas":"All","Pilates":"Pilates","Yoga":"Yoga","Grátis":"Free","min":"min","s":"s","os dois lados":"both sides","Os dois lados":"Both sides","Segue a modelo ao teu ritmo. Toca num exercício para veres os passos, a respiração e os erros comuns.":"Follow the model at your own pace. Tap an exercise to see the steps, breathing and common mistakes.","Começar":"Start","Se sentires dor, para. Na gravidez, com tensão alta ou lesões, fala primeiro com o teu médico.":"If you feel pain, stop. If you're pregnant or have high blood pressure or an injury, talk to your doctor first.","Se sentires dor, para. Na gravidez, com tensão alta, glaucoma ou lesões, fala primeiro com o teu médico.":"If you feel pain, stop. If you're pregnant or have high blood pressure, glaucoma or an injury, talk to your doctor first.","Nível 1":"Level 1","Nível 2":"Level 2","Como fazer":"How to do it","Respiração":"Breathing","Inspira":"Breathe in","Expira":"Breathe out","Erros comuns":"Common mistakes","Mais fácil":"Easier","Mais difícil":"Harder","Inspira…":"Breathe in…","Expira…":"Breathe out…",
 
 "Apagar a conta":"Delete account","Vais apagar a tua conta e ":"You're about to delete your account and ","todos os dados guardados nela":"all the data saved in it",": perfil, pesos, treinos feitos, refeições, pratos e favoritos, em todos os dispositivos.":": profile, weights, completed workouts, meals, plates and favourites, on every device.","Esta ação não pode ser desfeita. A subscrição, se tiveres uma, é gerida à parte na loja onde a ativaste.":"This can't be undone. Any subscription is managed separately in the store where you started it.","Sim, apagar a conta":"Yes, delete my account","A apagar…":"Deleting…","Voltar":"Back","Vais apagar o teu plano, pesos, treinos, refeições, pratos e favoritos ":"You're about to delete your plan, weights, workouts, meals, plates and favourites ","deste telemóvel":"from this phone"," e voltar ao início.":" and start over.","Não tens conta, por isso estes dados não estão guardados em mais nenhum sítio. Esta ação não pode ser desfeita.":"You don't have an account, so this data isn't saved anywhere else. This can't be undone.","Sim, apagar tudo":"Yes, delete everything","Cancelar":"Cancel","Apagar dados":"Delete data","Escolhe o que queres apagar.":"Choose what to delete.","Apagar só deste telemóvel":"Delete from this phone only","Termina a sessão e limpa os dados aqui. Continuam na tua conta e voltam quando entrares outra vez.":"Signs you out and clears the data here. It stays in your account and comes back when you sign in again.","Apagar a conta e todos os dados":"Delete account and all data","Apaga a conta e tudo o que está guardado nela, em todos os dispositivos. Não pode ser desfeito.":"Deletes the account and everything saved in it, on every device. Can't be undone.","Não foi possível apagar a conta. Verifica a ligação à internet e tenta outra vez.":"Couldn't delete the account. Check your internet connection and try again.",
 "-12€":"-€12","Calorias":"Calories","Plano de treino e calorias recalculados":"Workout plan and calories updated","Registar peso":"Log weight","Agora não":"Not now",
@@ -1878,6 +1881,8 @@ function renderPaywall(modal){
 /* ---------- app tabs ---------- */
 function ring(frac,size=64,color="var(--accent)"){const r=26,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 64 64" style="width:${size}px;height:${size}px"><circle cx="32" cy="32" r="${r}" stroke="rgba(29,26,31,.08)"/><circle class="fg" cx="32" cy="32" r="${r}" stroke="${color}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-frac)}" transform="rotate(-90 32 32)"/></svg>`}
 function weekDone(){const ws=weekStart(today);return Object.keys(S.done).filter(d=>new Date(d+"T12:00")>=ws).length}
+function dayFlow(after){const ok=FLOWS.filter(f=>!flowLocked(f));if(after){const r=ok.find(f=>f.id==="y_relax");if(r)return r}const doy=Math.floor((today-new Date(today.getFullYear(),0,0))/864e5);return ok[doy%ok.length]}
+function flowMini(f,lbl){return `<button class="flowc glass press" data-a="flow:${f.id}">${fxImg(f.ex[f.ex.length>2?2:0],"fthumb sm")}<span class="fbody"><span class="tiny muted fey">${lbl}</span><b class="fname">${S.lang==="en"?f.en:f.n}</b><span class="small muted"><span>${f.c==="yoga"?"Yoga":"Pilates"}</span> · <span class="num">${flowMins(f)}</span> <span>min</span></span></span><span class="fgo" aria-hidden="true">${I(IC.play,13)}</span></button>`}
 function renderHoje(){
   const p=S.profile,pl=plan(),ti=todayPlanIdx(),g=GOALS[p.goal];
   const ws=weekStart(today);const sc=SCHED[p.days];
@@ -1889,9 +1894,12 @@ function renderHoje(){
       <span class="pill" style="background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.35);color:#fff;align-self:flex-start">Treino de hoje · Dia ${ti+1}</span>
       <h2>${day.name}</h2><div class="meta"><span class="row" style="gap:4px">${I(IC.clock,15,2.2)}${mins(p.minutes)}</span><span class="row" style="gap:4px">${I(IC.dumb,15,2.2)}${day.ex.length} exercícios</span></div>
       <button class="btn press" style="align-self:flex-start;margin-top:4px" data-a="day:${ti}">${doneToday?I(IC.check,16,2.6)+" Feito · repetir":I(IC.play,14)+" Começar"}</button></div></div>`;
+    const df=dayFlow(doneToday);heroHTML+=flowMini(df,doneToday?"Para descontrair depois do treino":"Para completar o dia");
   }else{
     const next=sc.find(d=>d>today.getDay())??sc[0];
-    heroHTML=`<div class="hero" style="background:var(--g-definir)"><div class="fig-wrap">${media("ponte")}</div><div class="stack" style="gap:10px;position:relative"><span class="pill" style="background:rgba(255,255,255,.25);border-color:transparent;color:#fff;align-self:flex-start">Descanso</span><h2>Dia de recuperar</h2><span style="font-weight:600;opacity:.95">Próximo treino: ${DIAL[next]}.</span></div></div>`;
+    const df=dayFlow(false);
+    heroHTML=`<div class="hero" style="background:var(--g-definir)"><div class="fig-wrap">${fxImg(df.ex[df.ex.length>2?2:0])}</div><div class="stack" style="gap:10px;position:relative"><span class="pill" style="background:rgba(255,255,255,.25);border-color:transparent;color:#fff;align-self:flex-start">Descanso ativo</span><h2>${S.lang==="en"?df.en:df.n}</h2><div class="meta"><span class="row" style="gap:4px">${I(IC.clock,15,2.2)}<span class="num">${flowMins(df)}</span> <span>min</span></span><span class="row" style="gap:4px"><span class="num">${df.ex.length}</span> <span>exercícios</span></span></div><span class="small" style="font-weight:600;opacity:.9">Próximo treino: ${DIAL[next]}.</span>
+      <button class="btn press" style="align-self:flex-start;margin-top:4px" data-a="fstart:${df.id}">${I(IC.play,14)} Começar</button></div></div>`;
   }
   const wd=weekDone(),w=curWeight(),first=S.weights[0]?.kg??w,diff=w-first,b=bmi(w),cat=bmiCat(b);
   const vis=visibleRecipes();const rec=vis.find(x=>x.r.goals[0]===p.goal)||vis.find(x=>x.r.goals.includes(p.goal))||vis[0];
