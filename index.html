@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-R2kOBr56eNvYMEjPz5hRkenhVzEYFslPHT5gS8vd514='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-ohqn4vezmIo1oqKundGmGKlfi4Xpvixrt5x+pFX991k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -682,6 +682,24 @@ html[data-pal="aveia"][data-mode="dark"] input::placeholder{color:rgba(251,247,2
 .sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
 .sw.on{background:#33291a}.sw.on i{transform:translateX(20px)}
 
+.flowc{display:flex;gap:14px;align-items:center;padding:10px;text-align:left;width:100%;position:relative}
+.flowc .fthumb{width:76px;height:96px;border-radius:16px;flex:none}
+.flowc .fbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding-right:44px}
+.flowc .fey{font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.flowc .fname{font-size:16.5px;line-height:1.25}
+.flowc .tags{margin-top:3px}
+.flowc .fbadge{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.85);border:1px solid var(--stroke);color:var(--ink)}
+.flowc .fcorner{position:absolute;top:12px;right:12px}
+.fxbr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fxbr>span{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;font-size:13.5px;line-height:1.35}
+.fxbr .in{background:rgba(120,150,190,.14)}.fxbr .out{background:rgba(201,162,39,.14)}
+.fxerr{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.fxlv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fxlv>span{display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:18px;font-size:13.5px;line-height:1.35}
+.brpill{display:flex;width:max-content;align-items:center;gap:8px;margin:6px 0 8px;padding:5px 12px 5px 7px;border-radius:99px;background:rgba(255,255,255,.78);border:1px solid var(--stroke);font-size:13.5px}
+.brpill i{width:16px;height:16px;border-radius:50%;background:var(--accent,#8f7d5e);opacity:.75;animation:brth 8s ease-in-out infinite}
+@keyframes brth{0%,100%{transform:scale(.55)}50%{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.brpill i{animation:none}}
 .vidbox{display:block;width:100%;aspect-ratio:9/16;max-height:62vh;border-radius:24px;background:#e9e2d6}
 .vidbox video{width:100%;height:100%;object-fit:cover;display:block}
 .exmedia>.gifbox.vidbox{aspect-ratio:9/16;max-width:260px;max-height:none;margin:0 auto}
@@ -920,6 +938,143 @@ const EX={
 };
 const MEDIA=(window.NUVIFIT_CFG?window.NUVIFIT_CFG.url+"/storage/v1/object/public/media/v1/":"");
 const VID=new Set(["agachamento", "afundo", "afundo_atras", "bulgaro", "sumo", "salto_agach", "ponte", "ponte_1perna", "coice", "lateral", "pm_romeno_h", "step_up", "gemeos", "monster_walk", "flexao", "abdominal", "superman", "prancha", "polichinelos", "escaladores", "elevacao", "remada", "flexao_incl", "remada_1braco", "press_ombros", "elev_frontal", "aberturas_inv", "band_pull", "curl_biceps", "curl_martelo", "dead_bug", "triceps_haltere", "fundos_cadeira", "prancha_lateral", "abd_bicicleta", "abd_invertido", "rotacao_russa", "flutter", "skipping", "calcanhares"]);
+/* ---------- yoga e Pilates: exercícios explicativos ---------- */
+const FX={
+ yoga_montanha:{c:"yoga",n:"Montanha",en:"Mountain",o:"Tadasana",l:1,z:["Postura","Pernas"],zEn:["Posture","Legs"],
+  s:["De pé, pés juntos ou à largura das ancas, peso igual nos dois pés.","Estica as pernas sem trancar os joelhos e alonga a coluna.","Ombros para trás e para baixo, braços ao lado do corpo, palmas para a frente."],
+  sEn:["Stand with feet together or hip-width apart, weight even on both feet.","Straighten your legs without locking the knees and lengthen your spine.","Shoulders back and down, arms by your sides, palms facing forward."],
+  b:["cresce pelo topo da cabeça","solta os ombros"],bEn:["grow through the crown of your head","relax your shoulders"],
+  e:["Peso todo nos calcanhares.","Barriga solta e costas arqueadas."],eEn:["All your weight on your heels.","Belly loose and lower back arched."],
+  f:"Encosta as costas a uma parede.",fEn:"Stand with your back against a wall.",d:"Fecha os olhos e mantém o equilíbrio.",dEn:"Close your eyes and keep your balance."},
+ yoga_cao:{c:"yoga",n:"Cão a olhar para baixo",en:"Downward dog",o:"Adho Mukha Svanasana",l:1,z:["Posterior da coxa","Gémeos","Ombros"],zEn:["Hamstrings","Calves","Shoulders"],
+  s:["Começa de gatas, mãos à largura dos ombros e joelhos à largura das ancas.","Encaixa os dedos dos pés e sobe a anca para trás e para cima, em V invertido.","Empurra o chão com as mãos e leva os calcanhares em direção ao chão, sem forçar."],
+  sEn:["Start on all fours, hands shoulder-width apart and knees hip-width apart.","Tuck your toes and lift your hips up and back into an inverted V.","Press the floor away and let your heels sink towards the floor, without forcing."],
+  b:["alonga a coluna","leva a anca mais para trás"],bEn:["lengthen your spine","send your hips further back"],
+  e:["Costas arredondadas: dobra os joelhos para manter a coluna longa.","Ombros colados às orelhas."],eEn:["Rounded back: bend your knees to keep the spine long.","Shoulders hunched up to your ears."],
+  f:"Joelhos dobrados e mãos num banco ou sofá.",fEn:"Knees bent and hands on a bench or sofa.",d:"Eleva uma perna de cada vez, alternando.",dEn:"Lift one leg at a time, alternating."},
+ yoga_crianca:{c:"yoga",n:"Postura da criança",en:"Child's pose",o:"Balasana",l:1,z:["Lombar","Ancas","Relaxar"],zEn:["Lower back","Hips","Relaxation"],
+  s:["Ajoelha-te e senta-te sobre os calcanhares, joelhos ligeiramente afastados.","Inclina o tronco para a frente e estica os braços no tapete.","Pousa a testa no tapete e deixa o peito descer entre as coxas."],
+  sEn:["Kneel and sit back on your heels, knees slightly apart.","Fold your torso forward and stretch your arms along the mat.","Rest your forehead on the mat and let your chest sink between your thighs."],
+  b:["sente as costas a abrir","solta o peso no tapete"],bEn:["feel your back expand","let your weight sink into the mat"],
+  e:["Forçar a anca até aos calcanhares.","Prender a respiração."],eEn:["Forcing your hips down to your heels.","Holding your breath."],
+  f:"Põe uma almofada entre as coxas e os calcanhares.",fEn:"Place a cushion between your thighs and heels.",d:"Leva as mãos para um lado e depois para o outro, para alongar a lateral.",dEn:"Walk your hands to one side and then the other to stretch your sides."},
+ yoga_cobra:{c:"yoga",n:"Cobra",en:"Cobra",o:"Bhujangasana",l:1,z:["Coluna","Peito","Lombar"],zEn:["Spine","Chest","Lower back"],
+  s:["Deita-te de barriga para baixo, mãos ao lado do peito e cotovelos junto ao corpo.","Empurra o chão e levanta a cabeça e o peito, com a anca no tapete.","Ombros longe das orelhas, cotovelos ligeiramente dobrados, olhar em frente."],
+  sEn:["Lie face down, hands beside your chest and elbows close to your body.","Press into the floor and lift your head and chest, hips staying on the mat.","Shoulders away from your ears, elbows slightly bent, gaze forward."],
+  b:["sobe o peito","desce devagar"],bEn:["lift your chest","lower slowly"],
+  e:["Esticar os braços por completo e apertar a lombar.","Atirar a cabeça para trás."],eEn:["Locking your arms straight and pinching the lower back.","Throwing your head back."],
+  f:"Apoia os antebraços no chão (esfinge).",fEn:"Rest on your forearms (sphinx).",d:"Levanta as mãos do chão por um instante.",dEn:"Lift your hands off the floor for a moment."},
+ yoga_arvore:{c:"yoga",n:"Árvore",en:"Tree",o:"Vrksasana",l:1,two:1,z:["Equilíbrio","Pernas","Ancas"],zEn:["Balance","Legs","Hips"],
+  s:["De pé, passa o peso para uma perna.","Apoia a planta do outro pé na barriga da perna ou na coxa, nunca no joelho.","Junta as mãos à frente do peito e, se te sentires estável, leva-as acima da cabeça. Depois troca de perna."],
+  sEn:["Standing, shift your weight onto one leg.","Place the sole of the other foot on your calf or thigh, never on the knee.","Bring your hands together at your chest and, if steady, raise them overhead. Then switch legs."],
+  b:["cresce para cima","fixa o olhar num ponto"],bEn:["grow taller","fix your gaze on one point"],
+  e:["Pé encostado ao joelho.","Anca a cair para o lado."],eEn:["Foot pressing on the knee.","Hip dropping out to the side."],
+  f:"Apoia os dedos do pé no chão, junto ao tornozelo.",fEn:"Keep your toes on the floor next to your ankle.",d:"Fecha os olhos por alguns segundos.",dEn:"Close your eyes for a few seconds."},
+ yoga_guerreiro1:{c:"yoga",n:"Guerreiro I",en:"Warrior I",o:"Virabhadrasana I",l:2,two:1,z:["Pernas","Glúteos","Ombros"],zEn:["Legs","Glutes","Shoulders"],
+  s:["De pé, dá um passo largo atrás e roda o pé de trás cerca de 45°.","Dobra o joelho da frente até ficar por cima do tornozelo; a perna de trás fica esticada.","Peito virado para a frente e braços esticados acima da cabeça. Depois troca de lado."],
+  sEn:["From standing, take a big step back and turn the back foot out about 45°.","Bend the front knee over the ankle; keep the back leg straight.","Chest facing forward and arms reaching overhead. Then switch sides."],
+  b:["sobe os braços","afunda a anca"],bEn:["reach your arms up","sink your hips"],
+  e:["Joelho da frente a passar a ponta do pé.","Lombar muito arqueada."],eEn:["Front knee going past the toes.","Lower back over-arched."],
+  f:"Passo mais curto e mãos na anca.",fEn:"Shorter stance and hands on hips.",d:"Desce mais a anca e segura mais tempo.",dEn:"Sink lower and hold for longer."},
+ yoga_guerreiro2:{c:"yoga",n:"Guerreiro II",en:"Warrior II",o:"Virabhadrasana II",l:2,two:1,z:["Pernas","Ancas","Braços"],zEn:["Legs","Hips","Arms"],
+  s:["Afasta bem as pernas, roda o pé da frente para fora e o de trás ligeiramente para dentro.","Dobra o joelho da frente por cima do tornozelo.","Abre os braços à altura dos ombros e olha por cima da mão da frente. Depois troca de lado."],
+  sEn:["Step your feet wide, turn the front foot out and the back foot slightly in.","Bend the front knee over the ankle.","Open your arms at shoulder height and look over your front hand. Then switch sides."],
+  b:["alonga os braços","afunda o joelho"],bEn:["reach through your arms","bend deeper into the knee"],
+  e:["Tronco inclinado para a frente.","Joelho da frente a cair para dentro."],eEn:["Torso leaning forward.","Front knee collapsing inwards."],
+  f:"Dobra menos o joelho da frente.",fEn:"Bend the front knee less.",d:"Desce até a coxa da frente ficar paralela ao chão.",dEn:"Lower until your front thigh is parallel to the floor."},
+ yoga_triangulo:{c:"yoga",n:"Triângulo",en:"Triangle",o:"Trikonasana",l:2,two:1,z:["Lateral do tronco","Posterior da coxa","Ancas"],zEn:["Side body","Hamstrings","Hips"],
+  s:["Pernas afastadas e esticadas, pé da frente rodado para fora, braços abertos.","Estende o tronco por cima da perna da frente e desce a mão até à canela.","Leva o outro braço ao teto e abre o peito. Depois troca de lado."],
+  sEn:["Legs wide and straight, front foot turned out, arms open.","Reach your torso over the front leg and lower your hand to your shin.","Raise the other arm to the ceiling and open your chest. Then switch sides."],
+  b:["alonga a lateral","abre o peito"],bEn:["lengthen your side","open your chest"],
+  e:["Dobrar o tronco para a frente em vez de para o lado.","Forçar a mão até ao chão."],eEn:["Folding forward instead of to the side.","Forcing your hand to the floor."],
+  f:"Apoia a mão num bloco ou numa cadeira.",fEn:"Rest your hand on a block or chair.",d:"Olha para a mão de cima.",dEn:"Look up at your top hand."},
+ yoga_cadeira:{c:"yoga",n:"Cadeira",en:"Chair",o:"Utkatasana",l:2,z:["Pernas","Glúteos","Core"],zEn:["Legs","Glutes","Core"],
+  s:["De pé, pés juntos.","Dobra os joelhos e leva a anca para trás, como se te fosses sentar.","Sobe os braços acima da cabeça, peso nos calcanhares e costas longas."],
+  sEn:["Stand with your feet together.","Bend your knees and push your hips back as if sitting down.","Raise your arms overhead, weight in your heels, back long."],
+  b:["sobe os braços","desce a anca"],bEn:["reach your arms up","lower your hips"],
+  e:["Joelhos à frente dos dedos dos pés.","Costas muito arqueadas."],eEn:["Knees in front of your toes.","Back over-arched."],
+  f:"Desce pouco e põe as mãos nas coxas.",fEn:"Lower only a little with hands on your thighs.",d:"Desce mais e fica em pontas dos pés.",dEn:"Sink lower and rise onto your toes."},
+ yoga_ponte:{c:"yoga",n:"Ponte",en:"Bridge",o:"Setu Bandha Sarvangasana",l:1,z:["Glúteos","Lombar","Peito"],zEn:["Glutes","Lower back","Chest"],
+  s:["Deitada de costas, joelhos dobrados e pés no chão à largura das ancas.","Empurra com os pés e eleva a anca até joelhos, anca e ombros ficarem em linha.","Mantém os glúteos firmes e desce devagar no fim."],
+  sEn:["Lie on your back, knees bent and feet hip-width apart on the floor.","Press through your feet and lift your hips until knees, hips and shoulders line up.","Keep your glutes firm and lower slowly at the end."],
+  b:["sobe a anca","desce vértebra a vértebra"],bEn:["lift your hips","lower one vertebra at a time"],
+  e:["Joelhos a abrir para fora.","Peso no pescoço."],eEn:["Knees falling outwards.","Weight on your neck."],
+  f:"Sobe só um pouco e segura menos tempo.",fEn:"Lift only a little and hold for less time.",d:"Entrelaça as mãos por baixo do corpo.",dEn:"Clasp your hands underneath your body."},
+ pil_cem:{c:"pil",n:"O Cem",en:"The Hundred",o:"The Hundred",l:2,z:["Core","Respiração"],zEn:["Core","Breathing"],
+  s:["Deitada de costas, leva as pernas a 90°, joelhos dobrados.","Estica os braços ao lado do corpo, a pairar sobre o tapete.","Bate os braços para cima e para baixo em movimentos pequenos: 5 batidas a inspirar e 5 a expirar."],
+  sEn:["Lie on your back with your legs lifted to 90°, knees bent.","Reach your arms long by your sides, hovering above the mat.","Pump your arms up and down in small beats: 5 beats breathing in and 5 breathing out."],
+  b:["5 batidas","5 batidas"],bEn:["5 beats","5 beats"],
+  e:["Lombar a sair do tapete.","Braços a bater com os ombros tensos."],eEn:["Lower back lifting off the mat.","Pumping with tense shoulders."],
+  f:"Cabeça pousada e pés no chão.",fEn:"Head down and feet on the floor.",d:"Levanta a cabeça e os ombros e estica as pernas a 45°.",dEn:"Lift your head and shoulders and straighten your legs to 45°."},
+ pil_rollup:{c:"pil",n:"Rolamento para cima",en:"Roll up",o:"Roll Up",l:2,z:["Core","Coluna"],zEn:["Core","Spine"],
+  s:["Deitada de costas, pernas esticadas e braços acima da cabeça.","Leva os braços ao teto e enrola a coluna até ficares sentada, inclinada sobre as pernas.","Desenrola devagar até voltares a deitar-te."],
+  sEn:["Lie on your back, legs straight and arms overhead.","Bring your arms to the ceiling and roll up through your spine until seated, reaching over your legs.","Roll back down slowly to lying."],
+  b:["prepara","enrola a coluna"],bEn:["prepare","roll through your spine"],
+  e:["Subir de uma vez, com balanço.","Levantar os pés do chão."],eEn:["Jerking up with momentum.","Lifting your feet off the floor."],
+  f:"Dobra os joelhos e ajuda com as mãos atrás das coxas.",fEn:"Bend your knees and help with your hands behind your thighs.",d:"Faz o movimento mais lento, com os braços sempre esticados.",dEn:"Move more slowly with your arms always straight."},
+ pil_uma_perna:{c:"pil",n:"Alongamento de uma perna",en:"Single leg stretch",o:"Single Leg Stretch",l:1,two:1,z:["Core","Ancas"],zEn:["Core","Hips"],
+  s:["Deitada de costas, cabeça e omoplatas levantadas, os dois joelhos ao peito.","Estica uma perna a 45° e puxa o outro joelho ao peito: mão do mesmo lado no tornozelo, a outra no joelho.","Troca de perna e de mãos com ritmo, com a lombar sempre no tapete."],
+  sEn:["Lie on your back, head and shoulder blades lifted, both knees to your chest.","Extend one leg to 45° and pull the other knee in: same-side hand on the ankle, the other on the knee.","Switch legs and hands with rhythm, keeping your lower back on the mat."],
+  b:["começa a troca","estica a perna"],bEn:["start the switch","extend the leg"],
+  e:["Perna esticada demasiado baixa e lombar a arquear.","Puxar o pescoço."],eEn:["Extended leg too low and lower back arching.","Straining your neck."],
+  f:"Cabeça pousada no tapete e perna esticada mais alta.",fEn:"Head on the mat and the extended leg higher.",d:"Baixa a perna esticada sem a lombar sair do tapete.",dEn:"Lower the extended leg without your lower back lifting."},
+ pil_circulos:{c:"pil",n:"Círculos com uma perna",en:"Single leg circles",o:"Leg Circles",l:1,two:1,z:["Ancas","Core"],zEn:["Hips","Core"],
+  s:["Deitada de costas, braços ao lado do corpo, uma perna esticada para o teto.","Desenha círculos pequenos com a perna, a cruzar o corpo e a voltar ao topo.","A anca não se mexe. Faz nos dois sentidos e depois troca de perna."],
+  sEn:["Lie on your back, arms by your sides, one leg pointing to the ceiling.","Draw small circles with the leg, crossing your body and returning to the top.","Keep your hips still. Circle both ways, then switch legs."],
+  b:["cruza o corpo","volta ao topo"],bEn:["cross your body","return to the top"],
+  e:["Círculos grandes demais e a anca a rodar.","Ombros a sair do tapete."],eEn:["Circles too big, hips rolling.","Shoulders lifting off the mat."],
+  f:"Dobra a perna que está no chão.",fEn:"Bend the leg on the floor.",d:"Faz círculos maiores, sem mexer a anca.",dEn:"Make bigger circles without moving your hips."},
+ pil_bola:{c:"pil",n:"Rolar como uma bola",en:"Rolling like a ball",o:"Rolling Like a Ball",l:2,z:["Core","Coluna","Equilíbrio"],zEn:["Core","Spine","Balance"],
+  s:["Sentada, joelhos ao peito e mãos nas canelas, pés levantados.","Arredonda as costas e rola para trás até às omoplatas.","Rola para a frente e para em equilíbrio, sem pousar os pés."],
+  sEn:["Seated, knees to your chest and hands on your shins, feet lifted.","Round your back and roll back to your shoulder blades.","Roll forward and balance without touching your feet down."],
+  b:["rola para trás","volta ao equilíbrio"],bEn:["roll back","return to balance"],
+  e:["Rolar até ao pescoço.","Abrir a forma de bola a meio."],eEn:["Rolling onto your neck.","Opening out of the ball shape mid-roll."],
+  f:"Mantém o equilíbrio sem rolar.",fEn:"Hold the balance without rolling.",d:"Aproxima mais os calcanhares dos glúteos.",dEn:"Draw your heels closer to your glutes."},
+ pil_ponte_ombros:{c:"pil",n:"Ponte de ombros",en:"Shoulder bridge",o:"Shoulder Bridge",l:2,two:1,z:["Glúteos","Posterior da coxa","Core"],zEn:["Glutes","Hamstrings","Core"],
+  s:["Deitada de costas, joelhos dobrados e pés no chão.","Eleva a anca em ponte.","Estica uma perna para o teto e desce-a e sobe-a com a anca firme. Depois troca de perna."],
+  sEn:["Lie on your back, knees bent and feet on the floor.","Lift your hips into a bridge.","Extend one leg to the ceiling, lower and lift it with your hips steady. Then switch legs."],
+  b:["sobe a perna","desce a perna"],bEn:["lift the leg","lower the leg"],
+  e:["Anca a descer quando a perna se mexe.","Peso no pescoço."],eEn:["Hips dropping as the leg moves.","Weight on your neck."],
+  f:"Faz a ponte com os dois pés no chão.",fEn:"Do the bridge with both feet down.",d:"Fletes o pé quando a perna desce.",dEn:"Flex your foot as the leg lowers."},
+ pil_natacao:{c:"pil",n:"Natação",en:"Swimming",o:"Swimming",l:2,z:["Costas","Glúteos","Ombros"],zEn:["Back","Glutes","Shoulders"],
+  s:["Deitada de barriga para baixo, braços esticados à frente e pernas atrás.","Levanta ligeiramente os braços, o peito e as pernas, olhar para o chão.","Bate braço e perna contrários, em movimentos pequenos e rápidos."],
+  sEn:["Lie face down, arms reaching forward and legs back.","Lift your arms, chest and legs slightly, gaze down.","Flutter opposite arm and leg in small, quick movements."],
+  b:["5 batidas","5 batidas"],bEn:["5 beats","5 beats"],
+  e:["Levantar demasiado a cabeça.","Dobrar os joelhos."],eEn:["Lifting your head too high.","Bending your knees."],
+  f:"Levanta só um braço e a perna contrária, devagar.",fEn:"Lift just one arm and the opposite leg, slowly.",d:"Acelera o ritmo sem perder a forma.",dEn:"Speed up without losing form."},
+ pil_prancha:{c:"pil",n:"Prancha",en:"Plank",o:"Plank",l:1,z:["Core","Ombros"],zEn:["Core","Shoulders"],
+  s:["Começa de gatas, mãos debaixo dos ombros.","Estica uma perna e depois a outra até ficares em prancha.","Corpo em linha reta da cabeça aos calcanhares, abdómen firme."],
+  sEn:["Start on all fours, hands under your shoulders.","Step one leg back and then the other into a plank.","Body in a straight line from head to heels, abs firm."],
+  b:["mantém","firma o abdómen"],bEn:["hold","brace your abs"],
+  e:["Anca a descer.","Ombros à frente das mãos."],eEn:["Hips sagging.","Shoulders ahead of your hands."],
+  f:"Apoia os joelhos no chão.",fEn:"Rest your knees on the floor.",d:"Levanta um pé de cada vez.",dEn:"Lift one foot at a time."},
+ pil_pontape:{c:"pil",n:"Pontapé lateral",en:"Side kick",o:"Side Kick",l:1,two:1,z:["Glúteos","Ancas","Core"],zEn:["Glutes","Hips","Core"],
+  s:["Deitada de lado, cabeça apoiada na mão, pernas esticadas um pouco à frente do corpo.","Levanta a perna de cima à altura da anca.","Leva-a à frente com o pé fletido e atrás com o pé esticado. Depois troca de lado."],
+  sEn:["Lie on your side, head on your hand, legs straight slightly in front of your body.","Lift the top leg to hip height.","Swing it forward with a flexed foot and back with a pointed foot. Then switch sides."],
+  b:["perna à frente","perna atrás"],bEn:["leg forward","leg back"],
+  e:["Tronco a balançar com a perna.","Perna demasiado alta."],eEn:["Torso rocking with the leg.","Leg too high."],
+  f:"Dobra a perna de baixo.",fEn:"Bend the bottom leg.",d:"Duas batidas à frente antes de levar a perna atrás.",dEn:"Two pulses forward before taking the leg back."},
+ pil_serra:{c:"pil",n:"Serra",en:"Saw",o:"Saw",l:1,z:["Coluna","Posterior da coxa","Rotação"],zEn:["Spine","Hamstrings","Rotation"],
+  s:["Sentada, pernas esticadas e afastadas, braços abertos à altura dos ombros.","Roda o tronco para um lado e leva a mão contrária em direção ao pé.","Volta ao centro e repete para o outro lado."],
+  sEn:["Sit with legs straight and wide, arms open at shoulder height.","Twist to one side and reach your opposite hand towards your foot.","Return to centre and repeat on the other side."],
+  b:["cresce e roda","serra em direção ao pé"],bEn:["sit tall and twist","saw towards your foot"],
+  e:["Costas arredondadas antes de rodar.","Anca a sair do tapete."],eEn:["Rounding your back before twisting.","Hips lifting off the mat."],
+  f:"Senta-te numa almofada e dobra os joelhos.",fEn:"Sit on a cushion and bend your knees.",d:"Vai mais longe com a mão, sem levantar a anca.",dEn:"Reach further without lifting your hips."}
+};
+const FLOWS=[
+ {id:"y_manha",c:"yoga",n:"Yoga para começar o dia",en:"Yoga to start the day",free:1,z:["Coluna","Ombros"],zEn:["Spine","Shoulders"],ex:["yoga_montanha","yoga_cao","yoga_cobra","yoga_crianca","yoga_guerreiro2","yoga_montanha"]},
+ {id:"y_forca",c:"yoga",n:"Yoga para força e equilíbrio",en:"Yoga for strength and balance",z:["Pernas","Equilíbrio"],zEn:["Legs","Balance"],ex:["yoga_montanha","yoga_cadeira","yoga_guerreiro1","yoga_guerreiro2","yoga_triangulo","yoga_arvore","yoga_crianca"]},
+ {id:"y_relax",c:"yoga",n:"Yoga para relaxar",en:"Yoga to unwind",z:["Relaxar","Lombar"],zEn:["Relaxation","Lower back"],ex:["yoga_crianca","yoga_cobra","yoga_cao","yoga_ponte","yoga_crianca"]},
+ {id:"p_core",c:"pil",n:"Pilates para o core",en:"Pilates for your core",free:1,z:["Core","Postura"],zEn:["Core","Posture"],ex:["pil_cem","pil_rollup","pil_uma_perna","pil_bola","pil_prancha","pil_natacao"]},
+ {id:"p_total",c:"pil",n:"Pilates para o corpo todo",en:"Full-body Pilates",z:["Glúteos","Core"],zEn:["Glutes","Core"],ex:["pil_rollup","pil_circulos","pil_ponte_ombros","pil_pontape","pil_serra","pil_natacao","pil_prancha"]}
+];
+const FX_HOLD=40,FX_HOLD2=60,FX_GAP=8;
+let FXF="todas";
+function fxT(o,k){return S.lang==="en"&&o[k+"En"]!=null?o[k+"En"]:o[k]}
+function fxName(id){const x=FX[id];return S.lang==="en"?x.en:x.n}
+function fxSecs(id){return FX[id].two?FX_HOLD2:FX_HOLD}
+function flowMins(f){const s=f.ex.reduce((a,id)=>a+fxSecs(id),0)+FX_GAP*(f.ex.length-1);return Math.max(1,Math.round(s/60))}
+function flowLocked(f){return !premium()&&!f.free}
 function media(id,cls=""){if(VID.has(id)){if(cls)return `<span class="gifbox photo ${cls}"><img src="${MEDIA}exv/${id}.jpg" alt="Demonstração: ${EX[id].name}" loading="lazy"></span>`;return `<span class="gifbox vidbox"><video src="${MEDIA}exv/${id}.mp4" poster="${MEDIA}exv/${id}.jpg" autoplay muted loop playsinline preload="auto" aria-label="Demonstração em vídeo: ${EX[id].name}"></video></span>`}if(EX[id]&&EX[id].photo)return `<span class="gifbox photo ${cls}"><img class="p0" src="${MEDIA}ex/${id}-0.webp" alt="Demonstração: ${EX[id].name}" loading="lazy"><img class="p1" src="${MEDIA}ex/${id}-1.webp" alt="" aria-hidden="true" loading="lazy"></span>`;return ""}
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let playerPaused=false;
@@ -1281,6 +1436,8 @@ const CAL_EN={MES:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","
 
 /* __DICT__ */
 const DICT={
+"Yoga e Pilates":"Yoga and Pilates","Todas":"All","Pilates":"Pilates","Yoga":"Yoga","Grátis":"Free","min":"min","s":"s","os dois lados":"both sides","Os dois lados":"Both sides","Segue a modelo ao teu ritmo. Toca num exercício para veres os passos, a respiração e os erros comuns.":"Follow the model at your own pace. Tap an exercise to see the steps, breathing and common mistakes.","Começar":"Start","Se sentires dor, para. Na gravidez, com tensão alta ou lesões, fala primeiro com o teu médico.":"If you feel pain, stop. If you're pregnant or have high blood pressure or an injury, talk to your doctor first.","Se sentires dor, para. Na gravidez, com tensão alta, glaucoma ou lesões, fala primeiro com o teu médico.":"If you feel pain, stop. If you're pregnant or have high blood pressure, glaucoma or an injury, talk to your doctor first.","Nível 1":"Level 1","Nível 2":"Level 2","Como fazer":"How to do it","Respiração":"Breathing","Inspira":"Breathe in","Expira":"Breathe out","Erros comuns":"Common mistakes","Mais fácil":"Easier","Mais difícil":"Harder","Inspira…":"Breathe in…","Expira…":"Breathe out…",
+
 "Apagar a conta":"Delete account","Vais apagar a tua conta e ":"You're about to delete your account and ","todos os dados guardados nela":"all the data saved in it",": perfil, pesos, treinos feitos, refeições, pratos e favoritos, em todos os dispositivos.":": profile, weights, completed workouts, meals, plates and favourites, on every device.","Esta ação não pode ser desfeita. A subscrição, se tiveres uma, é gerida à parte na loja onde a ativaste.":"This can't be undone. Any subscription is managed separately in the store where you started it.","Sim, apagar a conta":"Yes, delete my account","A apagar…":"Deleting…","Voltar":"Back","Vais apagar o teu plano, pesos, treinos, refeições, pratos e favoritos ":"You're about to delete your plan, weights, workouts, meals, plates and favourites ","deste telemóvel":"from this phone"," e voltar ao início.":" and start over.","Não tens conta, por isso estes dados não estão guardados em mais nenhum sítio. Esta ação não pode ser desfeita.":"You don't have an account, so this data isn't saved anywhere else. This can't be undone.","Sim, apagar tudo":"Yes, delete everything","Cancelar":"Cancel","Apagar dados":"Delete data","Escolhe o que queres apagar.":"Choose what to delete.","Apagar só deste telemóvel":"Delete from this phone only","Termina a sessão e limpa os dados aqui. Continuam na tua conta e voltam quando entrares outra vez.":"Signs you out and clears the data here. It stays in your account and comes back when you sign in again.","Apagar a conta e todos os dados":"Delete account and all data","Apaga a conta e tudo o que está guardado nela, em todos os dispositivos. Não pode ser desfeito.":"Deletes the account and everything saved in it, on every device. Can't be undone.","Não foi possível apagar a conta. Verifica a ligação à internet e tenta outra vez.":"Couldn't delete the account. Check your internet connection and try again.",
 "-12€":"-€12","Calorias":"Calories","Plano de treino e calorias recalculados":"Workout plan and calories updated","Registar peso":"Log weight","Agora não":"Not now",
 "Exercícios":"Exercises","Os meus exercícios":"My exercises","Toca no coração dos exercícios de que mais gostas: entram nos teus treinos no lugar de outros do mesmo grupo muscular.":"Tap the heart on the exercises you like most: they replace others for the same muscle group in your workouts.","Usar os meus favoritos nos treinos":"Use my favourites in workouts","favorito":"favourite","favoritos":"favourites","exercícios":"exercises","exercícios para casa e ginásio":"exercises for home and gym","Escolhe os exercícios de que mais gostas e eles passam a fazer parte dos teus treinos.":"Pick the exercises you like most and they become part of your workouts.","Ver todos e gerir favoritos":"See all and manage favourites","Escolher favoritos":"Choose favourites","Nos meus favoritos":"In my favourites","Adicionar aos favoritos":"Add to favourites","Remover dos favoritos":"Remove from favourites","Ginásio":"Gym","Em casa":"At home","No ginásio":"At the gym","Pernas e glúteos":"Legs and glutes","Parte superior":"Upper body","Core":"Core","Cardio":"Cardio","Todos":"All",
@@ -1351,7 +1508,7 @@ const PATTERNS=[
 [/^(\d+) × (\d+) rep\.$/,"$1 × $2 reps"],[/^(\d+) × (\d+) rep\. · descanso (\d+) s$/,"$1 × $2 reps · rest $3 s"],[/^(\d+) × (\d+) s · descanso (\d+) s$/,"$1 × $2 s · rest $3 s"],
 [/^59,99 € por ano · 7 dias grátis$/,"€59.99 per year · 7-day free trial"],
 [/^Termina a (.+) · plano anual$/,"Ends $1 · yearly plan"],[/^Termina a (.+) · plano mensal$/,"Ends $1 · monthly plan"],
-[/^Exercício (\d+) de (\d+) · série (\d+) de (\d+)$/,"Exercise $1 of $2 · set $3 of $4"],
+[/^Exercício (\d+) de (\d+) · série (\d+) de (\d+)$/,"Exercise $1 of $2 · set $3 of $4"],[/^Exercício (\d+) de (\d+) · os dois lados$/,"Exercise $1 of $2 · both sides"],[/^Exercício (\d+) de (\d+)$/,"Exercise $1 of $2"],
 [/^(.+) · (\d+) exercícios\. Mais um passo para o teu objetivo\.$/,(m,a,b)=>`${DICT[a]||a} · ${b} exercises. One step closer to your goal.`],
 [/^Demonstração animada: (.+)$/,"Animated demo: $1"],[/^Subscrever por (.+) no 1\.º mês$/,"Subscribe for $1 the first month"],[/^(.+) no 1\.º mês, depois (.+)\/mês$/,"$1 the first month, then $2/month"],[/^Conta (Apple|Google|Email)$/,"$1 account"],[/^(\d+) anos$/,"$1 yrs"],[/^Guardadas na tua conta desde (.+)\. Toca numa opção para a alterar\.$/,"Saved to your account since $1. Tap an option to change it."],[/^Conta criada! Enviámos um email para (.+)\. Abre o link para confirmar e depois entra com o teu email\.$/,"Account created! We sent an email to $1. Open the link to confirm, then sign in with your email."],[/^Primeiro registo: (.+)$/,"First entry: $1"],[/^Primeiro registo a (.+)\. Regista o peso todas as semanas para veres aqui a tua evolução\.$/,"First entry on $1. Log your weight every week to see your progress here."],[/^([+-]?[\d.]+) kg em (\d+) (dia|dias|semana|semanas)$/,(m,a,b,c)=>`${a} kg in ${b} ${{dia:"day",dias:"days",semana:"week",semanas:"weeks"}[c]}`],[/^Tema: (.+)$/,(m,a)=>"Theme: "+(DICT[a]||a)],
 [/^Objetivo ([\d.]+)$/,"Goal $1"],[/^Objetivo: (.+)$/,"Goal: $1"],
@@ -1804,6 +1961,7 @@ function renderTreinos(){
    <div class="row between sechead"><h2 class="title2 sec">Rotina de chão 20 × 3</h2><span class="pill acc">${I(IC.clock,12,2.2)} 15 min</span></div>
    <div class="glass" style="padding:4px">${ROUTINE.ex.map(e=>`<button class="zone press" data-a="ex:${e.id}"><span class="zl">${e.zone}</span><span class="gifbox"><video class="rv" src="${MEDIA}exv/${e.id}.mp4" poster="${MEDIA}exv/${e.id}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demonstração em vídeo: ${EX[e.id].name}"></video><span class="zn">${EX[e.id].name}</span><span class="rx">20 x 3</span></span></button>`).join("")}</div>
    <button class="btn press" data-a="start:r">${I(IC.play,15)} Começar rotina de chão</button>
+   ${fxSec()}
    <h2 class="title2 sec sechead">O teu plano semanal</h2>
    <div class="stack" style="gap:var(--gap-list)">${pl.map((d,i)=>{const locked=!premium()&&i>0;return `<button class="dayc glass press" data-a="${locked?"paywall":"day:"+i}"><span class="n" style="background:${g.grad}">${i+1}</span><span style="flex:1;min-width:0"><span class="tiny muted" style="font-weight:700">${DIAL[sc[i]].toUpperCase()}</span><b style="display:block;font-size:16.5px">${d.name}</b><span class="small muted">${d.ex.length} exercícios · ${mins(p.minutes)}</span></span>${locked?`<span class="crown" aria-label="Premium">${I(IC.crown,18,1.6)}</span>`:`<span class="chev">${I(IC.chev,18,2.2)}</span>`}</button>`}).join("")}</div>
    <h2 class="title2 sec sechead">Exercícios</h2>
@@ -2522,7 +2680,7 @@ async function saveProfile(){
 }
 async function logMeal(id,d,add){if(!BACKEND||!uid)return;try{if(add)await sb.from("meal_logs").upsert({user_id:uid,log_date:d,recipe_id:id},{onConflict:"user_id,log_date,recipe_id"});else await sb.from("meal_logs").delete().eq("user_id",uid).eq("log_date",d).eq("recipe_id",id)}catch(e){}}
 async function logPlate(p,d,add){if(!BACKEND||!uid)return;try{if(add)await sb.from("plate_logs").upsert({user_id:uid,id:p.id,log_date:d,meal:p.meal,name:p.name,kcal:p.k,protein:p.p,carbs:p.c,fat:p.f,items:p.items},{onConflict:"user_id,id"});else await sb.from("plate_logs").delete().eq("user_id",uid).eq("id",p.id)}catch(e){}}
-async function logWorkout(day){if(!BACKEND||!uid)return;try{await sb.from("workout_sessions").insert({user_id:uid,session_date:iso(today),plan_day:day==="r"?null:day,routine:day==="r"?"floor":"plan"})}catch(e){}}
+async function logWorkout(day){if(!BACKEND||!uid)return;try{await sb.from("workout_sessions").insert({user_id:uid,session_date:iso(today),plan_day:Number.isInteger(day)?day:null,routine:day==="r"?"floor":day==="f:yoga"?"yoga":day==="f:pil"?"pilates":"plan"})}catch(e){}}
 /* ---------- tema ---------- */
 const mqDark=matchMedia("(prefers-color-scheme: dark)");
 function applyTheme(){S.theme="light";const eff="light";const h=document.documentElement;h.dataset.mode=eff;h.dataset.bg="sunset";h.dataset.dbg="brasa";h.dataset.border="5";h.dataset.pal="aveia";const ct=S.ctheme&&S.ctheme!=="aveia"&&CTHEMES.some(t=>t[0]===S.ctheme)?S.ctheme:"";if(ct)h.dataset.theme=ct;else h.removeAttribute("data-theme");const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=ct?(CTHEMES.find(t=>t[0]===ct)||[])[2]||"#f7f3ec":"#f7f3ec"}
@@ -2655,6 +2813,41 @@ function sheetRecipe(id,date){
    <div class="glass card"><b>${N.ver?"Ingredientes da receita original":"Ingredientes · 1 porção"}</b><div style="margin-top:6px">${a.ing.map(x=>`<button class="ing" data-a="ing"><span class="cb">${I(IC.check,13,3)}</span><span>${x}</span></button>`).join("")}</div></div>
    <div class="glass card"><b>Preparação</b><ol class="steps" style="margin-top:8px">${a.steps.map(s=>`<li>${s}</li>`).join("")}</ol></div>${hasAlg?`<div class="warn">${I(IC.lock,16,2.2)}<span>Tens alergias registadas: confirma sempre os rótulos dos produtos, porque alguns podem conter vestígios. Em caso de alergia grave, segue as indicações do teu médico.</span></div>`:""}</div>`);
 }
+function fxImg(id,cls){return `<span class="gifbox photo ${cls||""}"><img src="${MEDIA}exv/${id}.jpg" alt="" aria-hidden="true" loading="lazy"></span>`}
+function fxSec(){
+  const l=FLOWS.filter(f=>FXF==="todas"||f.c===FXF);
+  return `<div class="row between sechead"><h2 class="title2 sec">Yoga e Pilates</h2></div>
+   <div class="chips chiprow">${[["todas","Todas"],["yoga","Yoga"],["pil","Pilates"]].map(([k,t])=>`<button class="chip press ${FXF===k?"sel":""}" style="white-space:nowrap" data-a="fxf:${k}" aria-pressed="${FXF===k}">${t}</button>`).join("")}</div>
+   <div class="stack" style="gap:var(--gap-list)">${l.map(f=>{const lk=flowLocked(f);return `<button class="flowc glass press" data-a="flow:${f.id}">${fxImg(f.ex[f.ex.length>2?2:0],"fthumb")}<span class="fbody"><span class="tiny muted fey"><span>${f.c==="yoga"?"Yoga":"Pilates"}</span> · <span class="num">${flowMins(f)}</span> <span>min</span></span><b class="fname">${S.lang==="en"?f.en:f.n}</b><span class="tags">${fxT(f,"z").map(z=>`<span>${z}</span>`).join("")}</span></span>${lk?`<span class="crown fcorner" aria-label="Premium">${I(IC.crown,16,1.6)}</span>`:f.free?`<span class="fbadge">Grátis</span>`:""}</button>`}).join("")}</div>`;
+}
+function sheetFlow(id){
+  const f=FLOWS.find(x=>x.id===id);if(!f)return;const lk=flowLocked(f);
+  openSheet(`${sheetHead(S.lang==="en"?f.en:f.n)}<div class="stack">
+   <div class="row" style="gap:8px;flex-wrap:wrap"><span class="pill acc">${f.c==="yoga"?"Yoga":"Pilates"}</span><span class="pill">${I(IC.clock,13,2.2)} <span class="num">${flowMins(f)}</span> <span>min</span></span><span class="pill"><span class="num">${f.ex.length}</span> <span>exercícios</span></span></div>
+   <p class="small muted" style="margin:0 2px">Segue a modelo ao teu ritmo. Toca num exercício para veres os passos, a respiração e os erros comuns.</p>
+   <div class="glass" style="padding:4px">${f.ex.map(x=>`<button class="exrow press" data-a="fx:${x}">${fxImg(x,"thumb")}<span style="flex:1;min-width:0"><b style="display:block">${fxName(x)}</b><span class="small muted"><span class="num">${fxSecs(x)}</span> <span>s</span>${FX[x].two?` · <span>os dois lados</span>`:""}</span></span><span class="chev">${I(IC.chev,16,2.2)}</span></button>`).join("")}</div>
+   <button class="btn press" data-a="${lk?"paywall":"fstart:"+f.id}">${lk?I(IC.crown,16,1.6)+" <span>Disponível no Premium</span>":I(IC.play,15)+" <span>Começar</span>"}</button>
+   <p class="tiny muted" style="margin:0 2px">Se sentires dor, para. Na gravidez, com tensão alta ou lesões, fala primeiro com o teu médico.</p></div>`);
+}
+function sheetFx(id){
+  const x=FX[id];if(!x)return;
+  openSheet(`${sheetHead(fxName(id))}<div class="stack"><span class="exmedia fxvid"><span class="gifbox vidbox"><video src="${MEDIA}exv/${id}.mp4" poster="${MEDIA}exv/${id}.jpg" autoplay muted loop playsinline preload="auto" aria-label="Demonstração em vídeo: ${esc(fxName(id))}"></video></span></span>
+   <div class="row" style="gap:8px;flex-wrap:wrap"><span class="pill">${x.o}</span><span class="pill">${I(IC.clock,13,2.2)} <span class="num">${fxSecs(id)}</span> <span>s</span></span><span class="pill">${x.l===1?"Nível 1":"Nível 2"}</span>${x.two?`<span class="pill acc">Os dois lados</span>`:""}</div>
+   <div class="tags lg">${fxT(x,"z").map(z=>`<span>${z}</span>`).join("")}</div>
+   <div class="glass card"><b>Como fazer</b><ol class="steps" style="margin-top:8px">${fxT(x,"s").map(s=>`<li>${s}</li>`).join("")}</ol></div>
+   <div class="glass card stack" style="gap:10px"><b>Respiração</b><div class="fxbr"><span class="in"><b>Inspira</b><span>${fxT(x,"b")[0]}</span></span><span class="out"><b>Expira</b><span>${fxT(x,"b")[1]}</span></span></div></div>
+   <div class="glass card"><b>Erros comuns</b><ul class="fxerr">${fxT(x,"e").map(s=>`<li>${s}</li>`).join("")}</ul></div>
+   <div class="fxlv"><span class="glass"><b>Mais fácil</b><span>${fxT(x,"f")}</span></span><span class="glass"><b>Mais difícil</b><span>${fxT(x,"d")}</span></span></div>
+   <div class="warn">${I(IC.lock,16,2.2)}<span>Se sentires dor, para. Na gravidez, com tensão alta, glaucoma ou lesões, fala primeiro com o teu médico.</span></div></div>`);
+}
+function startFlow(id){
+  const f=FLOWS.find(x=>x.id===id);if(!f)return;if(flowLocked(f)){openSheet(sheetHead("")+renderPaywall(true));return}
+  const d={name:S.lang==="en"?f.en:f.n,flow:f.c,ex:f.ex.map(x=>({id:x,sets:1,secs:fxSecs(x),rest:FX_GAP}))};
+  const steps=[];d.ex.forEach((e,ei)=>{steps.push({kind:"work",e,ei,s:1});if(ei<d.ex.length-1)steps.push({kind:"rest",secs:e.rest,next:d.ex[ei+1]})});
+  PL={day:"f:"+f.c,d,steps,k:0,left:0};playerPaused=false;logEv("workout_start",{name:String(f.n).slice(0,60)});closeSheet();setStep(0);document.getElementById("player").classList.add("open");
+}
+function exNm(id){return EX[id]?EX[id].name:FX[id]?fxName(id):""}
+function brText(){if(!PL)return "";const st=PL.steps[PL.k];if(!st||st.kind!=="work"||!FX[st.e.id])return "";const el=st.e.secs-PL.left;const ex=Math.floor(el/4)%2;return S.lang==="en"?(ex?"Breathe out…":"Breathe in…"):(ex?"Expira…":"Inspira…")}
 function sheetEx(id){
   const e=EX[id];
   openSheet(`${sheetHead(e.name)}<div class="stack"><span class="exmedia">${media(id)}</span><div class="row" style="gap:8px;flex-wrap:wrap"><span class="pill acc">${e.muscles}</span>${e.place==="gin"?'<span class="pill">Ginásio</span>':'<span class="pill">Em casa</span>'}</div>
@@ -2685,31 +2878,31 @@ function startWorkout(i){
 }
 function setStep(k){
   PL.k=k;const st=PL.steps[k];PL.left=st.kind==="rest"?st.secs:(st.e.secs||0);renderPlayer();
-  clearInterval(tick);if(PL.left)tick=setInterval(()=>{if(playerPaused)return;PL.left--;if(PL.left<=0){clearInterval(tick);nextStep();}else{const el=document.getElementById("tLeft");if(el)el.textContent=PL.left}},1000);
+  clearInterval(tick);if(PL.left)tick=setInterval(()=>{if(playerPaused)return;PL.left--;if(PL.left<=0){clearInterval(tick);nextStep();}else{const el=document.getElementById("tLeft");if(el)el.textContent=PL.left;const br=document.getElementById("brTxt");if(br)br.textContent=brText()}},1000);
 }
 function nextStep(){if(PL.k<PL.steps.length-1)setStep(PL.k+1);else finishWorkout()}
 function renderPlayer(){
   const el=document.getElementById("player"),st=PL.steps[PL.k];const nEx=PL.d.ex.length;
-  el.classList.toggle("restbg",st.kind==="rest");el.classList.toggle("vidmode",st.kind==="work"&&VID.has(st.e.id));
+  el.classList.toggle("restbg",st.kind==="rest");el.classList.toggle("vidmode",st.kind==="work"&&(VID.has(st.e.id)||!!FX[st.e.id]));
   const top=`<div class="top-safe" style="padding-top:max(env(safe-area-inset-top),56px)"><div class="row between"><button class="xbtn press" data-a="quit" aria-label="Sair do treino">${I(IC.x,16,2.4)}</button><b class="ptitle">${PL.d.name}</b><span class="small muted num pcount">${PL.k+1}/${PL.steps.length}</span></div><div class="pbar">${PL.d.ex.map((_,i)=>`<i class="${i<(st.kind==="work"?st.ei:(PL.steps[PL.k-1]?.ei??0))+ (st.kind==="rest"?1:0)?"on":""}"></i>`).join("")}</div></div>`;
   if(st.kind==="rest"){
-    el.innerHTML=`${top}<div class="stagefig enter" style="text-align:center"><div><span class="eyebrow" style="color:#1f8a3e">Descanso</span><div class="timer num" id="tLeft">${PL.left}</div><span class="muted">segundos</span><div class="glass card row" style="margin-top:22px;gap:12px;text-align:left">${media(st.next.id,"thumb")}<div><span class="tiny muted" style="font-weight:700">A SEGUIR</span><b style="display:block">${EX[st.next.id].name}</b><span class="small muted num">${rxText(st.next)}</span></div></div></div></div>
+    el.innerHTML=`${top}<div class="stagefig enter" style="text-align:center"><div><span class="eyebrow" style="color:#1f8a3e">Descanso</span><div class="timer num" id="tLeft">${PL.left}</div><span class="muted">segundos</span><div class="glass card row" style="margin-top:22px;gap:12px;text-align:left">${FX[st.next.id]?fxImg(st.next.id,"thumb"):media(st.next.id,"thumb")}<div><span class="tiny muted" style="font-weight:700">A SEGUIR</span><b style="display:block">${exNm(st.next.id)}</b><span class="small muted num">${FX[st.next.id]?st.next.secs+" s"+(FX[st.next.id].two?" · ":""):rxText(st.next)}</span>${FX[st.next.id]&&FX[st.next.id].two?`<span class="small muted">os dois lados</span>`:""}</div></div></div></div>
      <div class="ctrl" style="justify-content:center"><button class="btn light press" style="width:auto;padding:0 20px" data-a="addrest">+10 s</button><button class="btn press" style="width:auto;padding:0 26px" data-a="pnext">Saltar descanso</button></div>`;
   }else{
-    const e=st.e,ex=EX[e.id];
-    const vm=VID.has(e.id);
+    const e=st.e,fx=FX[e.id],ex=EX[e.id]||{name:fxName(e.id),cues:["",fx?fxT(fx,"s")[1]:""]};
+    const vm=VID.has(e.id)||!!fx;
     el.innerHTML=`${vm?`<div class="pvid"><video src="${MEDIA}exv/${e.id}.mp4" poster="${MEDIA}exv/${e.id}.jpg" ${playerPaused?"":"autoplay"} muted loop playsinline preload="auto" aria-label="Demonstração em vídeo: ${ex.name}"></video></div>`:""}${top}<div class="stagefig">${vm?"":media(e.id)}</div>
-     <div class="stack enter ${vm?"vpanel":""}" style="gap:12px"><div>${vm?`<span class="ptname">${PL.d.name}</span>`:""}<span class="eyebrow">Exercício ${st.ei+1} de ${nEx} · série ${st.s} de ${e.sets}</span><h1 style="font-size:30px;font-weight:800">${ex.name}</h1><span class="muted">${ex.cues[1]}</span></div>
+     <div class="stack enter ${vm?"vpanel":""}" style="gap:12px"><div>${vm?`<span class="ptname">${PL.d.name}</span>`:""}<span class="eyebrow">${fx?`Exercício ${st.ei+1} de ${nEx}${fx.two?" · os dois lados":""}`:`Exercício ${st.ei+1} de ${nEx} · série ${st.s} de ${e.sets}`}</span><h1 style="font-size:30px;font-weight:800">${ex.name}</h1>${fx?`<span class="brpill" aria-live="off"><i></i><b id="brTxt">${brText()}</b></span>`:""}<span class="muted">${ex.cues[1]}</span></div>
      <div class="row between"><div>${e.secs?`<span class="timer num" id="tLeft">${PL.left}</span><span class="muted"> s</span>`:`<span class="timer num">${e.reps}</span><span class="muted"> repetições</span>`}</div>
       <div class="ctrl"><button class="cbtn press" data-a="pprev" aria-label="Anterior">${I(IC.prev,18,2.2)}</button>${e.secs?`<button class="cbtn press" data-a="ppause" aria-label="${playerPaused?"Retomar":"Pausar"}" style="background:var(--ink);color:var(--bg)">${I(playerPaused?IC.play:IC.pause,20,2.6)}</button>`:""}<button class="cbtn press" data-a="pnext" aria-label="Seguinte" style="${e.secs?"":"background:var(--accent);color:var(--on-accent,#fff);width:auto;padding:0 20px;border-radius:28px;font-weight:700;display:inline-flex;gap:6px;white-space:nowrap"}">${e.secs?I(IC.next,18,2.2):"Feito "+I(IC.check,18,2.8)}</button></div></div></div>`;
   }
 }
 function finishWorkout(){
-  clearInterval(tick);if(PL.day!=="r")S.done[iso(today)]=PL.day;logWorkout(PL.day);logEv("workout_done",{name:String(PL.d.name||"").slice(0,60)});save();
+  clearInterval(tick);if(Number.isInteger(PL.day))S.done[iso(today)]=PL.day;logWorkout(PL.day);logEv("workout_done",{name:String(PL.d.name||"").slice(0,60)});save();
   const el=document.getElementById("player");el.classList.remove("restbg");
   const cols=["#ff6f91","#37b85a","#ffb36b","#7cc8ff","#ffd84d"];
   el.innerHTML=`<div class="confetti">${Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.6}s;animation-duration:${2+Math.random()*1.4}s"></i>`).join("")}</div>
-   <div class="stagefig enter" style="text-align:center"><div class="stack" style="align-items:center"><div class="done-demo">${media("polichinelos")}</div><h1 style="font-size:32px;font-weight:800">Treino concluído!</h1><p class="muted" style="margin:0;max-width:28ch">${PL.d.name} · ${PL.d.ex.length} exercícios. Mais um passo para o teu objetivo.</p>
+   <div class="stagefig enter" style="text-align:center"><div class="stack" style="align-items:center"><div class="done-demo">${PL.d.flow?fxImg(PL.d.ex[PL.d.ex.length-1].id):media("polichinelos")}</div><h1 style="font-size:32px;font-weight:800">Treino concluído!</h1><p class="muted" style="margin:0;max-width:28ch">${PL.d.name} · ${PL.d.ex.length} exercícios. Mais um passo para o teu objetivo.</p>
    <div class="glass card row" style="gap:14px;margin-top:8px">${ring(Math.min(1,weekDone()/S.profile.days),56)}<div style="text-align:left"><b class="num">${weekDone()} de ${S.profile.days}</b><div class="small muted">treinos esta semana</div></div></div></div></div>
    <button class="btn press" data-a="closePlayer">Fechar</button>`;
 }
@@ -2802,6 +2995,10 @@ document.addEventListener("click",ev=>{
    case "codeOpen":CODE_OPEN=!CODE_OPEN;softRender();if(CODE_OPEN)setTimeout(()=>document.getElementById("giftIn2")?.focus(),60);return;
    case "paywall":openSheet(sheetHead("")+renderPaywall(true));return;
    case "exlib":sheetExLib();return;
+   case "fxf":FXF=["todas","yoga","pil"].includes(arg)?arg:"todas";haptic();softRender();return;
+   case "flow":sheetFlow(arg);return;
+   case "fx":sheetFx(arg);return;
+   case "fstart":startFlow(arg);return;
    case "exs":sheetEx(arg);return;
    case "exf":EXF[arg]=arg2;sheetExLib();return;
    case "fav":case "favS":{const l=S.favEx||(S.favEx=[]),k=l.indexOf(arg);if(k<0)l.push(arg);else l.splice(k,1);save();haptic();if(cmd==="favS")sheetEx(arg);else{const b=el;b.classList.toggle("on",k<0);b.setAttribute("aria-pressed",String(k<0));const sc=document.getElementById("sheetBody").scrollTop;sheetExLib();document.getElementById("sheetBody").scrollTop=sc}softRender();return}
