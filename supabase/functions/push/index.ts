@@ -140,16 +140,28 @@ Deno.serve(async (req) => {
         await vapid();
         const { data: rows, error } = await db.from("push_subscriptions").select("*");
         if (error) throw error;
-        let sent = 0;
-        for (const r of rows || []) {
+
+        const due = (rows || []).filter((r) => {
           const t = localParts(r.tz);
-          if (t.wd !== midDay(r.days) || t.hour < SEND_HOUR || r.last_sent === t.date) continue;
-          if (r.last_weighed && r.last_weighed >= t.weekStart) continue; // já registou esta semana
-          const res = await send(r, TEXT[r.lang as "pt" | "en"] || TEXT.pt, "nuvifit-weigh");
-          if (res !== "gone") await db.from("push_subscriptions").update({ last_sent: t.date }).eq("endpoint", r.endpoint);
-          if (res === "sent") sent++;
+          if (t.wd !== midDay(r.days) || t.hour < SEND_HOUR || r.last_sent === t.date) return false;
+          if (r.last_weighed && r.last_weighed >= t.weekStart) return false; // já registou esta semana
+          return true;
+        });
+
+        let sent = 0;
+        const BATCH = 20;
+        for (let i = 0; i < due.length; i += BATCH) {
+          const chunk = due.slice(i, i + BATCH);
+          await Promise.allSettled(chunk.map(async (r) => {
+            const t = localParts(r.tz);
+            const res = await send(r, TEXT[r.lang as "pt" | "en"] || TEXT.pt, "nuvifit-weigh");
+            if (res === "sent") {
+              sent++;
+              await db.from("push_subscriptions").update({ last_sent: t.date }).eq("endpoint", r.endpoint);
+            }
+          }));
         }
-        return json(req, { checked: rows?.length || 0, sent });
+        return json(req, { checked: rows?.length || 0, due: due.length, sent });
       }
     }
     return json(req, { error: "action" }, 400);

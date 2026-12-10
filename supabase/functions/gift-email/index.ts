@@ -55,6 +55,7 @@ Deno.serve(async (req) => {
   if (!/^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/.test(code)) return json(req, { error: "bad_code" }, 400);
   const { data: g } = await db.from("gift_codes").select("code,recipient_email,lifetime,months,redeemed_by").eq("code", code).maybeSingle();
   if (!g || !g.recipient_email || (!g.lifetime && !g.months)) return json(req, { error: "not_found" }, 404);
+  if (g.redeemed_by) return json(req, { error: "already_redeemed" }, 409);
   const m = mail(code, g.lifetime ? null : Number(g.months));
   const host = Deno.env.get("SMTP_HOST"), user = Deno.env.get("SMTP_USER"), pass = Deno.env.get("SMTP_PASS");
   const key = Deno.env.get("RESEND_API_KEY");
