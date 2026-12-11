@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-qIN9oR4ERThuSVroJTEP+6h+3/9kMqOnUJePF9UsLAI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WPkj0Syr8WyDKkBrvgr1C3hGFybnEvjkYX98KkGOleg=' 'sha256-w+H+wUeLccdbObT5GKLTn8iBhLBL4YfRFBScT1QRQKE=' 'sha256-X6VylLgq0G8l60gCIZJFUsjvfcQ7qDdIz8m3YPNX+mU=' 'sha256-+xVKbjsjZFsOj9wNSb0dvylVMsb4eMLagVEh6JG29dU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://ruacruhgxshtmwnobqbq.supabase.co; media-src 'self' blob: https://ruacruhgxshtmwnobqbq.supabase.co; connect-src 'self' https://ruacruhgxshtmwnobqbq.supabase.co wss://ruacruhgxshtmwnobqbq.supabase.co https://o4512585590702080.ingest.de.sentry.io; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -859,6 +859,8 @@ html[data-theme] .btn.dark:not(.lt){background:var(--ink)}
   </div>
 </div>
 
+<script src="/vendor/sentry-11.27.0/bundle.tracing.min.js"></script>
+<script>(function(){if(!window.Sentry)return;var h=location.hostname;Sentry.init({dsn:"https://767ed989d715fbad17d09983076b4855@o4512585590702080.ingest.de.sentry.io/4512585613181008",release:"nuvifit@d3dd2d66060e",environment:/(^|\.)nuvifit\.app$/.test(h)?"production":(h==="localhost"||h==="127.0.0.1")?"local":"preview",sendDefaultPii:false,integrations:[Sentry.browserTracingIntegration()],tracesSampleRate:0.2,tracePropagationTargets:[]})})()</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>window.NUVIFIT_CFG={url:"https://ruacruhgxshtmwnobqbq.supabase.co",key:"sb_publishable_GtwR4cXP0Zx3TTrZndQ-mg_Ieg1rxAH"};</script>
@@ -1558,7 +1560,7 @@ function cleanState(){
   S.done=ob(S.done);for(const d in S.done){const v=S.done[d];if(!D.test(d)||!(v==="r"||Number.isInteger(v)))delete S.done[d]}
   if(S.favEx!==undefined)S.favEx=Array.isArray(S.favEx)?S.favEx.filter(x=>typeof x==="string"&&EX[x]):[];
 }
-function migrate(){try{cleanState()}catch(e){console.error(e)}if(!S.eaten)S.eaten={};{const lim=new Date(today);lim.setDate(lim.getDate()-400);for(const d in S.eaten)if(new Date(d+"T12:00")<lim)delete S.eaten[d];for(const d in (S.plates||{}))if(new Date(d+"T12:00")<lim)delete S.plates[d];const l2=new Date(today);l2.setDate(l2.getDate()-60);for(const d in (S.recDay||{}))if(new Date(d+"T12:00")<l2)delete S.recDay[d]}if(!S.plates)S.plates={};if(S.weights&&S.weights.some(w=>w.ex)){S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length&&S.screen==="app")seedWeights()}if(S.screen==="app"&&!S.weights.length)seedWeights();if(!S.startDate&&S.weights.length)S.startDate=S.weights[0].date;if(S.sub==="trial"&&!S.trialEnd)S.trialEnd=iso(addDays(new Date(),7));try{subActive()}catch(e){}}
+function migrate(){try{cleanState()}catch(e){console.error(e);try{window.Sentry&&Sentry.captureException(e)}catch(_){}}if(!S.eaten)S.eaten={};{const lim=new Date(today);lim.setDate(lim.getDate()-400);for(const d in S.eaten)if(new Date(d+"T12:00")<lim)delete S.eaten[d];for(const d in (S.plates||{}))if(new Date(d+"T12:00")<lim)delete S.plates[d];const l2=new Date(today);l2.setDate(l2.getDate()-60);for(const d in (S.recDay||{}))if(new Date(d+"T12:00")<l2)delete S.recDay[d]}if(!S.plates)S.plates={};if(S.weights&&S.weights.some(w=>w.ex)){S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length&&S.screen==="app")seedWeights()}if(S.screen==="app"&&!S.weights.length)seedWeights();if(!S.startDate&&S.weights.length)S.startDate=S.weights[0].date;if(S.sub==="trial"&&!S.trialEnd)S.trialEnd=iso(addDays(new Date(),7));try{subActive()}catch(e){}}
 function save(local){try{localStorage.setItem("nuvifit",JSON.stringify(S));localStorage.removeItem("brisa-fit")}catch(e){}if(!local)schedulePush()}
 
 /* ---------- helpers ---------- */
@@ -2401,13 +2403,14 @@ let HAS_REMOTE=false;
 async function onSession(session){
   if(!session){uid=null;return}
   uid=session.user.id;
+  try{window.Sentry&&Sentry.setUser({id:uid})}catch(e){}
   S.account={method:"Email",email:session.user.email,since:(session.user.created_at||"").slice(0,10)||iso(today)};
   await pullAll();
   logOpen();try{const {data}=await sb.rpc("is_admin");const v=data===true;if(v!==!!IS_ADMIN){IS_ADMIN=v;if(S.tab==="perfil")softRender()}}catch(e){}
 }
 if(BACKEND){
   sb.auth.getSession().then(({data})=>{if(data.session)onSession(data.session)});
-  sb.auth.onAuthStateChange((ev,session)=>{if(ev==="SIGNED_IN"&&session&&session.user.id!==uid&&!AUTH.verifying)onSession(session);if(ev==="SIGNED_OUT"){uid=null}});
+  sb.auth.onAuthStateChange((ev,session)=>{if(ev==="SIGNED_IN"&&session&&session.user.id!==uid&&!AUTH.verifying)onSession(session);if(ev==="SIGNED_OUT"){uid=null;try{window.Sentry&&Sentry.setUser(null)}catch(e){}}});
 }
 function otpCells(v,focus){v=String(v||"").replace(/\D/g,"").slice(0,6);const a=Math.min(v.length,5);return `<div class="otpcells" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<span class="oc${v[i]?" f":""}${focus&&i===a&&!(v.length===6)?" on":""}${focus&&v.length===6&&i===5?" on":""}">${v[i]?v[i]:(focus&&i===a?'<i class="ocur"></i>':"")}</span>`).join("")}</div>`}
 function otpSync(el){const v=el.value.replace(/\D/g,"").slice(0,6);if(el.value!==v)el.value=v;AUTH.code=v;const box=el.parentElement.querySelector(".otpcells");if(box)box.outerHTML=otpCells(v,document.activeElement===el)}

@@ -9,6 +9,23 @@ SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
 
 SB = "https://ruacruhgxshtmwnobqbq.supabase.co"
+
+# Sentry (monitorização de erros). O DSN é público por natureza: só permite enviar eventos.
+SENTRY_DSN = "https://767ed989d715fbad17d09983076b4855@o4512585590702080.ingest.de.sentry.io/4512585613181008"
+SENTRY_INGEST = "https://o4512585590702080.ingest.de.sentry.io"
+SENTRY_SDK = "/vendor/sentry-11.27.0/bundle.tracing.min.js"
+SENTRY_INIT = (
+    "(function(){if(!window.Sentry)return;var h=location.hostname;Sentry.init({"
+    f'dsn:"{SENTRY_DSN}",'
+    'release:"nuvifit@__SENTRY_RELEASE__",'
+    'environment:/(^|\\.)nuvifit\\.app$/.test(h)?"production":(h==="localhost"||h==="127.0.0.1")?"local":"preview",'
+    "sendDefaultPii:false,"
+    "integrations:[Sentry.browserTracingIntegration()],"
+    "tracesSampleRate:0.2,"
+    # Sem cabeçalhos de tracing para o Supabase: o CORS de lá é restrito e os pedidos falhariam.
+    "tracePropagationTargets:[]"
+    "})})()"
+)
 MEDIA_BASE = f"{SB}/storage/v1/object/public/media/v1/"
 
 ALL_IMGS = [
@@ -32,6 +49,8 @@ LOCAL_IMG = {
 }
 
 CFG = (
+    f'<script src="{SENTRY_SDK}"></script>\n'
+    f"<script>{SENTRY_INIT}</script>\n"
     '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n'
     '<script defer src="/_vercel/insights/script.js"></script>\n'
     f'<script>window.NUVIFIT_CFG={{url:"{SB}",key:"sb_publishable_GtwR4cXP0Zx3TTrZndQ-mg_Ieg1rxAH"}};</script>\n'
@@ -72,7 +91,8 @@ def build_web(template: str) -> None:
     )
     assert "__IMG_" not in s, "Existem placeholders __IMG_ por substituir!"
 
-    s = s.replace("<script>", CFG, 1)
+    release = hashlib.sha256(template.encode()).hexdigest()[:12]
+    s = s.replace("<script>", CFG.replace("__SENTRY_RELEASE__", release), 1)
     s = s.replace('<meta name="viewport"', PWA_META, 1)
 
     hashes = [
@@ -86,7 +106,7 @@ def build_web(template: str) -> None:
         "font-src 'self' data: https://fonts.gstatic.com; "
         f"img-src 'self' data: blob: {SB}; "
         f"media-src 'self' blob: {SB}; "
-        f"connect-src 'self' {SB} wss://ruacruhgxshtmwnobqbq.supabase.co; "
+        f"connect-src 'self' {SB} wss://ruacruhgxshtmwnobqbq.supabase.co {SENTRY_INGEST}; "
         "worker-src 'self'; manifest-src 'self'; "
         "object-src 'none'; base-uri 'none'; form-action 'self'"
     )

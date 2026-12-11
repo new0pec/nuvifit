@@ -692,7 +692,7 @@ function cleanState(){
   S.done=ob(S.done);for(const d in S.done){const v=S.done[d];if(!D.test(d)||!(v==="r"||Number.isInteger(v)))delete S.done[d]}
   if(S.favEx!==undefined)S.favEx=Array.isArray(S.favEx)?S.favEx.filter(x=>typeof x==="string"&&EX[x]):[];
 }
-function migrate(){try{cleanState()}catch(e){console.error(e)}if(!S.eaten)S.eaten={};{const lim=new Date(today);lim.setDate(lim.getDate()-400);for(const d in S.eaten)if(new Date(d+"T12:00")<lim)delete S.eaten[d];for(const d in (S.plates||{}))if(new Date(d+"T12:00")<lim)delete S.plates[d];const l2=new Date(today);l2.setDate(l2.getDate()-60);for(const d in (S.recDay||{}))if(new Date(d+"T12:00")<l2)delete S.recDay[d]}if(!S.plates)S.plates={};if(S.weights&&S.weights.some(w=>w.ex)){S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length&&S.screen==="app")seedWeights()}if(S.screen==="app"&&!S.weights.length)seedWeights();if(!S.startDate&&S.weights.length)S.startDate=S.weights[0].date;if(S.sub==="trial"&&!S.trialEnd)S.trialEnd=iso(addDays(new Date(),7));try{subActive()}catch(e){}}
+function migrate(){try{cleanState()}catch(e){console.error(e);try{window.Sentry&&Sentry.captureException(e)}catch(_){}}if(!S.eaten)S.eaten={};{const lim=new Date(today);lim.setDate(lim.getDate()-400);for(const d in S.eaten)if(new Date(d+"T12:00")<lim)delete S.eaten[d];for(const d in (S.plates||{}))if(new Date(d+"T12:00")<lim)delete S.plates[d];const l2=new Date(today);l2.setDate(l2.getDate()-60);for(const d in (S.recDay||{}))if(new Date(d+"T12:00")<l2)delete S.recDay[d]}if(!S.plates)S.plates={};if(S.weights&&S.weights.some(w=>w.ex)){S.weights=S.weights.filter(w=>!w.ex);if(!S.weights.length&&S.screen==="app")seedWeights()}if(S.screen==="app"&&!S.weights.length)seedWeights();if(!S.startDate&&S.weights.length)S.startDate=S.weights[0].date;if(S.sub==="trial"&&!S.trialEnd)S.trialEnd=iso(addDays(new Date(),7));try{subActive()}catch(e){}}
 function save(local){try{localStorage.setItem("nuvifit",JSON.stringify(S));localStorage.removeItem("brisa-fit")}catch(e){}if(!local)schedulePush()}
 
 /* ---------- helpers ---------- */
@@ -1535,13 +1535,14 @@ let HAS_REMOTE=false;
 async function onSession(session){
   if(!session){uid=null;return}
   uid=session.user.id;
+  try{window.Sentry&&Sentry.setUser({id:uid})}catch(e){}
   S.account={method:"Email",email:session.user.email,since:(session.user.created_at||"").slice(0,10)||iso(today)};
   await pullAll();
   logOpen();try{const {data}=await sb.rpc("is_admin");const v=data===true;if(v!==!!IS_ADMIN){IS_ADMIN=v;if(S.tab==="perfil")softRender()}}catch(e){}
 }
 if(BACKEND){
   sb.auth.getSession().then(({data})=>{if(data.session)onSession(data.session)});
-  sb.auth.onAuthStateChange((ev,session)=>{if(ev==="SIGNED_IN"&&session&&session.user.id!==uid&&!AUTH.verifying)onSession(session);if(ev==="SIGNED_OUT"){uid=null}});
+  sb.auth.onAuthStateChange((ev,session)=>{if(ev==="SIGNED_IN"&&session&&session.user.id!==uid&&!AUTH.verifying)onSession(session);if(ev==="SIGNED_OUT"){uid=null;try{window.Sentry&&Sentry.setUser(null)}catch(e){}}});
 }
 function otpCells(v,focus){v=String(v||"").replace(/\D/g,"").slice(0,6);const a=Math.min(v.length,5);return `<div class="otpcells" aria-hidden="true">${[0,1,2,3,4,5].map(i=>`<span class="oc${v[i]?" f":""}${focus&&i===a&&!(v.length===6)?" on":""}${focus&&v.length===6&&i===5?" on":""}">${v[i]?v[i]:(focus&&i===a?'<i class="ocur"></i>':"")}</span>`).join("")}</div>`}
 function otpSync(el){const v=el.value.replace(/\D/g,"").slice(0,6);if(el.value!==v)el.value=v;AUTH.code=v;const box=el.parentElement.querySelector(".otpcells");if(box)box.outerHTML=otpCells(v,document.activeElement===el)}
