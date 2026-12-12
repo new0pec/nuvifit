@@ -3,3 +3,7 @@ node_modules/
 src/artifact.html
 src/template.html.bak
 src/index-offline.html
+
+# Claude Code local files (skills, settings)
+.claude/
+skills-lock.json
