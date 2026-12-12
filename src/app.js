@@ -875,7 +875,28 @@ function sheetCancel(){
    ${S.subPromo==="fundadora"?`<p class="small muted" style="margin:0 2px">Atenção: se cancelares, perdes o preço de fundadora.</p>`:""}</div>`);
 }
 function canInvite(){return (typeof IS_ADMIN!=="undefined"&&IS_ADMIN)||["active","paused"].includes(S.sub)||!!(S.addons&&S.addons.ref_lifetime)}
-function logEv(event,meta){try{if(!BACKEND||!sb)return;if(event==="otp_sent"){sb.from("app_events").insert({event}).then(()=>{},()=>{});return}if(!uid)return;sb.from("app_events").insert({user_id:uid,event,day:iso(today),meta:meta||null}).then(()=>{},()=>{})}catch(e){}}
+/* ---------- PostHog (sem cookies): só eventos explícitos, sem email, pesos nem respostas do questionário ---------- */
+function track(event,props){try{if(window.posthog)posthog.capture(event,Object.assign({lang:S.lang,signed_in:!!uid,premium:premium()},props||{}))}catch(e){}}
+var OB_NAMES=["welcome","intro","goal","experience","routine","about_you","allergies","building_plan","plan_ready","paywall","signup","login"];
+var LAST_VIEW="";
+function trackView(){
+  if(S.screen==="ob"&&S.editOne)return;
+  const k=S.screen==="ob"?"ob:"+S.step:"app:"+S.tab;if(k===LAST_VIEW)return;LAST_VIEW=k;
+  if(S.screen==="ob"){track("onboarding_step_viewed",{step:S.step,step_name:OB_NAMES[S.step]||String(S.step)});if(S.step===9)track("paywall_viewed",{source:"onboarding",plan:S.plan==="mensal"?"mensal":"anual"})}
+  else track("tab_viewed",{tab:S.tab});
+}
+/* Toques que contam: [nome do evento, guardar o argumento como esta propriedade] */
+const TRACK_TAPS={paywall:["paywall_viewed"],plan:["paywall_plan_selected","plan"],subscribe:["subscribe_clicked"],free:["paywall_skipped"],
+  accNow:["signup_started"],accSkip:["signup_skipped"],login:["login_opened"],
+  gift:["gift_opened"],giftBuy:["gift_buy_clicked"],giftRedeem:["gift_code_redeem_clicked"],invite:["invite_opened"],shareRef:["invite_shared"],copyRef:["invite_link_copied"],
+  histBuy:["meal_history_buy_clicked"],manageSub:["subscription_manage_opened"],cancelAsk:["cancel_flow_opened"],pauseSub:["cancel_flow_paused"],halfOff:["cancel_flow_half_price"],resumeSub:["subscription_resumed"],switchAnual:["switched_to_annual"],
+  recipe:["recipe_opened","recipe"],ex:["exercise_opened","exercise"],exlib:["exercise_library_opened"],flow:["yoga_pilates_opened","flow"],day:["workout_day_opened"],
+  dishOpen:["plate_builder_opened"],eat:["meal_marked_eaten"],weighNow:["weigh_in_opened"],fav:["exercise_favorited"],
+  shopOpen:["shopping_list_opened"],shopAddR:["recipe_added_to_shopping_list","recipe"],shopShare:["shopping_list_shared"],mplanOpen:["meal_plan_opened"],mpShop:["meal_plan_added_to_shopping_list"],mpNew:["meal_plan_regenerated"],histOpen:["meal_history_opened"]};
+function trackTap(cmd,arg){const t=TRACK_TAPS[cmd];if(!t)return;const p={surface:S.screen==="ob"?"onboarding":"app"};if(t[1]&&arg)p[t[1]]=String(arg).slice(0,60);
+  if(cmd==="paywall")p.source="app";if(cmd==="subscribe"){p.plan=S.plan==="mensal"?"mensal":"anual";if(p.plan==="anual")try{const o=annualOffer();if(o&&o.promo)p.offer=o.promo}catch(e){}}
+  track(t[0],p)}
+function logEv(event,meta){track(event,meta||undefined);try{if(!BACKEND||!sb)return;if(event==="otp_sent"){sb.from("app_events").insert({event}).then(()=>{},()=>{});return}if(!uid)return;sb.from("app_events").insert({user_id:uid,event,day:iso(today),meta:meta||null}).then(()=>{},()=>{})}catch(e){}}
 function logOpen(){if(!uid)return;const k=iso(today);if(S.evOpen===k)return;S.evOpen=k;save();logEv("app_open")}
 const REF_DISC=.22;
 function refDisc(){return !!S.refBy&&!["active","paused","gift"].includes(S.sub)}
@@ -1798,7 +1819,7 @@ async function doOtpVerify(){
   S.tab=wasApp?"perfil":"hoje";
   if(HAS_REMOTE||wasApp){S.screen="app"}else{S.screen="ob";S.step=2}save();render();
 }
-function afterAccount(){if(S.accFrom==="app"){S.screen="app";S.tab="perfil"}else if(S.sub==="none"){S.step=9}else{S.screen="app";S.tab="hoje"}save();render()}
+function afterAccount(){track("account_created",{from:S.accFrom||"plan"});if(S.accFrom==="app"){S.screen="app";S.tab="perfil"}else if(S.sub==="none"){S.step=9}else{S.screen="app";S.tab="hoje"}save();render()}
 function sheetProfile(){
   const A=S.account,p=S.profile;
   openSheet(`${sheetHead("Editar perfil")}<div class="stack">
@@ -1923,6 +1944,7 @@ function renderSkeleton(){
    <div class="sk-card">${row()}</div><div class="sk-card">${row()}</div></div>`;
 }
 function render(){
+  try{trackView()}catch(e){}
   const view=document.getElementById("view"),tabs=document.getElementById("tabs");view.classList.toggle("noanim",NOANIM);
   if(S.screen==="ob"){view.innerHTML=renderOB();tabs.innerHTML="";return}
   view.innerHTML=SYNCING?renderSkeleton():{hoje:renderHoje,treinos:renderTreinos,nutricao:renderNutricao,progresso:renderProgresso,perfil:renderPerfil}[S.tab]();
@@ -2056,6 +2078,7 @@ function readInputs(){document.querySelectorAll("[data-in]").forEach(inp=>{const
 function clampProfile(){const p=S.profile;p.age=Math.round(Math.min(90,Math.max(14,p.age)));p.height=Math.round(Math.min(210,Math.max(130,p.height)));p.weight=Math.min(200,Math.max(35,p.weight));p.target=Math.round(Math.min(200,Math.max(35,p.target)))}
 document.addEventListener("click",ev=>{
   const el=ev.target.closest("[data-a]");if(!el)return;const a=el.dataset.a;const [cmd,arg,arg2]=a.split(":");
+  try{trackTap(cmd,arg)}catch(e){}
   if(cmd==="regM"){const bd=regBounds();const c=Number.isInteger(S.regM)?S.regM:bd.max;S.regM=Math.max(bd.min,Math.min(bd.max,c+(+arg||0)));softRender();return}
   if(cmd==="goalShare"){goalShare();return}if(cmd==="goalSave"){goalSave();return}if(cmd==="goalClose"){goalClose();return}if(cmd==="histBuy"){toastMsg(S.lang==="en"?"Payments are not active yet":"Os pagamentos ainda não estão ativos");return}
   if(cmd==="histOpen"){HIST_OPEN=new Set();sheetHist();return}
